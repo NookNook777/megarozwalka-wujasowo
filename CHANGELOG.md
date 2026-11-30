@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.41.0] — 2026-11-30
+### Dodane
+- **Teksty przy dobrej passie.** Co 8 zabitych wrogów z rzędu bez otrzymania obrażeń bohater się chwali:
+  Badziejek „Ale jestem męski!”, Marewik „Sie gra, sie ma...”, Łysa „Który następny?!”.
+  Trafienie albo upadek do dziury zeruje passę; tarcza, nietykalność i ult jej nie przerywają.
+
 ## [0.40.0] — 2026-11-30
 ### Dodane
 - **Teksty zwycięstwa** po pokonaniu bossa, w dymku nad bohaterem: Marewik „To jest nasz plej!”,
@@ -604,7 +610,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.40.0...HEAD
+[Unreleased]: ../../compare/v0.41.0...HEAD
+[0.41.0]: ../../releases/tag/v0.41.0
 [0.40.0]: ../../releases/tag/v0.40.0
 [0.39.1]: ../../releases/tag/v0.39.1
 [0.39.0]: ../../releases/tag/v0.39.0
