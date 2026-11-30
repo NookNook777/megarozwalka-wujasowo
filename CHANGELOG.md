@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.40.0] — 2026-11-30
+### Dodane
+- **Teksty zwycięstwa** po pokonaniu bossa, w dymku nad bohaterem: Marewik „To jest nasz plej!”,
+  Badziejek „Pan Paaaweł, kurrrwaaaa!”, Łysa „I won do spawna, placku!”.
+
 ## [0.39.1] — 2026-11-30
 ### Zmienione
 - Znaczek „18+” na ekranie tytułowym: dopisek „UWAGA! MOCNO PRZEKLINAJO!”.
@@ -599,7 +604,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.39.1...HEAD
+[Unreleased]: ../../compare/v0.40.0...HEAD
+[0.40.0]: ../../releases/tag/v0.40.0
 [0.39.1]: ../../releases/tag/v0.39.1
 [0.39.0]: ../../releases/tag/v0.39.0
 [0.38.1]: ../../releases/tag/v0.38.1

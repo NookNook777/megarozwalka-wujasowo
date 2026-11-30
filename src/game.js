@@ -182,6 +182,7 @@ function update(){
   if(bs.dead&&bs.yo<0){bs.vy=(bs.vy||0)+.5;bs.yo=Math.min(0,bs.yo+bs.vy);if(bs.yo>=0){bs.yo=0;bs.vy=0;}} // pokonany w powietrzu też spada
   if(bs.dead&&bs.t<170){bs.t++;if(bs.t%6===0&&bs.t<110){boom(bs.x+20+Math.random()*140,G-20-Math.random()*140,2);}}
   /* po wybuchach: czas na zebranie złotówek (do ~6 s; od razu, gdy nic nie zostało na ekranie) */
+  if(bs.dead&&!g.winQ&&!g.P.dead&&WQUIPS[g.hero]){g.winQ=1;g.quip={txt:WQUIPS[g.hero],t0:g.t-30};}
   if(bs.dead&&bs.t>=170){bs.t++;const left=g.coinsL.some(c=>!c.got&&c.x>g.camX-10&&c.x<g.camX+W+10);if(bs.t===171&&left)msgShow('ZBIERAJ ZŁOTÓWKI!',90);if(!left||bs.t>=170+360){state='win';g.t=0;}}
   if(bs.flash>0)bs.flash--;
   for(const e of (slowNow?[]:g.eb)){e.vy+=e.g;e.x+=e.vx;e.y+=e.vy;
