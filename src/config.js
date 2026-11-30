@@ -17,6 +17,10 @@ const BA={};for(const k in A.bossA)BA[k]=img(A.bossA[k].img);
 const ET={rat:{walk:'szczur_run',hp:1.5,w:26,h:34,coins:1,ult:3,cd:10},robol:{walk:'robol_walk',atk:'robol_spit',hp:4,w:22,h:62,coins:2,ult:5,cd:10},
   barrel:{walk:'beczka_hop',hp:3,w:26,h:40,coins:2,ult:5,cd:15},kan:{walk:'kanalarz_walk',atk:'kanalarz_shoot',hp:14,w:36,h:78,coins:5,ult:12,cd:15}};
 const SPAWN=[['rat',3450],['rat',3520],['barrel',3820],['barrel',3990,200],['barrel',4100],['rat',4150],['robol',4480,204],['barrel',4620],['barrel',4720],['rat',4800],['kan',5450],['robol',5600,196],['rat',5650],['robol',5800,146],['kan',5900],['rat',6200],['rat',6260],['robol',6420],['barrel',6520,196],['kan',6650],['rat',6700],['rat',6740],['robol',6780],['rat',450],['robol',700],['barrel',1100],['rat',1150],['rat',1300],['robol',1450],['barrel',1580],['kan',1980],['rat',2060],['rat',2200],['robol',2350],['barrel',2520],['kan',2790],['rat',2850]];
+/* teksty na wejście (jak w Overwatchu) — losowane na starcie mapy */
+const QUIPS={b:['ŁUTUTUTUTU!','Walę ich na dziurę!','Szybciej bo się ściemnia!'],
+ l:['Siema placki!','Jazda z nimi!','Natusia znowu na tanku... A nie, czekaj...'],
+ m:['Najpierw obowiązki, potem kawusia...','Znów nie mogę spać...','To wina Blizza, ale nie moja.']};
 const HEROES={
  b:{name:'BADZIEJEK',weap:'Karabinek seryjny',c:'#ffd040',c2:'#5a4410',stats:[4,3,5],ult:'Flesz na mordę!',cd:6,spd:9,dmg:1.3,snd:[1100,380,'square']},
  m:{name:'MAREWIK',weap:'Ciężki karabin z taśmą',c:'#ff8a3a',c2:'#4a2410',stats:[3,5,3],ult:'No i pyk!',cd:10,spd:9.5,dmg:2,snd:[700,160,'square']},

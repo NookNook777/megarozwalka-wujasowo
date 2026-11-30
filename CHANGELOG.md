@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.38.0] — 2026-11-30
+### Dodane
+- **Teksty na wejście (jak w Overwatchu).** Na starcie mapy bohater rzuca losowy tekst w komiksowym dymku
+  (bez powtórki tego samego dwa razy z rzędu):
+  - Badziejek: „ŁUTUTUTUTU!”, „Walę ich na dziurę!”, „Szybciej bo się ściemnia!”
+  - Łysa: „Siema placki!”, „Jazda z nimi!”, „Natusia znowu na tanku... A nie, czekaj...”
+  - Marewik: „Najpierw obowiązki, potem kawusia...”, „Znów nie mogę spać...”, „To wina Blizza, ale nie moja.”
+
 ## [0.37.1] — 2026-11-23
 ### Poprawione
 - **Telefony: przypadkowe przybliżanie ekranu.** Szczypanie dwoma palcami i podwójne tapnięcie nie powiększają już gry
@@ -577,7 +585,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.37.1...HEAD
+[Unreleased]: ../../compare/v0.38.0...HEAD
+[0.38.0]: ../../releases/tag/v0.38.0
 [0.37.1]: ../../releases/tag/v0.37.1
 [0.37.0]: ../../releases/tag/v0.37.0
 [0.37.0]: ../../releases/tag/v0.37.0

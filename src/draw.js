@@ -126,6 +126,7 @@ function draw(){
   for(const p of g.parts){ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);}
   drawDnum();
   ctx.restore();ctx.restore();
+  drawQuip(g);
   if(state==='ultcut')drawCut();
   if(g.flash>0){ctx.fillStyle=`rgba(255,255,255,${g.flash/14})`;ctx.fillRect(0,0,W,H);}
   // HUD
@@ -152,13 +153,17 @@ function draw(){
   if(state==='over'){ctx.fillStyle=`rgba(0,0,0,${Math.min(.7,g.t/40)})`;ctx.fillRect(0,0,W,H);ctx.font='16px "Wujas Pixel",monospace';sh('GAME OVER',W/2,130,'#ff3a5a','center');
     ctx.font='8px "Wujas Pixel",monospace';if(g.t>60&&(g.t>>4)&1){const cp=g.cp2Done?'od bossa':g.cpDone?'od checkpointu':'od początku';sh('Enter: kontynuuj '+cp,W/2,172,'#ffd040','center');sh('Esc: wróć do menu',W/2,188,'#c8c0d8','center');}}
 }
-function bubble(text,x,y,shape,col){ctx.font='10px "Wujas Pixel",monospace';const tw=ctx.measureText(text).width;const w=tw+28,h=34;let bx=Math.round(Math.min(W-w-6,Math.max(6,x-w/2))),by=Math.round(y-h);
+function bubble(text,x,y,shape,col,fs){fs=fs||10;ctx.font=fs+'px "Wujas Pixel",monospace';const tw=ctx.measureText(text).width;const w=tw+(fs<10?20:28),h=fs<10?26:34;let bx=Math.round(Math.min(W-w-6,Math.max(6,x-w/2))),by=Math.round(y-h);
   ctx.save();ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.fillStyle='#fff';ctx.beginPath();
   if(shape==='burst'||shape==='spike'){const cx=bx+w/2,cy=by+h/2,n=shape==='burst'?16:22;for(let i=0;i<=n*2;i++){const a=i/(n*2)*6.283,r=(i%2?1:(shape==='burst'?1.18:1.28));ctx.lineTo(cx+Math.cos(a)*(w/2)*r,cy+Math.sin(a)*(h/2+4)*r);}}
   else{const r=12;ctx.moveTo(bx+r,by);ctx.arcTo(bx+w,by,bx+w,by+h,r);ctx.arcTo(bx+w,by+h,bx,by+h,r);ctx.arcTo(bx,by+h,bx,by,r);ctx.arcTo(bx,by,bx+w,by,r);}
   ctx.closePath();ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.moveTo(x-6,by+h-2);ctx.lineTo(x+4,by+h-2);ctx.lineTo(x-4,by+h+12);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(x-5,by+h-5,9,5);
   ctx.translate(bx+w/2,by+h/2);ctx.rotate(-.04);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(text,1,2);ctx.fillStyle='#111';ctx.fillText(text,0,1);ctx.restore();ctx.textBaseline='top';}
+/* tekst na wejście: dymek nad bohaterem przez ok. 2,5 s po starcie mapy */
+function drawQuip(g){const q=g.quip;if(!q||state!=='play'||g.P.dead)return;const a=g.t-q.t0-50;if(a<0)return;if(a>170){g.quip=null;return;}
+  const P=g.P,bx=Math.round(P.x-g.camX+P.face*6),by=Math.round(P.y-78),s=Math.min(1,a/5)*(a>160?(170-a)/10:1),sh=q.txt.length>22?'round':g.hero==='b'?'burst':g.hero==='l'?'spike':'round';
+  ctx.save();ctx.translate(bx,by);ctx.scale(s,s);ctx.translate(-bx,-by);bubble(q.txt,bx,by,sh,g.h.c,8);ctx.restore();}
 function drawCut(){const g=G_,c=g.cut,P=g.P,h=g.h;const cx=Math.round(P.x-g.camX),cy=Math.round(P.y-36);
   ctx.fillStyle='rgba(8,4,16,.6)';ctx.fillRect(0,0,W,H);
   // action lines

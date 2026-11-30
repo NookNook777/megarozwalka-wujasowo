@@ -42,7 +42,7 @@ function startGame(k){beamStop();musPlay(LODZ?'lodz':FARMA?'farma':'piwnica');/*
   row(3500,G-30,5);row(3905,170,5);row(4335,120,5);row(5205,140,5);row(5795,116,5);row(6505,166,5);row(6800,G-30,6);
   row(260,G-30,5);row(580,170,5);row(1050,G-60,6);row(1725,184,5);row(2255,166,5);row(2445,110,5);row(2760,G-30,6);row(3000,G-70,5);
   G_.coinsL.forEach((c,i)=>c.id=i);G_.barrels.forEach((b,i)=>b.id=i);/* id-ki do statystyk i kontynuacji */
-  msgShow(h.name+(NAWA?' W FUNDACJI NAWALON!':FARMA?' NA FARMIE BADZIEJA!':LODZ?' W NEW ŁÓDŹ CITY!':' W PIWNICY MAREWIKA!'),120);
+  msgShow(h.name+(NAWA?' W FUNDACJI NAWALON!':FARMA?' NA FARMIE BADZIEJA!':LODZ?' W NEW ŁÓDŹ CITY!':' W PIWNICY MAREWIKA!'),120);quipStart();
 }
 function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins=o.coins,ds=o.dialogSeen,stt=o.st;startGame(k);const g=G_;g.coins=coins;g.dialogSeen=ds;g.st=stt;g.st.bossT0=-1;
   const x=c2?CP2+30:c1?CPX+30:120;g.P.x=x;g.camX=Math.max(0,x-256);g.cpDone=c1||c2;g.cp2Done=c2;
@@ -51,6 +51,7 @@ function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins
   st.deadE=uni(st.deadE,o.en.filter(e=>e.dead&&e.id!==undefined).map(e=>e.id));st.deadB=uni(st.deadB,o.barrels.filter(b=>b.dead).map(b=>b.id));st.gotC=uni(st.gotC,o.coinsL.filter(c=>c.got&&c.id!==undefined).map(c=>c.id));
   g.en=g.en.filter(e=>e.x>x+80&&!st.deadE.includes(e.id));g.barrels=g.barrels.filter(b=>b.x>x&&!st.deadB.includes(b.id));for(const c of g.caps)if(c.x<x)c.spawned=true;g.coinsL=g.coinsL.filter(c=>c.x>x&&!st.gotC.includes(c.id));
   msgShow(c2?'DRUGIE PODEJŚCIE DO B.R.S!':'WRACAMY DO AKCJI!',100);}
+function quipStart(){const g=G_,L=QUIPS[g.hero];if(!L)return;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===quipStart.last);quipStart.last=i;g.quip={txt:L[i],t0:g.t};}
 function msgShow(m,t,sub){G_.msg=m;G_.msg2=sub||'';G_.msgT=t||90;}
 const META=k=>A.heroes[G_.hero].meta[k];
 function groundAt(x,py,y,drop){if(!isPit(x)&&py<=G+.5&&y>=G)return G;if(!drop)for(const p of plats){if(x>=p.x+4&&x<=p.x+PLW-4&&py<=p.y+.5&&y>=p.y)return p.y;}return null;}
