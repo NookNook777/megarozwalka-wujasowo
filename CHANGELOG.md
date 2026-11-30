@@ -8,6 +8,10 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.38.1] — 2026-11-30
+### Zmienione
+- Łysa: tekst na wejście „Natusia znowu na tanku... A nie, czekaj...” zastąpiony przez „Dawać na środek, paruwy!”.
+
 ## [0.38.0] — 2026-11-30
 ### Dodane
 - **Teksty na wejście (jak w Overwatchu).** Na starcie mapy bohater rzuca losowy tekst w komiksowym dymku
@@ -585,7 +589,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.38.0...HEAD
+[Unreleased]: ../../compare/v0.38.1...HEAD
+[0.38.1]: ../../releases/tag/v0.38.1
 [0.38.0]: ../../releases/tag/v0.38.0
 [0.37.1]: ../../releases/tag/v0.37.1
 [0.37.0]: ../../releases/tag/v0.37.0
