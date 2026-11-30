@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.39.0] — 2026-11-30
+### Dodane
+- **Teksty przy śmierci** w dymku nad bohaterem: Marewik „Chyba za mało kawusi...”, Badziejek „Ja już się nażyłem,
+  pierdolę”, Łysa „No co za placki...”. Animacja śmierci trwa chwilę dłużej (2 s zamiast 1,6 s), żeby dało się przeczytać.
+- **Ekran tytułowy: oznaczenie „18+”** w lewym dolnym rogu (PRZEKLEŃSTWA · KAWUSIA).
+
 ## [0.38.1] — 2026-11-30
 ### Zmienione
 - Łysa: tekst na wejście „Natusia znowu na tanku... A nie, czekaj...” zastąpiony przez „Dawać na środek, paruwy!”.
@@ -589,7 +595,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.38.1...HEAD
+[Unreleased]: ../../compare/v0.39.0...HEAD
+[0.39.0]: ../../releases/tag/v0.39.0
 [0.38.1]: ../../releases/tag/v0.38.1
 [0.38.0]: ../../releases/tag/v0.38.0
 [0.37.1]: ../../releases/tag/v0.37.1

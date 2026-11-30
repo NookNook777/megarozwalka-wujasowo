@@ -77,9 +77,9 @@ function update(){
   if(!g.boss.dead)g.st.time++;/* zbieranie złotówek po bossie nie liczy się do czasu */
   const P=g.P,h=g.h;
   if(P.dead){P.deathT++;P.vy=Math.min(9,P.vy+GRAV);const py0=P.y;P.x+=P.kb;P.kb*=.92;P.y+=P.vy;if(P.vy>=0){const gy=groundAt(P.x,py0,P.y,false);if(gy!==null){P.y=gy;P.vy=0;}}
-    if(P.y>H+60)P.deathT=Math.max(P.deathT,80);
+    if(P.y>H+60)P.deathT=Math.max(P.deathT,60);
     for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.life--;}g.parts=g.parts.filter(p=>p.life>0);
-    if(P.deathT>=95){if(g.lives<=0){state='over';g.t=0;return;}P.dead=false;P.inv=130;g.hp=100;P.vx=0;P.vy=0;P.y=Math.min(P.y,G);if(P.y>G||isPit(P.x)){while(isPit(P.x))P.x+=20;P.y=-20;}msgShow('ZOSTAŁO ŻYĆ: '+g.lives,70);}
+    if(P.deathT>=120){if(g.lives<=0){state='over';g.t=0;return;}P.dead=false;P.inv=130;g.hp=100;P.vx=0;P.vy=0;P.y=Math.min(P.y,G);if(P.y>G||isPit(P.x)){while(isPit(P.x))P.x+=20;P.y=-20;}msgShow('ZOSTAŁO ŻYĆ: '+g.lives,70);}
     return;}
   if(P.hitT>0){P.hitT--;P.x+=P.kb;P.kb*=.85;}
   const beam=g.hero==='l'&&g.ultT>0;

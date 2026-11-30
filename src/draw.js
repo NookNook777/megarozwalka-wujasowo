@@ -103,7 +103,8 @@ function draw(){
   // player
   const P=g.P;{const gy=onPlatY(P);if(gy!==null){const hgt=Math.max(0,gy-P.y);const r=Math.max(5,14-hgt*.08);ctx.fillStyle=`rgba(0,0,0,${Math.max(.12,.45-hgt*.004)})`;ctx.beginPath();ctx.ellipse(Math.round(P.x),gy+2,r,3.5,0,0,6.3);ctx.fill();}}const inv=P.inv>0&&P.hitT<=0&&(g.t>>2)&1;const ghost=g.ultT>0&&g.hero==='m';
   if(P.dead||(state==='over'&&P.deathT!==undefined)){const im=HS[g.hero].die,fw=128,fr=Math.min(7,Math.floor((P.deathT||0)/8));if(im.complete){ctx.save();ctx.translate(Math.round(P.x),Math.round(P.y));ctx.scale(P.face,1);ctx.drawImage(im,fr*fw,0,fw,96,-(fw/2-4),-95,fw,96);ctx.restore();}
-    const dt=P.deathT||0;if(dt>44)skullBubble(Math.round(P.x-P.face*20),Math.round(P.y-30),Math.min(1,(dt-44)/6),g.t);}
+    const dt=P.deathT||0;if(P.dead&&dt>10&&DQUIPS[g.hero]){const bx=Math.round(P.x+P.face*6-g.camX),by=Math.min(Math.round(P.y-78),G-60),s=Math.min(1,(dt-10)/5);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(bx,by);ctx.scale(s,s);ctx.translate(-bx,-by);bubble(DQUIPS[g.hero],bx,by,'round',g.h.c,8);ctx.restore();}
+    if(dt>44)skullBubble(Math.round(P.x-P.face*20),Math.round(P.y-30),Math.min(1,(dt-44)/6),g.t);}
   else if(P.taunt>0&&state==='play'&&!inv)drawTaunt(g,P);
   else if(state!=='over'&&state!=='win'&&!inv&&state!=='ultcut'){const im=HS[g.hero][P.anim];if(im.complete){const rc=(P.shotT>8&&P.anim!=='shoot')?-1:0;ctx.save();ctx.translate(Math.round(P.x),Math.round(P.y));ctx.scale(P.face,1);
     if(ghost)ctx.globalAlpha=.4;if(g.ultT>0&&g.hero==='l'&&(g.t>>2)&1)ctx.filter='brightness(1.5) saturate(1.6)';

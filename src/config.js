@@ -21,6 +21,8 @@ const SPAWN=[['rat',3450],['rat',3520],['barrel',3820],['barrel',3990,200],['bar
 const QUIPS={b:['ŁUTUTUTUTU!','Walę ich na dziurę!','Szybciej bo się ściemnia!'],
  l:['Siema placki!','Jazda z nimi!','Dawać na środek, paruwy!'],
  m:['Najpierw obowiązki, potem kawusia...','Znów nie mogę spać...','To wina Blizza, ale nie moja.']};
+/* teksty przy śmierci */
+const DQUIPS={m:'Chyba za mało kawusi...',b:'Ja już się nażyłem, pierdolę',l:'No co za placki...'};
 const HEROES={
  b:{name:'BADZIEJEK',weap:'Karabinek seryjny',c:'#ffd040',c2:'#5a4410',stats:[4,3,5],ult:'Flesz na mordę!',cd:6,spd:9,dmg:1.3,snd:[1100,380,'square']},
  m:{name:'MAREWIK',weap:'Ciężki karabin z taśmą',c:'#ff8a3a',c2:'#4a2410',stats:[3,5,3],ult:'No i pyk!',cd:10,spd:9.5,dmg:2,snd:[700,160,'square']},
