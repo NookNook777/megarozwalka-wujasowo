@@ -8,6 +8,13 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.41.1] — 2026-11-30
+### Dodane
+- Nowe teksty przy dobrej passie (losowane, bez powtórki dwa razy z rzędu):
+  - Marewik: „Warolant to myyyy!”, „I cyk, do zgłoszenia...”
+  - Badziejek: „Skilla nie kupisz...”, „Ajm from Polend, kurrwaa!”
+  - Łysa: „Sklej dziurę...”, „To chyba ten łyk talentu...”
+
 ## [0.41.0] — 2026-11-30
 ### Dodane
 - **Teksty przy dobrej passie.** Co 8 zabitych wrogów z rzędu bez otrzymania obrażeń bohater się chwali:
@@ -610,7 +617,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.41.0...HEAD
+[Unreleased]: ../../compare/v0.41.1...HEAD
+[0.41.1]: ../../releases/tag/v0.41.1
 [0.41.0]: ../../releases/tag/v0.41.0
 [0.40.0]: ../../releases/tag/v0.40.0
 [0.39.1]: ../../releases/tag/v0.39.1

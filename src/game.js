@@ -51,7 +51,8 @@ function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins
   st.deadE=uni(st.deadE,o.en.filter(e=>e.dead&&e.id!==undefined).map(e=>e.id));st.deadB=uni(st.deadB,o.barrels.filter(b=>b.dead).map(b=>b.id));st.gotC=uni(st.gotC,o.coinsL.filter(c=>c.got&&c.id!==undefined).map(c=>c.id));
   g.en=g.en.filter(e=>e.x>x+80&&!st.deadE.includes(e.id));g.barrels=g.barrels.filter(b=>b.x>x&&!st.deadB.includes(b.id));for(const c of g.caps)if(c.x<x)c.spawned=true;g.coinsL=g.coinsL.filter(c=>c.x>x&&!st.gotC.includes(c.id));
   msgShow(c2?'DRUGIE PODEJŚCIE DO B.R.S!':'WRACAMY DO AKCJI!',100);}
-function streakKill(){const g=G_;g.streak=(g.streak||0)+1;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero]&&!(g.boss&&g.boss.dead))g.quip={txt:SQUIPS[g.hero],t0:g.t-50};}
+function streakKill(){const g=G_;g.streak=(g.streak||0)+1;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero]&&!(g.boss&&g.boss.dead))g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};}
+function pickQ(L,key){const k='_'+key;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===pickQ[k]);pickQ[k]=i;return L[i];}
 function quipStart(){const g=G_,L=QUIPS[g.hero];if(!L)return;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===quipStart.last);quipStart.last=i;g.quip={txt:L[i],t0:g.t};}
 function msgShow(m,t,sub){G_.msg=m;G_.msg2=sub||'';G_.msgT=t||90;}
 const META=k=>A.heroes[G_.hero].meta[k];
