@@ -8,6 +8,10 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.41.2] — 2026-12-03
+### Zmienione
+- Znajdźka „Folia aluminiowa” nazywa się teraz **„Amelinium”** (działanie bez zmian: tarcza na 10 s).
+
 ## [0.41.1] — 2026-11-30
 ### Dodane
 - Nowe teksty przy dobrej passie (losowane, bez powtórki dwa razy z rzędu):
@@ -617,7 +621,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.41.1...HEAD
+[Unreleased]: ../../compare/v0.41.2...HEAD
+[0.41.2]: ../../releases/tag/v0.41.2
 [0.41.1]: ../../releases/tag/v0.41.1
 [0.41.0]: ../../releases/tag/v0.41.0
 [0.40.0]: ../../releases/tag/v0.40.0
