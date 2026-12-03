@@ -222,7 +222,8 @@ const DIALOG={
  m:[['brs','Kto przyszedł? Cukierek albo psikus!'],['hero','Psi... co? Brys? Co ty w ogóle robisz w mojej piwnicy?'],['brs','A tak se na herbatkę wpadłem. Patrz jaki mam zajebisty czajnik, kumplu.'],['hero','Widzę właśnie. No, to kiedy pijemy?'],['brs','Nie mogę, prowadzę.']]};
 /* dialogi na pozostałych mapach (mapa → postać); brak wpisu = dialog z Piwnicy */
 const DIALOG_MAP={
- farma:{b:[['brs','Ooo, siema kumplu! Fajnie tu u ciebie!'],['hero','Co ty tu robisz, pe... eee... kumplu niemyty?'],['brs','Słyszałem, że masz tu zajebisty smalec. Dasz spróbować?'],['hero','Nie ma już. Ten placek Singapur wszystko wpierdolił.'],['brs','O, to placek jeden.']]},
+ farma:{b:[['brs','Ooo, siema kumplu! Fajnie tu u ciebie!'],['hero','Co ty tu robisz, pe... eee... kumplu niemyty?'],['brs','Słyszałem, że masz tu zajebisty smalec. Dasz spróbować?'],['hero','Nie ma już. Ten placek Singapur wszystko wpierdolił.'],['brs','O, to placek jeden.']],
+  m:[['brs','Siema, wu! Co tam słychać na rejonie?'],['hero','Andżej mi piwnice okradł.'],['brs','O kurwa. Skąd wiesz, że to on?'],['hero','Nie świruj mi tu pawiana, Brys. Wiem, żeś umoczony.'],['brs','Skąd wiesz, wu?'],['hero','Wszystko zajumane. Tylko Mercedes został.']]},
  nawalon:{l:[['brs','♪ Ko-lo-nia spe-cjaaaal-naaaaa! Wszyscy tutaj mamyyy... ♪ O! Siema, Nat!'],['hero','Nie żartuj se, Brys. Gadaj gdzie ten Singapur.'],['brs','Zajumał Badziejowi smalec ze spiżarni i tera pewnie żre. Mam zdjęcia w kajecie.'],['hero','Wiesz co możesz se z tym kajetem zrobić...'],['brs','Tak, wiem. Wsadzić se.']]}};
 function dlgLines(h){const k=NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'';const M=DIALOG_MAP[k];return (M&&M[h])||DIALOG[h];}
 function startDialog(){const g=G_;musLoad('boss');state='dialog';g.dlg={i:0,t:0,pan:true};g.boss.face=-1;g.P.vx=0;g.P.anim='idle';g.P.face=1;whistleBlip();}
