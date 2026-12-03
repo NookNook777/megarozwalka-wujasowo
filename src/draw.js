@@ -301,7 +301,7 @@ function drawHeart(M,tick,x0,y0,sc,dir){if(!M.heart)return;const L=M.n*8,age=((t
 
 const PORT={};
 function wrapText(t,maxW){const w=t.split(' '),lines=[];let cur='';for(const x of w){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>maxW&&cur){lines.push(cur);cur=x;}else cur=tr;}if(cur)lines.push(cur);return lines;}
-function drawDialog(){const g=G_,d=g.dlg;if(!d)return;if(d.pan){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);return;}const L=DIALOG[g.hero],[who,txt]=L[d.i];const shown=txt.slice(0,Math.floor(d.t*1.2));
+function drawDialog(){const g=G_,d=g.dlg;if(!d)return;if(d.pan){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);return;}const L=dlgLines(g.hero),[who,txt]=L[d.i];const shown=txt.slice(0,Math.floor(d.t*1.2));
   ctx.setTransform(1,0,0,1,0,0);
   // przyciemnienie + pasy kinowe
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);
