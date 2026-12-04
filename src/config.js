@@ -8,8 +8,8 @@ const PR={};for(const k in A.props)PR[k]=img(A.props[k]);
 const PF={};for(const k in A.propsF)PF[k]=img(A.propsF[k]);
 const PL={};for(const k in A.propsL)PL[k]=img(A.propsL[k]);
 const KIBIC=img(A.kibic);
-/* hasła na planszy kibica (losowane; max ~9 znaków na linijkę, 2 linijki) */
-const KIBIC_TXT=['GDZIE MÓJ SMALEC?','GG EZ','KAWUSIA? 5 ZŁ','NIE KARMIĆ','DAWAĆ NA ŚRODEK!','PLACKI DO BOJU!','1V1 MNIE BRO','PRZYTULAS ZA 2 ZŁ','SMALEC PYCHA!','HEJ MAMO! W GRZE!','TU BYŁ NOOK'];
+/* hasła na planszy kibica (losowane; ~9 znaków na linijkę, do 3 linijek) */
+const KIBIC_TXT=['NUK LEPSZY','CO TO AI?','BADZIEJ KRUL','KTO TO SINGAPUR','JESTEM NA DIECIE','WILL CODE FOR FOOD','JESTEM TU ZA KARĘ','KTÓRĘDY DO WYJŚCIA?','BRYS POMUSZ!','BENDE KRADŁ GRE!','GDZIE MÓJ SMALEC?','SMALEC PYCHA!','NIE KARMIĆ'];
 const PN={};for(const k in A.propsN)PN[k]=img(A.propsN[k]);
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
 const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}

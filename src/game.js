@@ -67,7 +67,7 @@ function drawKibic(g){const k=g.kibic,im=KIBIC;if(!k||!im.complete||k.x<g.camX-1
   ctx.drawImage(im,x,y,w,h);
   if(!k.lines){ctx.font='8px "Wujas Pixel",monospace';const L=[];let cur='';for(const wd of k.txt.split(' ')){const t=cur?cur+' '+wd:wd;if(ctx.measureText(t).width<=76||!cur)cur=t;else{L.push(cur);cur=wd;}}if(cur)L.push(cur);k.lines=L;}
   ctx.font='8px "Wujas Pixel",monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#2a1810';
-  const n=k.lines.length,cy=y+83-(n*10-2)/2;k.lines.forEach((l,i)=>ctx.fillText(l,x+54,Math.round(cy+i*10)));ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+  const n=k.lines.length,lh=n>2?9:10,cy=y+83-(n*lh-(lh-8))/2;k.lines.forEach((l,i)=>ctx.fillText(l,x+54,Math.round(cy+i*lh)));ctx.textAlign='left';ctx.textBaseline='alphabetic';}
 function streakKill(){const g=G_;g.streak=(g.streak||0)+1;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero]&&!(g.boss&&g.boss.dead))g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};}
 function pickQ(L,key){const k='_'+key;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===pickQ[k]);pickQ[k]=i;return L[i];}
 function quipStart(){const g=G_,L=QUIPS[g.hero];if(!L)return;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===quipStart.last);quipStart.last=i;g.quip={txt:L[i],t0:g.t};}
