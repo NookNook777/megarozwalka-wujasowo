@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.42.2] — 2026-12-04
+### Zmienione
+- **Kibic zmniejszony do rozmiaru bohaterów.** Na jego małej planszy widać bazgroły, a hasło pokazuje się
+  w powiększeniu nad jego głową, gdy bohater podejdzie bliżej. Nie nachodzi już na dekoracje.
+
 ## [0.42.1] — 2026-12-04
 ### Zmienione
 - Kibic z planszą: nowe hasła („NUK LEPSZY”, „CO TO AI?”, „BADZIEJ KRUL”, „KTO TO SINGAPUR”, „JESTEM NA DIECIE”,
@@ -646,7 +651,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.42.1...HEAD
+[Unreleased]: ../../compare/v0.42.2...HEAD
+[0.42.2]: ../../releases/tag/v0.42.2
 [0.42.1]: ../../releases/tag/v0.42.1
 [0.42.0]: ../../releases/tag/v0.42.0
 [0.41.5]: ../../releases/tag/v0.41.5

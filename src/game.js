@@ -52,22 +52,28 @@ function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins
   g.en=g.en.filter(e=>e.x>x+80&&!st.deadE.includes(e.id));g.barrels=g.barrels.filter(b=>b.x>x&&!st.deadB.includes(b.id));for(const c of g.caps)if(c.x<x)c.spawned=true;g.coinsL=g.coinsL.filter(c=>c.x>x&&!st.gotC.includes(c.id));
   msgShow(c2?'DRUGIE PODEJŚCIE DO B.R.S!':'WRACAMY DO AKCJI!',100);}
 /* kibic z planszą: raz na mapę, w losowym wolnym miejscu, z losowym hasłem */
-function pickKibic(){const w=108,C=[];/* stoi za dekoracjami, więc może na nie nachodzić */
+function pickKibic(){const w=48,C=[],D=FARMA?decoF:LODZ?decoL:NAWA?decoN:deco,PI=FARMA?PF:LODZ?PL:NAWA?PN:PR;
   const BAR=[640,1280,1540,2010,2920,3180,3560,4060,4560,4760,5400,6300,6700];
   for(let x=500;x<ARENA-300;x+=20){const a=x-10,b=x+w+10;let ok=true;
     for(let t=a;t<=b&&ok;t+=4)if(isPit(t))ok=false;
     for(const bx of BAR)if(b>bx-22&&a<bx+22)ok=false;
     for(const cx of [CPX,CP2])if(b>cx-12&&a<cx+34)ok=false;
     for(const p of plats)if(b>p.x-6&&a<p.x+PLW+6)ok=false;
+    for(const [dk,dx] of D){const im=PI[dk],dw=(im&&im.width)||40;if(b>dx-4&&a<dx+dw+4)ok=false;}
     for(const c of G_.coinsL)if(c.x>a-12&&c.x<b+12&&c.y<G-20&&c.y>G-180)ok=false;
     if(ok)C.push(x);}
   if(!C.length)return null;return {x:C[Math.floor(Math.random()*C.length)],txt:KIBIC_TXT[Math.floor(Math.random()*KIBIC_TXT.length)]};}
-function drawKibic(g){const k=g.kibic,im=KIBIC;if(!k||!im.complete||k.x<g.camX-140||k.x>g.camX+W+20)return;
-  const w=im.width*2,h=im.height*2,x=k.x,y=G-h+2;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x+w/2,G+3,w*.42,5,0,0,6.3);ctx.fill();
-  ctx.drawImage(im,x,y,w,h);
-  if(!k.lines){ctx.font='8px "Wujas Pixel",monospace';const L=[];let cur='';for(const wd of k.txt.split(' ')){const t=cur?cur+' '+wd:wd;if(ctx.measureText(t).width<=76||!cur)cur=t;else{L.push(cur);cur=wd;}}if(cur)L.push(cur);k.lines=L;}
-  ctx.font='8px "Wujas Pixel",monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#2a1810';
-  const n=k.lines.length,lh=n>2?9:10,cy=y+83-(n*lh-(lh-8))/2;k.lines.forEach((l,i)=>ctx.fillText(l,x+54,Math.round(cy+i*lh)));ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+function drawKibic(g){const k=g.kibic,im=KIBIC;if(!k||!im.complete||k.x<g.camX-200||k.x>g.camX+W+80)return;
+  const w=im.width,h=im.height,x=k.x,y=G-h+1;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x+w/2,G+3,w*.42,3,0,0,6.3);ctx.fill();
+  ctx.drawImage(im,x,y);
+  /* „bazgroły” na małej planszy */
+  ctx.fillStyle='#4a3828';for(let r=0;r<3;r++){let cx=x+9+(r%2)*2;const ry=y+32+r*3;for(let s=0;s<4;s++){const l=2+((k.x>>s)+r*3+s)%4;if(cx+l>x+38)break;ctx.fillRect(cx,ry,l,1);cx+=l+2;}}
+  /* gdy bohater podejdzie: powiększona plansza nad głową */
+  const d=Math.abs(g.P.x-(x+w/2));k.a=Math.max(0,Math.min(1,(k.a||0)+(d<170&&!g.P.dead?.12:-.12)));if(k.a<=0)return;
+  ctx.font='8px "Wujas Pixel",monospace';const tw=Math.ceil(ctx.measureText(k.txt).width),pw=tw+14,ph=18,px=Math.round(x+w/2-pw/2),py=Math.round(y-ph-10+(1-k.a)*6);
+  ctx.save();ctx.globalAlpha=k.a;ctx.fillStyle='#8a6a48';ctx.fillRect(Math.round(x+w/2)-1,py+ph,2,y+30-(py+ph));
+  ctx.fillStyle='#000';ctx.fillRect(px-2,py-2,pw+4,ph+4);ctx.fillStyle='#f4ecd8';ctx.fillRect(px,py,pw,ph);ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(px,py+ph-3,pw,3);
+  ctx.fillStyle='#2a1810';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(k.txt,px+pw/2,py+5);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.restore();}
 function streakKill(){const g=G_;g.streak=(g.streak||0)+1;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero]&&!(g.boss&&g.boss.dead))g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};}
 function pickQ(L,key){const k='_'+key;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===pickQ[k]);pickQ[k]=i;return L[i];}
 function quipStart(){const g=G_,L=QUIPS[g.hero];if(!L)return;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===quipStart.last);quipStart.last=i;g.quip={txt:L[i],t0:g.t};}
