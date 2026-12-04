@@ -7,9 +7,6 @@ const IM={far:img(A.far),NW:Object.fromEntries(Object.entries(A.nawalon).map(([k
 const PR={};for(const k in A.props)PR[k]=img(A.props[k]);
 const PF={};for(const k in A.propsF)PF[k]=img(A.propsF[k]);
 const PL={};for(const k in A.propsL)PL[k]=img(A.propsL[k]);
-const KIBIC=img(A.kibic);
-/* hasła na planszy kibica (losowane; pokazują się w powiększeniu nad nim, gdy bohater podejdzie) */
-const KIBIC_TXT=['NUK LEPSZY','CO TO AI?','BADZIEJ KRUL','KTO TO SINGAPUR','JESTEM NA DIECIE','WILL CODE FOR FOOD','JESTEM TU ZA KARĘ','KTÓRĘDY DO WYJŚCIA?','BRYS POMUSZ!','BENDE KRADŁ GRE!','GDZIE MÓJ SMALEC?','SMALEC PYCHA!','NIE KARMIĆ'];
 const PN={};for(const k in A.propsN)PN[k]=img(A.propsN[k]);
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
 const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}

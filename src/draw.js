@@ -65,7 +65,6 @@ function draw(){
   ctx.save();ctx.translate(sx0,0);
   bgLayers(g.camX);if(!FARMA&&!LODZ&&!NAWA)plinth(g.camX*.6);
   const cx=Math.round(g.camX);ctx.save();ctx.translate(-cx,0);
-  drawKibic(g);
   for(const [k,x] of (FARMA?decoF:LODZ?decoL:NAWA?decoN:deco)){const p=(FARMA?PF:LODZ?PL:NAWA?PN:PR)[k];if(p.complete&&x>cx-200&&x<cx+W+50&&!isPit(x+p.width/2)){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x+p.width/2,G+3,p.width*.5,4,0,0,6.3);ctx.fill();ctx.drawImage(p,x,G-p.height+4);}}
   const t0=Math.floor(cx/32)-1,TI=tilesImg();tileFx(1);
   for(let tx=Math.max(0,t0);tx<=t0+22;tx++){const x=tx*32;
