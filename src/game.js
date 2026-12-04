@@ -42,7 +42,7 @@ function startGame(k){beamStop();musPlay(LODZ?'lodz':FARMA?'farma':'piwnica');/*
   row(3500,G-30,5);row(3905,170,5);row(4335,120,5);row(5205,140,5);row(5795,116,5);row(6505,166,5);row(6800,G-30,6);
   row(260,G-30,5);row(580,170,5);row(1050,G-60,6);row(1725,184,5);row(2255,166,5);row(2445,110,5);row(2760,G-30,6);row(3000,G-70,5);
   G_.coinsL.forEach((c,i)=>c.id=i);G_.barrels.forEach((b,i)=>b.id=i);/* id-ki do statystyk i kontynuacji */
-  msgShow(h.name+(NAWA?' W FUNDACJI NAWALON!':FARMA?' NA FARMIE BADZIEJA!':LODZ?' W NEW ŁÓDŹ CITY!':' W PIWNICY MAREWIKA!'),120);quipStart();
+  msgShow(h.name+(NAWA?' W FUNDACJI NAWALON!':FARMA?' NA FARMIE BADZIEJA!':LODZ?' W NEW ŁÓDŹ CITY!':' W PIWNICY MAREWIKA!'),120);quipStart();G_.kibic=pickKibic();
 }
 function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins=o.coins,ds=o.dialogSeen,stt=o.st;startGame(k);const g=G_;g.coins=coins;g.dialogSeen=ds;g.st=stt;g.st.bossT0=-1;
   const x=c2?CP2+30:c1?CPX+30:120;g.P.x=x;g.camX=Math.max(0,x-256);g.cpDone=c1||c2;g.cp2Done=c2;
@@ -51,6 +51,23 @@ function continueGame(){const o=G_;const k=o.hero,c1=o.cpDone,c2=o.cp2Done,coins
   st.deadE=uni(st.deadE,o.en.filter(e=>e.dead&&e.id!==undefined).map(e=>e.id));st.deadB=uni(st.deadB,o.barrels.filter(b=>b.dead).map(b=>b.id));st.gotC=uni(st.gotC,o.coinsL.filter(c=>c.got&&c.id!==undefined).map(c=>c.id));
   g.en=g.en.filter(e=>e.x>x+80&&!st.deadE.includes(e.id));g.barrels=g.barrels.filter(b=>b.x>x&&!st.deadB.includes(b.id));for(const c of g.caps)if(c.x<x)c.spawned=true;g.coinsL=g.coinsL.filter(c=>c.x>x&&!st.gotC.includes(c.id));
   msgShow(c2?'DRUGIE PODEJŚCIE DO B.R.S!':'WRACAMY DO AKCJI!',100);}
+/* kibic z planszą: raz na mapę, w losowym wolnym miejscu, z losowym hasłem */
+function pickKibic(){const w=108,C=[];/* stoi za dekoracjami, więc może na nie nachodzić */
+  const BAR=[640,1280,1540,2010,2920,3180,3560,4060,4560,4760,5400,6300,6700];
+  for(let x=500;x<ARENA-300;x+=20){const a=x-10,b=x+w+10;let ok=true;
+    for(let t=a;t<=b&&ok;t+=4)if(isPit(t))ok=false;
+    for(const bx of BAR)if(b>bx-22&&a<bx+22)ok=false;
+    for(const cx of [CPX,CP2])if(b>cx-12&&a<cx+34)ok=false;
+    for(const p of plats)if(b>p.x-6&&a<p.x+PLW+6)ok=false;
+    for(const c of G_.coinsL)if(c.x>a-12&&c.x<b+12&&c.y<G-20&&c.y>G-180)ok=false;
+    if(ok)C.push(x);}
+  if(!C.length)return null;return {x:C[Math.floor(Math.random()*C.length)],txt:KIBIC_TXT[Math.floor(Math.random()*KIBIC_TXT.length)]};}
+function drawKibic(g){const k=g.kibic,im=KIBIC;if(!k||!im.complete||k.x<g.camX-140||k.x>g.camX+W+20)return;
+  const w=im.width*2,h=im.height*2,x=k.x,y=G-h+2;ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x+w/2,G+3,w*.42,5,0,0,6.3);ctx.fill();
+  ctx.drawImage(im,x,y,w,h);
+  if(!k.lines){ctx.font='8px "Wujas Pixel",monospace';const L=[];let cur='';for(const wd of k.txt.split(' ')){const t=cur?cur+' '+wd:wd;if(ctx.measureText(t).width<=76||!cur)cur=t;else{L.push(cur);cur=wd;}}if(cur)L.push(cur);k.lines=L;}
+  ctx.font='8px "Wujas Pixel",monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#2a1810';
+  const n=k.lines.length,cy=y+83-(n*10-2)/2;k.lines.forEach((l,i)=>ctx.fillText(l,x+54,Math.round(cy+i*10)));ctx.textAlign='left';ctx.textBaseline='alphabetic';}
 function streakKill(){const g=G_;g.streak=(g.streak||0)+1;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero]&&!(g.boss&&g.boss.dead))g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};}
 function pickQ(L,key){const k='_'+key;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===pickQ[k]);pickQ[k]=i;return L[i];}
 function quipStart(){const g=G_,L=QUIPS[g.hero];if(!L)return;let i;do{i=Math.floor(Math.random()*L.length);}while(L.length>1&&i===quipStart.last);quipStart.last=i;g.quip={txt:L[i],t0:g.t};}

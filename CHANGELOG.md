@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.42.0] — 2026-12-04
+### Dodane
+- **Kibic z planszą.** Na każdej mapie, raz, w losowym wolnym miejscu stoi pulchny kibic z planszą,
+  a na planszy losuje się hasło (np. „GDZIE MÓJ SMALEC?”, „GG EZ”, „PLACKI DO BOJU!”). Stoi za dekoracjami,
+  nie zasłania dziur, beczek, checkpointów, platform ani rzędów złotówek.
+
 ## [0.41.5] — 2026-12-03
 ### Dodane
 - **Farma: nowy dialog Marewika z B.R.S-em** (Andżej, okradziona piwnica i ocalały Mercedes).
@@ -634,7 +640,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.41.5...HEAD
+[Unreleased]: ../../compare/v0.42.0...HEAD
+[0.42.0]: ../../releases/tag/v0.42.0
 [0.41.5]: ../../releases/tag/v0.41.5
 [0.41.4]: ../../releases/tag/v0.41.4
 [0.41.3]: ../../releases/tag/v0.41.3
