@@ -160,7 +160,9 @@ function bubble(text,x,y,shape,col,fs){fs=fs||10;ctx.font=fs+'px "Wujas Pixel",m
   else{const r=12;ctx.moveTo(bx+r,by);ctx.arcTo(bx+w,by,bx+w,by+h,r);ctx.arcTo(bx+w,by+h,bx,by+h,r);ctx.arcTo(bx,by+h,bx,by,r);ctx.arcTo(bx,by,bx+w,by,r);}
   ctx.closePath();ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.moveTo(x-6,by+h-2);ctx.lineTo(x+4,by+h-2);ctx.lineTo(x-4,by+h+12);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillRect(x-5,by+h-5,9,5);
-  ctx.translate(bx+w/2,by+h/2);ctx.rotate(-.04);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(text,1,2);ctx.fillStyle='#111';ctx.fillText(text,0,1);ctx.restore();ctx.textBaseline='top';}
+  ctx.translate(bx+w/2,by+h/2);ctx.rotate(-.04);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(text,1,2);ctx.fillStyle='#111';ctx.fillText(text,0,1);
+  if(text.endsWith('♥')){const hx=-tw/2+ctx.measureText(text.slice(0,-1)).width+ctx.measureText('♥').width/2;ctx.fillStyle='#e8283c';ctx.fillText('♥',hx,1);}
+  ctx.restore();ctx.textBaseline='top';}
 /* tekst na wejście: dymek nad bohaterem przez ok. 2,5 s po starcie mapy */
 function drawQuip(g){const q=g.quip;if(!q||state!=='play'||g.P.dead)return;const a=g.t-q.t0-50;if(a<0)return;if(a>170){g.quip=null;return;}
   const P=g.P,bx=Math.round(P.x-g.camX+P.face*6),by=Math.round(P.y-78),s=Math.min(1,a/5)*(a>160?(170-a)/10:1),sh=q.txt.length>22?'round':g.hero==='b'?'burst':g.hero==='l'?'spike':'round';

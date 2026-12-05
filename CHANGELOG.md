@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.42.4] — 2026-12-05
+### Dodane
+- Nowy tekst przy dobrej passie dla całej trójki: „Ale jestem sleeeeeej! ♥” (z czerwonym serduszkiem).
+- Czcionka Wujas Pixel: dodany znak serduszka ♥.
+
 ## [0.42.3] — 2026-12-04
 ### Usunięte
 - Kibic z planszą wycofany z gry — wróci później w nowej wersji (z transparentem na patyku).
@@ -655,7 +660,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.42.3...HEAD
+[Unreleased]: ../../compare/v0.42.4...HEAD
+[0.42.4]: ../../releases/tag/v0.42.4
 [0.42.3]: ../../releases/tag/v0.42.3
 [0.42.2]: ../../releases/tag/v0.42.2
 [0.42.1]: ../../releases/tag/v0.42.1
