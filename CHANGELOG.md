@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.44.0] — 2026-12-07
+### Dodane
+- **Logo studia Wujasoft Games na starcie.** Po włączeniu gry plansza „NACIŚNIJ COKOLWIEK”, potem pikselowe logo
+  discorda WUJASOWO (ring z wąsem) spada z odbiciem, litery WUJASOFT wskakują po kolei, a na koniec błyska napis GAMES; wąs na koniec drga.
+  Do tego dżingiel w stylu NES (syntezator, bez plików), głośność według suwaka MUZYKA. Każdy klawisz, klik albo przycisk pada pomija logo.
+- Dzięki planszy startowej przeglądarka odblokowuje dźwięk od razu, więc muzyka menu gra już na ekranie tytułowym.
+- AUTORZY: nagłówek „WUJASOFT GAMES”.
+
 ## [0.43.0] — 2026-12-07
 ### Dodane
 - **Muzyka Fundacji „Nawalon”** (97 BPM) — mapa ma wreszcie własny motyw zamiast muzyki z Piwnicy.

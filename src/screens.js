@@ -1,7 +1,7 @@
 'use strict';
 /* Ekran tytułowy, menu, wybór bohatera */
 /* ---------------- screens ---------------- */
-let state='title';
+let state='boot';
 const $=id=>document.getElementById(id);
 $('logo').src=A.logo;
 let tstate='intro',msel=0,psel=0;
@@ -42,7 +42,7 @@ function ctrlKey(code){const n=CTRL.length*2;
   else if(code==='Enter'||code==='Space')ctrlAct();}
 function panel(k){tstate='panel';const p=$('panel');
   if(k==='ctrl'){PANELK='ctrl';csel=0;renderCtrl();p.classList.add('on');return;}PANELK=k;
-  p.innerHTML=('<h2>AUTORZY</h2>Pomysł, postaci i plansze: Nook<br>Muzyka: Nook (Suno)<br>Kod i efekty dźwiękowe: Claude<br>Grafika: SpriteCook, Sorceress, Sprite Flow'
+  p.innerHTML=('<h2>AUTORZY</h2><b style="color:var(--gold);font-weight:normal">WUJASOFT GAMES</b><br>Pomysł, postaci i plansze: Nook<br>Muzyka: Nook (Suno)<br>Kod i efekty dźwiękowe: Claude<br>Grafika: SpriteCook, Sorceress, Sprite Flow'
      +'<div class="thx"><b>Specjalne podziękowania</b> dla społeczności discordowego serwera <b>WUJASOWO</b> za inspirację. Konkretnie: BrS, Natalia, Błażejek, Maverick, Gucio, Blizzu, Loki, Sosna, Ghost Ripper, Miciia, Frostii, Swifty, Miodkova, Decooo, Barto, Makaronik. Jeśli kogoś nie wymieniłem z ksywki, to przepraszam.'
      +'<br><br>Oddzielne podziękowania dla mojej żony – <b>Ev</b>, która bezustannie wspiera mnie w działaniach.'
      +'<br><br>Jeśli choć raz zagraliście i bawiliście się dobrze, to kłaniam się Wam bardzo nisko.</div>')+'<div class="hint">Enter, Esc albo kliknij, żeby wrócić</div>';p.classList.add('on');}
@@ -61,6 +61,7 @@ function renderSel(){[...$('cards').children].forEach((c,i)=>c.classList.toggle(
 function showSelect(){if(ac){musInit();musLoad(NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'piwnica');musLoad('win');musLoad('over');}state='select';$('title').classList.remove('on');$('select').classList.add('on');renderSel();slock=false;}
 function pickHero(){slock=true;S.ult();setTimeout(()=>{$('select').classList.remove('on');startGame(ORDER[ssel]);},700);}
 function onKey(code){
+  if(state==='boot'||state==='splash'){splashKey();return;}
   const ok=['Enter','Space','KeyZ','KeyX','KeyJ','KeyK'].includes(code);
   if(state==='title'&&code==='KeyF'){cyclePreview();S.ok();if(tstate==='menu')renderMenu();}
   if(state==='title'){if(tstate==='press'&&ok)pressStart();else if(tstate==='menu'){if(code==='ArrowUp'||code==='KeyW'){msel=(msel+MENU.length-1)%MENU.length;S.blip();renderMenu();}else if(code==='ArrowDown'||code==='KeyS'){msel=(msel+1)%MENU.length;S.blip();renderMenu();}

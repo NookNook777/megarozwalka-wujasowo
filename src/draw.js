@@ -57,6 +57,7 @@ function drawTitle(t,noTrio){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#05040
     ctx.drawImage(im,f*FW,0,FW,FW,x-(FW/2-4),G-(FW-1),FW,FW);});
   ctx.fillStyle='rgba(5,3,12,.25)';ctx.fillRect(0,0,W,H);}
 function draw(){
+  if(state==='boot'||state==='splash'){drawLogo();return;}
   if(state==='title'){drawTitleCycle(st);return;}
   if(state==='select'){drawTitleCycle(st,true);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(6,4,14,.55)';ctx.fillRect(0,0,W,H);return;}
   const g=G_;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050408';ctx.fillRect(0,0,W,H);
