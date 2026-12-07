@@ -17,4 +17,4 @@ function frame(now){musTick();acc+=Math.min(100,now-last);last=now;
   const btn=(el,k,tk)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);au();T[k]=1;if(tk)T[tk]=1;el.classList.add('on');});const up=()=>{T[k]=0;el.classList.remove('on');};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);};
   btn($('bJ'),'j','tj');btn($('bF'),'f');btn($('bU'),'x','tx');$('bP').addEventListener('pointerdown',e=>{e.preventDefault();T.tp=1;});$('bV').addEventListener('pointerdown',e=>{e.preventDefault();au();T.tv=1;});})();
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('8px "Wujas Pixel"','AZaz09'),document.fonts.load('8px "Wujas Pixel"','ąćęłńóśźżĄĆĘŁŃÓŚŹŻ')]).catch(()=>{}):Promise.resolve()).finally(()=>{});
-showTitle();requestAnimationFrame(frame);
+showBoot();requestAnimationFrame(frame);
