@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.43.0] — 2026-12-07
+### Dodane
+- **Muzyka Fundacji „Nawalon”** (97 BPM) — mapa ma wreszcie własny motyw zamiast muzyki z Piwnicy.
+  Głośność wyrównana do pozostałych poziomów (~−14 LUFS).
+
 ## [0.42.4] — 2026-12-05
 ### Dodane
 - Nowy tekst przy dobrej passie dla całej trójki: „Ale jestem sleeeeeej! ♥” (z czerwonym serduszkiem).
@@ -660,7 +665,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.42.4...HEAD
+[Unreleased]: ../../compare/v0.43.0...HEAD
+[0.43.0]: ../../releases/tag/v0.43.0
 [0.42.4]: ../../releases/tag/v0.42.4
 [0.42.3]: ../../releases/tag/v0.42.3
 [0.42.2]: ../../releases/tag/v0.42.2
