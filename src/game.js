@@ -37,7 +37,7 @@ function startGame(k){beamStop();musPlay(NAWA?'nawalon':LODZ?'lodz':FARMA?'farma
     barrels:[[640,G],[1280,G],[1540,G],[2010,G],[2470,140],[2920,G],[3180,G],[3560,G],[3950,200],[4060,G],[4560,G],[4760,G],[5400,G],[5820,146],[6300,G],[6700,G]].map(([x,y])=>({x,y,hp:3,dead:false,flash:0})),
     coinsL:[],caps:[{x:700,spawned:false},{x:1600,spawned:false},{x:2450,spawned:false},{x:3800,spawned:false},{x:4900,spawned:false},{x:6350,spawned:false,k:'dopalka'}],capsA:[],
     en:SPAWN.map(([k,x,y],id)=>({id,k,x,y:y||G,vx:0,vy:0,hp:ET[k].hp,face:-1,active:false,t:0,cd:60+Math.random()*60,at:-1,flash:0,dead:false,ground:true})),
-    boss:{x:LEN-270,hp:160,max:160,yo:0,vy:0,phase:1,talk:null,flash:0,dead:false,t:0,cd:120,active:false,st:'walk',stT:0,dir:-1,step:0,at:0,fa:{hp:45,max:45,dead:false,flash:0,cd:40,t:-1,vul:0},ba:{hp:45,max:45,dead:false,flash:0,cd:95,t:-1,vul:0}}};
+    boss:{x:LEN-270,hp:BOSS_HP,max:BOSS_HP,yo:0,vy:0,phase:1,talk:null,flash:0,dead:false,t:0,cd:120,active:false,st:'walk',stT:0,dir:-1,step:0,at:0,fa:{hp:45,max:45,dead:false,flash:0,cd:40,t:-1,vul:0},ba:{hp:45,max:45,dead:false,flash:0,cd:95,t:-1,vul:0}}};
   const C=G_.coinsL;const row=(x0,y,n)=>{for(let i=0;i<n;i++)C.push({x:x0+i*22,y,got:false});};
   row(3500,G-30,5);row(3905,170,5);row(4335,120,5);row(5205,140,5);row(5795,116,5);row(6505,166,5);row(6800,G-30,6);
   row(260,G-30,5);row(580,170,5);row(1050,G-60,6);row(1725,184,5);row(2255,166,5);row(2445,110,5);row(2760,G-30,6);row(3000,G-70,5);
@@ -131,7 +131,7 @@ function update(){
     for(const c of g.capsA){if(c.dead)continue;if(Math.abs(b.x-c.x)<18&&Math.abs(b.y-c.y)<12){b.dead=1;c.dead=true;boom(c.x,c.y,1);S.boom();dropItem(c.x,c.y,c.k);}}
     const bs=g.boss;if(!bs.dead&&bs.active&&bs.x<g.camX+W-20){const mul=(g.ultT>0&&g.hero==='m'?2:1);let ah=armHit(bs,b);if(ah&&b.hit&&b.hit.has(bs[ah]))ah=null;if(ah&&b.seed&&!(bs[ah].t>=0||bs[ah].vul>0))ah=null;/* pestki Tuptusia przelatują przez opancerzone ramię */
       if(ah){hitMark(b);hitArm(bs[ah],b.dmg*mul,b.x,b.y,ah==='fa');if(b.pierce)(b.hit=b.hit||new Set()).add(bs[ah]);else b.dead=1;}else if(!(b.hit&&b.hit.has(bs))){const HB=bxr(bs,48,118),BB=bxr(bs,34,160);const head=(bs.st==='whistle'||bs.st==='stagger')&&b.x>HB[0]&&b.x<HB[1]&&b.y>G-200+bs.yo&&b.y<G-118+bs.yo;
-      if(head){hitMark(b);dmgBoss(b.dmg*mul*3,true,b.x,b.y);spark(b.x,b.y,'#ffe066');spark(b.x,b.y,'#fff');if(b.pierce)(b.hit=b.hit||new Set()).add(bs);else b.dead=1;}
+      if(head){hitMark(b);dmgBoss(b.dmg*mul*HEAD_MUL,true,b.x,b.y);spark(b.x,b.y,'#ffe066');spark(b.x,b.y,'#fff');if(b.pierce)(b.hit=b.hit||new Set()).add(bs);else b.dead=1;}
       else if(b.x>BB[0]&&b.x<BB[1]&&b.y>G-200+bs.yo&&b.y<G+bs.yo&&!baBand(bs,b)){hitMark(b);dmgBoss(b.dmg*mul*(b.seed?.6:.2),false,b.x,b.y);spark(b.x,b.y,'#ff8ad0');if(b.pierce)(b.hit=b.hit||new Set()).add(bs);else b.dead=1;}}}
     if(!b.dead&&b.y<2&&b.vy<0&&fxOn('kapsle')&&!b.bounced){b.bounced=1;b.vy=Math.abs(b.vy);b.y=2;b.hit=null;spark(b.x,b.y+2,'#ffb030');}/* sufit (górna krawędź ekranu) */
     if(!b.dead&&(b.x<g.camX-2||b.x>g.camX+W+2)&&fxOn('kapsle')&&!b.bounced){b.bounced=1;b.vx=-b.vx;b.x=Math.max(g.camX,Math.min(g.camX+W,b.x));b.hit=null;spark(b.x,b.y,'#ffb030');}

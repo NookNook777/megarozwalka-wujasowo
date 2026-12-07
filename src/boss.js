@@ -21,7 +21,7 @@ function armsAI(g,bs,P,enr){if(bs.fa.vul>0)bs.fa.vul--;if(bs.ba.vul>0)bs.ba.vul-
         g.eb.push({x:sx,y:sy,vx:dx/T,vy:(dy-.5*gg*T*T)/T,g:gg,r:7,k:'bag',dmg:20,rot:0});noise(.2,.25,1200,200);}
       if(ba.t>=34){ba.t=-1;ba.vul=70;}}else if(--ba.cd<=0){ba.t=0;ba.vul=0;ba.cd=enr?100:140;}}}
 function hitArm(a,d,x,y,isFront){const g=G_,bs=g.boss;if(!(a.t>=0||a.vul>0)){for(let i=0;i<3;i++)g.parts.push({x,y,vx:-1-Math.random()*2,vy:(Math.random()-.5)*3,life:8,c:'#d8d8e0',s:1});if((g.t&3)===0)beep(1900,1500,.03,.03,'square');return;}a.hp-=d;a.flash=4;dnum(x,y,d,'#ffb030');beep(700,250,.04,.05);spark(x,y,'#ffd060');
-  if(a.hp<=0&&!a.dead){a.dead=true;a.t=-1;boom(x,y,3);S.big();g.shake=12;dmgBoss(12);dropCoins(x,y,6);msgShow(isFront?'PIĘŚĆ ZNISZCZONA!':'MOŹDZIERZ ZNISZCZONY!',90);
+  if(a.hp<=0&&!a.dead){a.dead=true;a.t=-1;boom(x,y,3);S.big();g.shake=12;dmgBoss(Math.round(bs.max*.075));dropCoins(x,y,6);msgShow(isFront?'PIĘŚĆ ZNISZCZONA!':'MOŹDZIERZ ZNISZCZONY!',90);
     if(bs.fa.dead&&bs.ba.dead){msgShow('B.R.S WPADA W SZAŁ!',100);fiuFiu();}}}
 function drawArm(bs,front,t){const a=front?bs.fa:bs.ba,p=front?faPos(bs):baPos(bs),A2=front?AF:AB,im=UP[front?'arm_front':'arm_back'];if(!im.complete)return;
   ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));if((bs.face||-1)>0)ctx.scale(-1,1);
@@ -146,7 +146,7 @@ function drawDnum(){const g=G_;if(!g.dn)return;ctx.font='8px "Wujas Pixel",monos
    4 s ciągłego promienia przez cały ekran w stronę, w którą patrzy (można się obracać, nie można chodzić ani skakać).
    Balans: łącznie ~40 HP bossa (25%, jak granat Badziejka) bez kary 20% za ciało; ramiona dostają ~36 (nie
    rozwala ramienia w pojedynkę); zwykli wrogowie topią się szybko; promień kasuje wrogie pociski. Łysa nietykalna. */
-const BEAM_T=240,BEAM_TICK=4,BEAM_BOSS=40/(BEAM_T/BEAM_TICK),BEAM_ARM=.6,BEAM_EN=2;
+const BEAM_T=240,BEAM_TICK=4,BEAM_BOSS=BOSS_HP*.25/(BEAM_T/BEAM_TICK),BEAM_ARM=.6,BEAM_EN=2;
 let beamOsc=null;
 function beamStart(){const g=G_;g.beamT=0;g.shake=6;if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),gg=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();
   o.type='sawtooth';o.frequency.value=92;o2.type='square';o2.frequency.value=184.7;lf.frequency.value=14;lg.gain.value=18;lf.connect(lg);lg.connect(o.frequency);
