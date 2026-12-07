@@ -8,6 +8,13 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.44.1] — 2026-12-07
+### Zmienione — balans
+- **Agent B.R.S był za miękki** (tester: boss w 9 s Łysą). Boss ma teraz **480 HP** (było 160), a trafienie
+  w głowę liczy się **×2** (było ×3). Przy dobrej grze walka trwa ok. 4–5× dłużej.
+- Ulty i zniszczenie ramion skalują się z HP bossa, więc dalej zabierają tyle samo procent co wcześniej
+  (promień Łysej 25%, flesz Badziejka 25%, ramię 7,5%).
+
 ## [0.44.0] — 2026-12-07
 ### Dodane
 - **Logo studia Wujasoft Games na starcie.** Po włączeniu gry plansza „NACIŚNIJ COKOLWIEK”, potem pikselowe logo
@@ -15,13 +22,6 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
   Do tego dżingiel w stylu NES (syntezator, bez plików), głośność według suwaka MUZYKA. Każdy klawisz, klik albo przycisk pada pomija logo.
 - Dzięki planszy startowej przeglądarka odblokowuje dźwięk od razu, więc muzyka menu gra już na ekranie tytułowym.
 - AUTORZY: nagłówek „WUJASOFT GAMES”.
-
-## [0.43.1] — 2026-12-07
-### Zmienione — balans
-- **Agent B.R.S był za miękki** (tester: boss w 9 s Łysą). Boss ma teraz **480 HP** (było 160), a trafienie
-  w głowę liczy się **×2** (było ×3). Przy dobrej grze walka trwa ok. 4–5× dłużej.
-- Ulty i zniszczenie ramion skalują się z HP bossa, więc dalej zabierają tyle samo procent co wcześniej
-  (promień Łysej 25%, flesz Badziejka 25%, ramię 7,5%).
 
 ## [0.43.0] — 2026-12-07
 ### Dodane
@@ -680,8 +680,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.43.1...HEAD
-[0.43.1]: ../../releases/tag/v0.43.1
+[Unreleased]: ../../compare/v0.44.1...HEAD
+[0.44.1]: ../../releases/tag/v0.44.1
 [0.43.0]: ../../releases/tag/v0.43.0
 [0.42.4]: ../../releases/tag/v0.42.4
 [0.42.3]: ../../releases/tag/v0.42.3
