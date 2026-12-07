@@ -682,6 +682,7 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 
 [Unreleased]: ../../compare/v0.44.1...HEAD
 [0.44.1]: ../../releases/tag/v0.44.1
+[0.44.0]: ../../releases/tag/v0.44.0
 [0.43.0]: ../../releases/tag/v0.43.0
 [0.42.4]: ../../releases/tag/v0.42.4
 [0.42.3]: ../../releases/tag/v0.42.3
