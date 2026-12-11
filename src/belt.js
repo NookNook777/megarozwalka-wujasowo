@@ -111,7 +111,7 @@ function drawSwif(e){shadow(e.x-g.camX,e.y,22,0);const o={flash:!!(e.flash&1)};l
   else if(e.at>=0){n='sw_throw';i=Math.min(BSM.sw_throw.n-1,e.at>>2);}
   else{n='sw_ride';i=e.t>>2;}
   bFrame(n,i,e.x-g.camX,e.y,e.face,o);}
-function spawn(k,side){if(k==='kark'&&!g.karkN){g.karkN=1;msg('KARK ZA DRZWIAMI!|strzelaj z wyskoku albo od tyłu',150);}const T=ET[k],x=side==='L'?g.camX-(k==='swif'?80:40):g.camX+W+(k==='swif'?80:40);g.en.push({k,x,y:rnd(Y0+6,Y1-4),hp:T.hp,face:side==='L'?1:-1,t:0,cd:rnd(40,T.cd||60),at:-1,flash:0,off:rnd(-8,8),bite:0});}
+function spawn(k,side){if(k==='kark'&&!g.karkN){g.karkN=1;msg('KARK ZA DRZWIAMI!|strzelaj z wyskoku albo od tyłu',150);}const T=ET[k],x=side==='L'?g.camX-(k==='swif'?80:30):g.camX+W+(k==='swif'?80:30);g.en.push({k,x,y:rnd(Y0+6,Y1-4),hp:T.hp,face:side==='L'?1:-1,t:0,cd:rnd(40,T.cd||60),at:-1,flash:0,off:rnd(-8,8),bite:0});}
 /* ---------- logika ---------- */
 function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g.dmgFlash--;g.tilt=(g.tilt||0)+((g.dlg?DLG_TILT:0)-(g.tilt||0))*.15;if(Math.abs(g.tilt)<.3)g.tilt=g.dlg?g.tilt:0;if(g.msgT>0)g.msgT--;if(g.done)return;
   if(g.shake>0)g.shake--;/* wstrząs gaśnie wszędzie (wcześniej tylko w zaułku — na ulicy trząsł w nieskończoność) */
@@ -142,11 +142,11 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
     const M=A.heroes[g.hero].meta[P.anim];if(++P.ft>=(P.anim==='run'?4:P.anim==='idle'?8:5)){P.ft=0;P.fi=((P.fi||0)+1)%M.order.length;}P.fr=M.order[(P.fi||0)%M.order.length];}
   /* kamera i areny */
   const A_=ARENAS[g.ai];
-  if(g.scene==='alley'){}else if(g.lock<0){const tg=clamp(Math.max(g.camX,P.x-240),0,END-W+120),d=tg-g.camX;g.camX+=Math.min(d,Math.max(2.6,Math.min(d*.06,5)));if(A_&&g.camX>=A_.x){g.camX=A_.x;g.lock=g.ai;g.wave=0;g.waveT=40;g.go=0;g.sign={name:A_.name,t:0};if(A_.tram)g.tramT=200;}}
-  else{const AR=ARENAS[g.lock];if(g.waveT>0&&--g.waveT===0){const [k,s,n]=AR.waves[g.wave];g.spq=g.spq||[];for(let i=0;i<n;i++)g.spq.push({k,s,t:i*21});}
+  if(g.scene==='alley'){}else if(g.lock<0){const tg=clamp(Math.max(g.camX,P.x-240),0,END-W+120),d=tg-g.camX;g.camX+=Math.min(d,Math.max(2.6,Math.min(d*.06,5)));if(A_&&g.camX>=A_.x){g.camX=A_.x;g.lock=g.ai;g.wave=0;g.waveT=24;g.go=0;g.sign={name:A_.name,t:0};if(A_.tram)g.tramT=200;}}
+  else{const AR=ARENAS[g.lock];if(g.waveT>0&&--g.waveT===0){const [k,s,n]=AR.waves[g.wave];g.spq=g.spq||[];for(let i=0;i<n;i++)g.spq.push({k,s,t:i*16});}
     /* kolejka wejść liczona w klatkach (wcześniej setTimeout: wrogowie wchodzili w pauzie, a fala potrafiła się skończyć, zanim weszli wszyscy) */
     if(g.spq&&g.spq.length){for(const q of g.spq)q.t--;while(g.spq.length&&g.spq[0].t<=0){const q=g.spq.shift();spawn(q.k,q.s);}}
-    if(g.waveT<=0&&g.en.length===0&&!(g.spq&&g.spq.length)){g.wave++;if(g.wave<AR.waves.length)g.waveT=50;else{g.lock=-1;g.ai++;if(g.ai>=2)g.cpDone=true;g.go=200;g.tram=null;msg(g.ai<ARENAS.length?'DALEJ →':'NA KONIEC ULICY →',90);}}
+    if(g.waveT<=0&&!g.en.some(e=>e.hp>0)&&!(g.spq&&g.spq.length)){g.wave++;if(g.wave<AR.waves.length)g.waveT=18;/* następna fala rusza, gdy padnie ostatni żywy (trupy jeszcze gasną) */else{g.lock=-1;g.ai++;if(g.ai>=2)g.cpDone=true;g.go=200;g.tram=null;msg(g.ai<ARENAS.length?'DALEJ →':'NA KONIEC ULICY →',90);}}
     if(AR.tram){if(!g.tram&&--g.tramT<=0){g.tram={st:'warn',t:0,x:g.camX+W+40};bell();}}}
   if(g.go>0)g.go--;
   if(g.scene==='street'&&g.ai>=ARENAS.length&&P.x>END-60&&!g.trans)g.trans=36;
@@ -169,7 +169,7 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
   /* wrogowie */
   for(const e of g.en){const T=ET[e.k];e.t++;if(e.flash>0)e.flash--;if(e.hp<=0)continue;const dx=P.x-e.x,dy=(P.y+e.off)-e.y;
     if(e.k==='swif'){swifAI(e,P,dx);continue;}
-    if(MOBAI[e.k]){MOBAI[e.k](e,P,dx,dy);e.y=clamp(e.y,Y0,Y1);continue;}
+    if(MOBAI[e.k]){if(e.hp>0&&g.lock>=0&&!inArena(e)){const s_=e.x<g.camX+W/2?1:-1;e.x+=s_*2;if(!e.st)e.face=s_;}/* wejście na ekran szybkim krokiem — bez długiego czekania na falę */MOBAI[e.k](e,P,dx,dy);e.y=clamp(e.y,Y0,Y1);continue;}
     if(e.at>=0){e.at++;if(e.at===14){const hz=e.k==='kan'?50:40;g.eb.push({x:e.x+e.face*22,y:e.y,hz,vx:e.face*(e.k==='kan'?4.6:3.3),k:e.k,life:160});beep(e.k==='kan'?260:420,120,.12,.04,'sawtooth');}if(e.at>=24)e.at=-1;continue;}
     if(e.k==='rat'&&e.back>0){e.back--;moveBody(e,-Math.sign(dx)*2.2,0,0);}
     else if(e.k==='rat'){e.face=Math.sign(dx)||e.face;const ox=e.x,oy=e.y;moveBody(e,Math.sign(dx)*T.spd*(Math.abs(dx)>14?1:0),clamp(dy,-1.2,1.2),0);if(e.x===ox&&Math.abs(dx)>14)moveBody(e,0,(e.y<P.y?-1:1)*1.4,0);

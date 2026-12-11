@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.4] — 2026-12-11
+### Zmienione
+- New Łódź City: **krótsze przestoje między falami.** Następna fala rusza, gdy padnie ostatni żywy wróg (nie trzeba czekać, aż zgasną trupy),
+  przerwa między falami jest ok. 3× krótsza, wrogowie wchodzą bliżej krawędzi i szybkim krokiem, dopóki nie są na ekranie,
+  a w fali wchodzą jeden po drugim w krótszych odstępach. W teście ulica od startu do zaułka przeszła się o ok. 1/3 szybciej.
+
 ## [0.45.3] — 2026-12-11
 ### Dodane
 - New Łódź City: **lekki magnes na fanty.** Złotówki, kebaby i dopałki w promieniu ok. 55 px same podjeżdżają do bohatera, a zbierają się z trochę większego obszaru.
@@ -727,7 +733,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.3...HEAD
+[Unreleased]: ../../compare/v0.45.4...HEAD
+[0.45.4]: ../../releases/tag/v0.45.4
 [0.45.3]: ../../releases/tag/v0.45.3
 [0.45.2]: ../../releases/tag/v0.45.2
 [0.45.1]: ../../releases/tag/v0.45.1
