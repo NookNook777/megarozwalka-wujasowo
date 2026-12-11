@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.5] — 2026-12-11
+### Poprawione
+- New Łódź City: kupka śmieci z prawego dolnego rogu UL. LUTOMIERSKIEJ przesunięta między areny. Stała na samej krawędzi ekranu,
+  w połowie za kadrem; wrogowie już od 0.45.3 przez nią przechodzą, a teraz nie zasłania też wejścia na arenę.
+
 ## [0.45.4] — 2026-12-11
 ### Zmienione
 - New Łódź City: **krótsze przestoje między falami.** Następna fala rusza, gdy padnie ostatni żywy wróg (nie trzeba czekać, aż zgasną trupy),
@@ -733,7 +738,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.4...HEAD
+[Unreleased]: ../../compare/v0.45.5...HEAD
+[0.45.5]: ../../releases/tag/v0.45.5
 [0.45.4]: ../../releases/tag/v0.45.4
 [0.45.3]: ../../releases/tag/v0.45.3
 [0.45.2]: ../../releases/tag/v0.45.2

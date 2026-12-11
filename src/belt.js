@@ -33,7 +33,7 @@ const SIGNS=[['barto',373,69,''],['barto',1690,74,''],['long',980,70,'MEMEFAKTUR
 const BOXTXT=[[41,98,64,20,'LOVE KROVE','#3a0838',1],[306,98,64,20,'BAR|U ZBYCHA','#3a0838',1],
   [492,119,62,11,'LOMBARD','#063640'],[1314,107,82,16,'CHWILÓWKI','#3a0838'],[2602,63,61,18,'SKUP|ZŁOMU','#3a0838'],
   [2843,95,33,14,'GSM','#3a0838'],[3115,110,53,12,'BARBER','#3a0838']];
-const BREAK=[['kosz',380,262],['automat',900,250],['smieci',1150,340],['kosz',1700,330],['automat',2050,256],['kosz',2700,264],['smieci',2950,338],['automat',3500,252],['kosz',3800,334]];
+const BREAK=[['kosz',380,262],['automat',900,250],['smieci',1250,340]/* przesunięta: stała na prawej krawędzi 1. areny, w połowie za ekranem */,['kosz',1700,330],['automat',2050,256],['kosz',2700,264],['smieci',2950,338],['automat',3500,252],['kosz',3800,334]];
 /* ---------- dźwięk ---------- */
 function bell(){[0,.18,.36,.54].forEach(d=>setTimeout(()=>{beep(1560,1500,.14,.05,'triangle');beep(2340,2300,.12,.025,'sine');},d*1000));}
 /* ---------- wejście: z głównej gry (klawisze z ustawień, pad, dotyk) ---------- */
