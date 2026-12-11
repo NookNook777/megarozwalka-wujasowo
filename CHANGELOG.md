@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.1] — 2026-12-11
+### Poprawione
+- New Łódź City: pociski (flaszki Butelkarza, fala z maczety Ghosta, kule wrogów i bohaterów) rysują się teraz w kolejności głębokości
+  jak postacie. Flaszka rzucona zza tramwaju chowa się za nim, a fala Ghosta sunąca dalszym pasem nie wyskakuje już przed gracza.
+
 ## [0.45.0] — 2026-12-11
 ### Zmienione
 - **New Łódź City w nowej formie: chodzona bijatyka w stylu Double Dragon / Final Fight (ze strzelaniem).**
@@ -708,7 +713,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.0...HEAD
+[Unreleased]: ../../compare/v0.45.1...HEAD
+[0.45.1]: ../../releases/tag/v0.45.1
 [0.45.0]: ../../releases/tag/v0.45.0
 [0.44.1]: ../../releases/tag/v0.44.1
 [0.44.0]: ../../releases/tag/v0.44.0
