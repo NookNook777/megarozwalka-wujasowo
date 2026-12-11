@@ -29,7 +29,7 @@ const decoN=buildDeco(DECON_SZ,['fikus','dystrybutor','krzeslo','lozko','znak','
 const decoL=buildDeco(DECOL_SZ,['automat','robot','auto','kosz','holo','smieci','strzalka','hulajnoga','serwery','wozek','kosz','robot','automat','smieci','holo','auto','strzalka','hulajnoga','serwery','wozek']);
 const deco=[['car',3480],['tires',3640],['pallet',3980],['shelf',4120],['cabinet',4620],['can',4700],['rubble',4880],['car',5320],['shelf',5480],['tires',5900],['cabinet',6240],['rubble',6400],['pallet',6620],['can',6780],['car',40],['tires',300],['shelf',420],['pallet',760],['cabinet',1120],['can',1200],['rubble',1430],['shelf',1980],['tires',2100],['car',2850],['cabinet',3060]];
 let G_={};
-function startGame(k){beamStop();musPlay(NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'piwnica');
+function startGame(k){beamStop();if(LODZ){BELT.start(k);return;}/* New Łódź City: osobny silnik beat'em up (src/belt.js) */musPlay(NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'piwnica');
   state='play';const h=HEROES[k];
   G_={st:{deadE:[],deadB:[],gotC:[],enTotal:SPAWN.length,time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1},hero:k,h,t:0,lives:3,hp:100,dmgFlash:0,cpDone:false,cp2Done:false,coins:0,wl:1,armor:0,barrier:0,ult:0,ultT:0,magnet:false,fast:false,msg:'',msgT:0,flash:0,shake:0,banner:0,
     P:{x:120,y:G,vx:0,vy:0,face:1,ground:true,coyote:0,buf:0,cd:0,anim:'idle',fr:0,fi:0,ft:0,inv:60,shotT:0,flashT:0,hitT:0,kb:0,dead:false},
@@ -69,7 +69,7 @@ function hitMark(b){if(!b.h&&!b.seed){b.h=1;G_.st.hits++;}}
 function killFall(){const g=G_,P=g.P;g.streak=0;S.hurt();g.hp-=30*DIFF;g.st.dmg+=30*DIFF;g.dmgFlash=10;
   if(g.hp<=0){g.lives--;g.st.deaths++;g.wl=Math.max(1,g.wl-1);if(g.lives<=0){g.hp=0;state='over';g.t=0;return false;}g.hp=100;msgShow('ZOSTAŁO ŻYĆ: '+g.lives,70);}else msgShow('UPS! -30 HP',50);return true;}
 function update(){
-  poll();const g=G_;if(!g.P)return;g.t++;
+  poll();const g=G_;if(g&&g.belt){BELT.tick();return;}if(!g.P)return;g.t++;
   if(state==='pause'){if(I.pp)state='play';return;}
   if(state==='win'||state==='over'){for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.life--;}g.parts=g.parts.filter(p=>p.life>0);if(g.boss.dead&&g.boss.t<150){g.boss.t++;if(g.boss.t%6===0)boom(g.boss.x+20+Math.random()*140,G-20-Math.random()*140,2);}return;}
   if(state==='ultcut'){updCut();return;}

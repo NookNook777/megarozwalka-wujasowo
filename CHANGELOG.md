@@ -8,6 +8,34 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.0] — 2026-12-11
+### Zmienione
+- **New Łódź City w nowej formie: chodzona bijatyka w stylu Double Dragon / Final Fight (ze strzelaniem).**
+  Chodzisz po ulicy także w głąb (GÓRA / DÓŁ), skaczesz nad pociskami i kałużami ognia. Mapę wybiera się jak dotąd (MENU → MAPA).
+  - Cztery areny z falami wrogów na memicznych ulicach Bałut: UL. LUTOMIERSKA, UL. RYBNA, UL. LIMANOWSKIEGO (z tramwajem) i BAŁUCKI RYNEK.
+    Przy wejściu na arenę wjeżdża niebieska tabliczka z nazwą ulicy, kamera staje do końca fal, a potem „IDŹ, BO SIĘ ŚCIEMNIA”.
+  - Gang Ghosta, każdy z własnymi animacjami: **Dresopunk** (kij z gwoździami), **Neonka** (serie z uzi), **Butelkarz** (każda flaszka to mołotow
+    z kałużą ognia) i **Kark** (drzwi od auta jako tarcza; z przodu nie przebijesz, trzeba z wyskoku albo od tyłu).
+  - Wrogów da się trafić dopiero, gdy cali wejdą na ekran, i dopiero wtedy mogą strzelać.
+  - **Robot Barto Express** co jakiś czas przejeżdża przez ulicę; zestrzel go, to zostawi dopałkę i złotówki.
+  - **Tramwaj na Limanowskiego**: krótkie ostrzeżenie (ok. 0,9 s) i 55 obrażeń z ogłuszeniem; nietykalność i ulty nie chronią, trzeba zejść z torów.
+  - Poziom broni rośnie z dopałek jak na innych mapach, ale strzały rozchodzą się w głąb ulicy.
+  - Neony i szyldy z napisami: MEMEFAKTURA, ŻABKA 2077, MEMPK, PIWO 24H, ZAKŁADY U BUKA, MEGAZUS, LOVE KROVE, BAR U ZBYCHA, LOMBARD, CHWILÓWKI, SKUP ZŁOMU, GSM, BARBER.
+- **Nowi bossowie w zaułku przy UL. PIWNA, pod klubem KLUB DE WOLAJ: Lady M i Ghost Rypiarz** (zamiast walki z poprzedniej wersji mapy).
+  - **Lady M**: szybka, z dwoma pistoletami. Celownik, który goni gracza i po zablokowaniu strzela, seria w biegu, salto ze strzałami, odskoki.
+    Przy przeładowaniu („Przeładowuję!”) dostaje podwójne obrażenia. Cały czas się z gracza nabija („Za wolno, kolego!” / „koleżanko!” przy Łysej).
+    Po porażce teleportuje się.
+  - **Ghost Rypiarz** spada z nieba, gdy Lady padnie: shotgun z bliska, maczeta, kopnięte puszki, fala z maczety sunąca po ziemi
+    (unik: skok albo zejście z linii) i taran (42 obrażeń, odrzut, ogłuszenie). Po taranie w ścianę jest oszołomiony i dostaje ×1,5.
+    Poniżej 40% HP wpada w furię, a po 70 s walki w szał (enrage): taranuje bez przerwy. Licznik „SZAŁ ZA” widać pod paskiem życia.
+  - Dialogi w stylu reszty gry (portrety, ramka u dołu), dymki tego samego kształtu co u B.R.S-a.
+    Na koniec Ghost klęka i wrzeszczy „NnNiiIieEeEeEeEe!!!!11”.
+- Na mapie działa to, co na pozostałych: 3 życia i kontynuacja (od początku, od UL. LIMANOWSKIEGO albo od bossów), pauza z głośnością,
+  ulty z cutscenkami, docinka (V), teksty na wejście / przy dobrej passie / przy śmierci, ekran zwycięstwa ze statystykami i rangą.
+  Marewik dostaje o 20% mniej obrażeń, tak jak wszędzie.
+### Poprawione
+- Po wybraniu „Enter: kontynuuj” na ekranie GAME OVER gra nie włącza się już od razu w pauzie.
+
 ## [0.44.1] — 2026-12-07
 ### Zmienione — balans
 - **Agent B.R.S był za miękki** (tester: boss w 9 s Łysą). Boss ma teraz **480 HP** (było 160), a trafienie
@@ -680,7 +708,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.44.1...HEAD
+[Unreleased]: ../../compare/v0.45.0...HEAD
+[0.45.0]: ../../releases/tag/v0.45.0
 [0.44.1]: ../../releases/tag/v0.44.1
 [0.44.0]: ../../releases/tag/v0.44.0
 [0.43.0]: ../../releases/tag/v0.43.0

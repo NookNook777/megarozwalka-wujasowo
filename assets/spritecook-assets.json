@@ -14,7 +14,7 @@
    "base_upload": "1d992375-98e8-4c89-b88f-2c390b2b1387",
    "finger_pose_hi": "47c30a9c-f21c-4de2-8571-08b65def247f",
    "finger_pose_native_upload": "0c88129b-a080-4c37-84ba-44e258b71ad8",
-   "note": "animacja z\u0142o\u017cona w kodzie (ruch d\u0142oni + \u015bmiech), bez animate_game_art"
+   "note": "animacja złożona w kodzie (ruch dłoni + śmiech), bez animate_game_art"
   }
  },
  "base": {
@@ -33,5 +33,138 @@
   "petardy": "a8ef6fb5-a6e7-43bf-aa55-65f5ec42763f",
   "kawa": "4f0b3248-ebdd-481c-b502-8ca9fbf5974e",
   "nalewka": "b842457f-2916-42c8-99bf-476dbabfab7d"
+ },
+ "lodz_bosses": {
+  "ladym_concept_upload": "c12aa00a-bd9d-4361-bda8-ca977b2f4c98",
+  "ghost_concept_upload": "ec9b6635-f58f-4e7b-8a05-c7ebc3958e2b",
+  "ladym_base_v": [
+   "223b607b-6872-4181-a607-7ad310b8950e",
+   "8237d96d-f18f-481f-b62c-becfa1face2a",
+   "d45cbc8f-f3e8-48de-bf7c-0839dcc95d4e"
+  ],
+  "ghost_base_v": [
+   "f25fe6d3-432c-40e8-a695-3f5e0fbc8838",
+   "fe09560a-2f47-444b-b5c9-2a56b7c327b8",
+   "084254d7-184a-4fea-ad2d-0b37eacc6c74"
+  ],
+  "ladym_base": "8237d96d-f18f-481f-b62c-becfa1face2a",
+  "ghost_base": "fe09560a-2f47-444b-b5c9-2a56b7c327b8",
+  "ladym_run_pose": "406c1d53-e8a4-4979-a8c5-5d2f75867768",
+  "ghost_walk_pose": "cac7e32f-5009-40e2-b44c-945ae95b6013",
+  "anim": {
+   "lm_idle": "b872261a-e49b-4cd1-987c-ac1c8b72d1be",
+   "lm_run": "3e316529-4150-434e-809e-37a7ab0c25e0",
+   "lm_shoot": "fc0651e1-4254-4e64-bfaa-5c5cd106b690",
+   "gr_walk": "0c053132-e3b7-43a2-9d75-0921a1aef528",
+   "gr_charge": "2d2409da-cd20-42ba-b0e4-c25e54fcd102",
+   "gr_pump": "0d8e98ff-388b-48c0-bbf2-a4266d313016",
+   "gr_slash": "ebdab0a9-0a73-463b-9fd8-7c1c15b14db5",
+   "gr_kick": "cc5e7ed6-57b4-409f-a7ed-59cb06914db2",
+   "gr_stun": "0f5dc70b-99fd-428b-a28a-bc6351c83106",
+   "gr_down": "fd8f77ba-9b6e-4cc6-a49c-11ab5451d86f",
+   "lm_flip": "dac22fbf-ff5b-432a-8df8-f34e9ef08720",
+   "lm_kneel": "158fadaa-064a-42e6-aa5b-b042d99e2dd5",
+   "lm_hit": "1c18adb4-a64a-42af-8aca-c50090f72858",
+   "gr_idle": "b491c117-3f2a-44bd-b86b-eedd2f114778"
+  },
+  "ghost_charge_pose": "9e2c040e-51e7-48d0-91ed-c75020b227a3",
+  "note": "Ghost: shotgun w PRAWEJ (tylnej) rece przy biodrze, maczeta w LEWEJ (przedniej). Stare v1.1 walk/slash/charge zastapione v1.5.",
+  "portrait_style_ref_upload": "f268e7ab-5bc2-4d11-b079-b838592c01f0",
+  "ladym_portrait": "ba4cef22-a278-462e-87b6-97b2db1983ba",
+  "ghost_portrait": "0cd9a058-2291-4129-9264-bb8812b831d9",
+  "portrait_alts": [
+   "6febc385-7c93-4bb1-8fc9-1c6fb2e0709c",
+   "f199b830-2c24-4f89-922a-043d2d2e9712",
+   "d510aec7-7960-45eb-9e18-00a21a1649e2",
+   "246bbf04-aa45-4104-a649-9025db9cc6d6"
+  ],
+  "lysa_portrait_upload": "d31da79d-e579-4156-82c3-a00bbd6a2789",
+  "ladym_portrait_alts": [
+   "7c826854-113f-4842-94b5-c5e8380274eb",
+   "56223f57-1af2-473d-b293-42a393e2bb04"
+  ],
+  "ghost_portrait_note": "0cd9a058... przyciety lokalnie (22,0,137,115) -> 64px",
+  "ladym_portrait_angry": "8b73c225-37fd-4e67-89c3-84abc89474f8",
+  "ladym_smirk_alts": [
+   "1282be9c-55cc-4f50-b064-ed11b44cfd95",
+   "356229cb-b386-48c7-a1c9-7865a841bb3e"
+  ],
+  "ladym_reload_pose": "89a10fb1-737c-4f60-9554-489492a470cb",
+  "ghost_scream_kneel": "bf1f2abd-b38f-4c34-b89c-a599b0dc1633"
+ },
+ "lodz_enemies": {
+  "swifciak_base_v": [
+   "82d9072b-3348-460d-9b6b-30ec5f6b6761",
+   "6c37ed98-7e7b-4fca-80ae-18fd46145b34",
+   "4b0da2eb-f094-4cd2-b5ef-0a002a3d0d71"
+  ],
+  "swifciak_base": "82d9072b-3348-460d-9b6b-30ec5f6b6761",
+  "anim": {
+   "sw_ride": "ab884305-d020-47b2-8cdc-1acd62ce783b",
+   "sw_throw": "d76248e8-4cb9-490e-806f-11e066bab56b",
+   "sw_crash": "fc4d535c-00ea-4451-82f2-8f30f0bafdf0",
+   "rb_drive": "222c74bb-5d88-4011-b40b-f08b1c34c480",
+   "rb_break": "d603c503-b889-491a-9845-f5f599498247"
+  },
+  "swifciak_status": "odstawka",
+  "robot_barto_base": "55e4542b-6633-4121-a4e9-97b48b41a3cb",
+  "robot_alts": [
+   "d69d9749-072e-4a7f-9217-dcfa70f462e0",
+   "205ba899-ef76-442f-a005-153be2f045b7"
+  ],
+  "mob_bases": {
+   "dresopunk": [
+    "3b79b617-c197-4c15-ae12-08a250b8822c",
+    "9fd3543a-9aec-49e2-9c25-8e6733191ab6",
+    "3e9bfa46-7ba1-47a4-b0a1-16b04a928e89"
+   ],
+   "neonka": [
+    "3f612884-51c9-4339-b39f-6346b4c9b101",
+    "ac815946-4636-44b9-ba4c-a3f99ff0a1e0",
+    "9b054f1c-ad61-4a27-b1a8-ad7e11a1aff2"
+   ],
+   "butelkarz": [
+    "a96a181e-a9ab-4f7c-92e0-52ef13b0f806",
+    "e3312a12-0e50-4571-9312-0063f1a0c11a",
+    "390895ba-0725-4e88-9a99-384d2afba8e8"
+   ],
+   "kark": [
+    "147b200e-51b1-4b92-abf5-648818e53bdd",
+    "dda33de3-9268-4801-be28-d115d324f64f",
+    "e66353f9-4c6a-4caa-86c7-2aac6d43fde4"
+   ]
+  },
+  "mob_picked": {
+   "dresopunk": "3e9bfa46-7ba1-47a4-b0a1-16b04a928e89",
+   "neonka": "ac815946-4636-44b9-ba4c-a3f99ff0a1e0",
+   "butelkarz": "390895ba-0725-4e88-9a99-384d2afba8e8",
+   "kark": "e66353f9-4c6a-4caa-86c7-2aac6d43fde4"
+  },
+  "animations_v15": {
+   "dresopunk": {
+    "walk_pose": "76459e7d-c808-4f7a-9b47-7a7f6b548588",
+    "walk": "4b1429ba-c14d-44c6-945a-fd6f1f62ee17",
+    "attack": "eec9bfdd-af72-4753-a6b6-5bb3d8ef9b59",
+    "death": "6d16216a-c9be-4c17-9e36-4bf561cf48e9"
+   },
+   "neonka": {
+    "walk_pose": "4b937e54-4b83-40db-8dd8-9121e6d1a493",
+    "walk": "1708fe49-5ff7-4e2d-8d1e-0b6747abdf01",
+    "attack": "3dfd0470-de54-4509-a76b-a0719f98ae98",
+    "death": "6277e4cf-6a7c-4ea6-a412-cb5ddeb45edd"
+   },
+   "butelkarz": {
+    "walk_pose": "1bcc7c3a-a364-4fb9-a507-a9a0a81d198e",
+    "walk": "8e88b95b-e3da-4036-9a14-c396d641c7f1",
+    "attack": "361e6ca6-768a-4c62-8bac-3b279f74bc4a",
+    "death": "85db247b-63da-4335-b605-9bcf72395e1e"
+   },
+   "kark": {
+    "walk_pose": "451332ef-446e-45a8-b096-971835850430",
+    "walk": "ab57b69d-b5dc-48fe-9068-f683d8df0ded",
+    "attack": "52f4469f-9a77-4832-8405-2b4f2edd26a5",
+    "death": "4ecd413b-08e1-4d4f-be2b-e30e17c0dff5"
+   }
+  }
  }
 }

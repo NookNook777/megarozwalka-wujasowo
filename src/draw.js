@@ -62,6 +62,7 @@ function draw(){
   if(state==='select'){drawTitleCycle(st,true);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(6,4,14,.55)';ctx.fillRect(0,0,W,H);return;}
   const g=G_;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050408';ctx.fillRect(0,0,W,H);
   if(!g.P)return;
+  if(g.belt){BELT.draw();ctx.setTransform(1,0,0,1,0,0);ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';ctx.textAlign='left';drawOverlays(g);return;}
   const sx0=g.shake>0?Math.round(Math.random()*4-2):0;
   ctx.save();ctx.translate(sx0,0);
   bgLayers(g.camX);if(!FARMA&&!LODZ&&!NAWA)plinth(g.camX*.6);
@@ -150,6 +151,10 @@ function draw(){
     const ab=(a,x,lbl)=>{ctx.fillStyle='#000';ctx.fillRect(x,32,80,5);const f=Math.max(0,a.hp/a.max);a.chip=a.chip===undefined?f:Math.max(f,a.chip-.004);if(!a.dead){ctx.fillStyle='#fff';ctx.fillRect(x+1,33,78*a.chip,3);}ctx.fillStyle=a.dead?'#3a3458':'#ffb030';ctx.fillRect(x+1,33,78*f,3);};ab(bs.fa,W-178,'');ab(bs.ba,W-88,'');}
   if(g.msgT>0&&state!=='win'&&state!=='dialog'){if(g.msg2){ctx.font='12px "Wujas Pixel",monospace';shO(g.msg,W/2,98,'#ffd040');ctx.font='8px "Wujas Pixel",monospace';shO(g.msg2,W/2,116,'#fff3dc');}else{ctx.font='10px "Wujas Pixel",monospace';shO(g.msg,W/2,104,'#ffd040');}}
   if(state==='dialog')drawDialog();
+  drawOverlays(g);
+}
+/* pauza, zwycięstwo, GAME OVER — wspólne dla wszystkich map (też New Łódź City) */
+function drawOverlays(g){
   if(state==='pause'){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,H);ctx.font='16px "Wujas Pixel",monospace';sh('PAUZA',W/2,140,'#fff','center');ctx.font='8px "Wujas Pixel",monospace';sh('Enter / Esc: wróć do gry',W/2,176,'#c8c0d8','center');ctx.font='10px "Wujas Pixel",monospace';[['MUZYKA',MVOL],['EFEKTY',VOL]].forEach(([l,v],r)=>{const y=206+r*30,on=psel===r;sh(l,W/2-138,y,on?'#ffd040':'#8a82a0','left');if(on){ctx.fillStyle='#ffd040';ctx.beginPath();ctx.moveTo(W/2-150,y-4);ctx.lineTo(W/2-143,y);ctx.lineTo(W/2-150,y+4);ctx.fill();}sh('< '+String(v).padStart(2,' ')+' >',W/2+150,y,on?'#fff3dc':'#8a82a0','right');ctx.fillStyle='#000';ctx.fillRect(W/2-61,y-4,122,8);for(let i=0;i<10;i++){ctx.fillStyle=i<v?(on?'#ffd040':'#a08a40'):'#3a3458';ctx.fillRect(W/2-60+i*12,y-3,10,6);}});ctx.font='8px "Wujas Pixel",monospace';sh('GÓRA / DÓŁ: WYBÓR   LEWO / PRAWO: ZMIANA',W/2,268,'#c8c0d8','center');}
   if(state==='win')drawVictory(g);
   if(state==='over'){ctx.fillStyle=`rgba(0,0,0,${Math.min(.7,g.t/40)})`;ctx.fillRect(0,0,W,H);ctx.font='16px "Wujas Pixel",monospace';sh('GAME OVER',W/2,130,'#ff3a5a','center');
