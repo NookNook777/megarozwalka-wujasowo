@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.7] — 2026-12-11
+### Zmienione
+- New Łódź City: **kałuża ognia z mołotowa Butelkarza pali się ok. 7 s** (było ok. 2,7 s), więc realnie zamyka kawałek ulicy.
+  Dalej parzy za 6 co pół sekundy; przeskoczyć można jak dotąd.
+
 ## [0.45.6] — 2026-12-11
 ### Zmienione
 - New Łódź City: **Dresopunk szarżuje od razu**, gdy tylko cały wejdzie na ekran (krótszy zamach, ok. 1/4 s). Potem szarżuje częściej,
@@ -743,7 +748,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.6...HEAD
+[Unreleased]: ../../compare/v0.45.7...HEAD
+[0.45.7]: ../../releases/tag/v0.45.7
 [0.45.6]: ../../releases/tag/v0.45.6
 [0.45.5]: ../../releases/tag/v0.45.5
 [0.45.4]: ../../releases/tag/v0.45.4

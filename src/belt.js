@@ -82,7 +82,7 @@ const MOBAI={
     if(Math.abs(dx)>20)e.face=Math.sign(dx)||e.face;if(Math.abs(dx)>40)moveBody(e,Math.sign(dx)*T.spd,clamp(dy,-.5,.5),0);else moveBody(e,0,clamp(dy,-.5,.5),0);e.mv=1;
     if(e.cd<=0&&Math.abs(dx)<50&&Math.abs(P.y-e.y)<11&&!P.dead){e.st='bashW';e.st_t=0;}}};
 function bottleUpd(b,P){b.x+=b.vx;b.y+=b.vy;b.hz+=b.vz;b.vz-=.25;b.rot+=.35;b.life--;if(b.molo&&g.t%2===0)g.parts.push({x:b.x,y:b.y-b.hz,vx:rnd(-.3,.3),vy:-rnd(.3,.9),life:14,c:g.t%4?'#ffb030':'#4a4048'});
-  if(b.hz<=0){b.life=0;if(b.molo){g.fires.push({x:b.x,y:b.y,t:0,life:160});beep(180,60,.35,.06,'sawtooth');for(let i=0;i<14;i++)g.parts.push({x:b.x+rnd(-10,10),y:b.y-rnd(0,8),vx:rnd(-2,2),vy:rnd(-3,-1),life:rnd(14,24),c:i%2?'#ffd040':'#ff5a1a'});}for(let i=0;i<10;i++)g.parts.push({x:b.x+rnd(-6,6),y:b.y-rnd(0,4),vx:rnd(-2,2),vy:rnd(-2.5,-.5),life:rnd(12,22),c:i%3?'#7a4a1a':'#d8e8f0'});beep(2400,600,.08,.04,'square');
+  if(b.hz<=0){b.life=0;if(b.molo){g.fires.push({x:b.x,y:b.y,t:0,life:420});beep(180,60,.35,.06,'sawtooth');for(let i=0;i<14;i++)g.parts.push({x:b.x+rnd(-10,10),y:b.y-rnd(0,8),vx:rnd(-2,2),vy:rnd(-3,-1),life:rnd(14,24),c:i%2?'#ffd040':'#ff5a1a'});}for(let i=0;i<10;i++)g.parts.push({x:b.x+rnd(-6,6),y:b.y-rnd(0,4),vx:rnd(-2,2),vy:rnd(-2.5,-.5),life:rnd(12,22),c:i%3?'#7a4a1a':'#d8e8f0'});beep(2400,600,.08,.04,'square');
     if(!P.dead&&P.inv<=0&&Math.abs(P.x-b.x)<20&&Math.abs(P.y-b.y)<11&&P.z<20)hurt(12,Math.sign(b.vx)||1);}}
 const MOBS={dres:'mob_dres',neon:'mob_neon',butel:'mob_butel',kark:'mob_kark'};
 function drawMob(e){const T=ET[e.k],n=MOBS[e.k],x=e.x-g.camX,o={flash:!!(e.flash&1)};let dx=0,strip=n+'_walk',f=0;
@@ -595,7 +595,7 @@ function drawCut(){const c=g.cut,P=g.P,h=HERO[g.hero],cx=Math.round(P.x-g.camX),
   const pop=Math.min(1,c.t/5),bx=cx+P.face*6,by=py-80;
   if(c.t>3){ctx.save();ctx.translate(bx,by);ctx.scale(pop,pop);ctx.translate(-bx,-by);
     if(g.hero==='b')ultBubble('FLESZ NA MORDĘ!',bx,by,'burst',h.c);else if(g.hero==='m')ultBubble(c.t<30?'No i…':'No i… pyk!',bx,by,'round',h.c);else ultBubble('GIŃCIE PARÓWCZAKI!',bx,by,'spike',h.c);ctx.restore();}}
-/* ogień z mołotowa: płaska plama na pasie, ~2,7 s; parzy co ~0,5 s, kto w niej stoi (skok nad nią = bezpiecznie) */
+/* ogień z mołotowa: płaska plama na pasie, ~7 s (konkretna przeszkoda); parzy co ~0,5 s, kto w niej stoi (skok nad nią = bezpiecznie) */
 function fireTick(P){for(const f of g.fires){f.t++;if(f.t%5===0)g.parts.push({x:f.x+rnd(-22,22),y:f.y-rnd(6,30),vx:rnd(-.2,.2),vy:-rnd(.4,1),life:rnd(10,18),c:f.t%10?'#ffb030':'#ffe066'});
   if(!P.dead&&Math.abs(P.x-f.x)<26&&Math.abs(P.y-f.y)<9&&P.z<12&&f.t%30===0&&!(P.inv>0)){hurt(6,Math.sign(P.x-f.x)||1);P.kb=0;}}
   g.fires=g.fires.filter(f=>f.t<f.life);}
