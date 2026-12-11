@@ -8,6 +8,13 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.46.1] — 2026-12-11
+### Zmienione
+- New Łódź City: **Profesor teleportuje się dopiero na końcu ulicy** (zielony błysk), gada, a potem **przywołuje apteczkę teleportem**
+  tuż przed sobą. Wcześniej stał tam od początku razem z apteczką. Do końca rozmowy trzyma gracza na krok od siebie.
+### Poprawione
+- Złotówki i fanty z krawędzi ekranu nie ciągną się już za graczem przy przewijaniu. Wypadają w zasięgu, a potem leżą w miejscu.
+
 ## [0.46.0] — 2026-12-11
 ### Dodane
 - **Profesor Compendiusz Von Blizzman** pojawia się w grze po raz pierwszy: na końcu ulicy w New Łódź City, przed wejściem do zaułka.
@@ -756,7 +763,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.46.0...HEAD
+[Unreleased]: ../../compare/v0.46.1...HEAD
+[0.46.1]: ../../releases/tag/v0.46.1
 [0.46.0]: ../../releases/tag/v0.46.0
 [0.45.7]: ../../releases/tag/v0.45.7
 [0.45.6]: ../../releases/tag/v0.45.6

@@ -44,7 +44,7 @@ let g;function reset(h){Y0=ST+18;Y1=346;g={belt:true,h:HEROES[h],lives:3,dmgFlas
   st:{time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1,enTotal:ENTOTAL},bs:null,lm:null,gr:null,cans:[],fx:[],shake:0,bossTime:0,scene:'street',alleyT:0,hero:h,t:0,camX:0,lock:-1,ai:0,wave:0,waveT:0,go:0,coins:0,deaths:0,kills:0,done:false,
   P:{x:120,y:300,z:0,vz:0,face:1,hp:100,cd:0,inv:90,hitT:0,anim:'idle',fr:0,ft:0,dead:0,shotT:0},
   en:[],bul:[],eb:[],parts:[],items:[],dn:[],br:BREAK.map(([k,x,y])=>({k,x,y,hp:4,dead:false,flash:0})),tram:null,tramT:0,msg:'',msgT:0,wl:1,kur:null,kurT:420,ult:0,ultT:0,cut:null,flash:0,fires:[]};
-  g.prof={x:3880,y:298,cx:3790,cy:306,st:'wait',t:0,bub:'',bubT:0};msg(HEROES[h].name+' W NEW ŁÓDŹ CITY!|GÓRA / DÓŁ — chodzisz w głąb ulicy',170);const Q=QUIPS[h];if(Q)g.quip={txt:pickQ(Q,'q'),t0:0};}
+  g.prof={x:3880,y:298,cx:3834,cy:306,st:'hidden',t:0,bub:'',bubT:0};msg(HEROES[h].name+' W NEW ŁÓDŹ CITY!|GÓRA / DÓŁ — chodzisz w głąb ulicy',170);const Q=QUIPS[h];if(Q)g.quip={txt:pickQ(Q,'q'),t0:0};}
 function msg(s,t){g.msg=s;g.msgT=t;}
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function puff(x,y,c,n){for(let i=0;i<n;i++)g.parts.push({x,y,vx:rnd(-2,2),vy:rnd(-3,.5),life:rnd(14,26),c});}
@@ -188,7 +188,7 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
   /* znajdźki */
   for(const it of g.items){it.t++;if(it.z>0||it.vz>0){it.z+=it.vz;it.vz-=.3;if(it.z<0){it.z=0;it.vz=0;}}
     /* fanty zawsze w zasięgu: nie wypadają za krawędź ekranu ani poza pas */
-    if(g.scene==='street')it.x=clamp(it.x,g.camX+22,g.camX+W-22);else it.x=clamp(it.x,26,W-26);it.y=clamp(it.y,Y0,Y1);
+    if(it.t<40){if(g.scene==='street')it.x=clamp(it.x,g.camX+22,g.camX+W-22);else it.x=clamp(it.x,26,W-26);}it.y=clamp(it.y,Y0,Y1);/* tylko przy wypadnięciu — potem leżą w miejscu (wcześniej ciągnęły się za ekranem) */
     /* lekki magnes: z bliska fanty same podjeżdżają do bohatera */
     const mdx=P.x-it.x,mdy=P.y-it.y;if(!P.dead&&it.z<=0&&Math.abs(mdx)<56&&Math.abs(mdy)<30){const d=Math.hypot(mdx,mdy)||1,v=Math.min(d,2.6);it.x+=mdx/d*v;it.y+=mdy/d*v;}
     if(!P.dead&&Math.abs(it.x-P.x)<20&&Math.abs(it.y-P.y)<14&&P.z<24){it.got=1;if(it.k==='kebab'){P.hp=Math.min(100,P.hp+35);msg('KEBAB! +35 HP',60);S.pick();}else if(it.k==='dopalka'){if(g.wl<3){g.wl++;msg('DOPAŁKA!|BROŃ POZIOM '+g.wl,90);}else{g.coins+=10;msg('DOPAŁKA!|BROŃ NA MAKSA · +10 ZŁ',90);}S.pick();}else{g.coins++;S.coin();}}}
@@ -462,8 +462,8 @@ function draw(){const sh=g.shake>0;if(sh){ctx.save();ctx.translate(Math.round(rn
   for(const it of g.items)list.push([it.y,()=>{const im=PU[it.k];if(it.t>700&&(it.t>>2)&1)return;shadow(it.x-g.camX,it.y,7,it.z);const s=it.k==='zlotowka'?.6:.8,bob=it.z>0?0:Math.sin(it.t/8)*2;ctx.drawImage(im,Math.round(it.x-g.camX-im.width*s/2),Math.round(it.y-it.z-im.height*s-4+bob),im.width*s,im.height*s);}]);
   for(const e of g.en)list.push([e.y,()=>drawEnemy(e)]);if(g.kur)list.push([g.kur.y,()=>drawKur(g.kur)]);if(g.scene==='alley'&&g.bs){list.push([g.lm.y,()=>drawLady(g.lm)]);list.push([g.gr.y,()=>drawGhost(g.gr)]);for(const c of g.cans)list.push([c.y,()=>drawCan(c)]);}list.push([P.y,drawHero]);if(g.tram&&g.tram.st==='go')list.push([TR1+4,()=>drawTram(g.tram)]);
   if(g.gren)list.push([g.gren.y,drawGren]);
-  const R_=g.prof;if(g.scene==='street'&&R_&&R_.st!=='gone'){list.push([R_.y,()=>{shadow(R_.x-g.camX,R_.y,14,0);bFrame('prof_idle',g.t>>3,R_.x-g.camX,R_.y,1,{});}]);
-    if(R_.st!=='bye')list.push([R_.cy,()=>{shadow(R_.cx-g.camX,R_.cy,17,0);bFrame('apteczka',0,R_.cx-g.camX,R_.cy,1,{flash:R_.st==='offer'&&((g.t>>3)&1)===1});}]);}for(const f of g.fires)list.push([f.y-6,()=>drawFire(f)]);
+  const R_=g.prof;if(g.scene==='street'&&R_&&R_.st!=='gone'&&R_.st!=='hidden'){list.push([R_.y,()=>{if(R_.st==='arrive'&&R_.t<16&&(R_.t>>1)&1)return;shadow(R_.x-g.camX,R_.y,14,0);bFrame('prof_idle',g.t>>3,R_.x-g.camX,R_.y,1,{flash:R_.st==='arrive'&&R_.t<16});}]);
+    if(R_.st==='summon'||R_.st==='offer')list.push([R_.cy,()=>{if(R_.st==='summon'&&R_.t<20&&(R_.t>>1)&1)return;shadow(R_.cx-g.camX,R_.cy,17,0);bFrame('apteczka',0,R_.cx-g.camX,R_.cy,1,{flash:R_.st==='offer'&&((g.t>>3)&1)===1});}]);}for(const f of g.fires)list.push([f.y-6,()=>drawFire(f)]);
   /* pociski w kolejce głębokości jak postacie (wcześniej zawsze na wierzchu — np. butelka zza tramwaju albo fala Ghosta przed graczem) */
   const bi=BUL[g.hero];for(const b of g.bul)list.push([b.y+.5,()=>{ctx.save();ctx.translate(Math.round(b.x-g.camX),Math.round(b.y-b.hz));ctx.scale(Math.sign(b.vx)*b.sc,b.sc);if(bi.complete)ctx.drawImage(bi,-bi.width+6,-bi.height/2);ctx.restore();
     ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(b.x-g.camX)-3,Math.round(b.y),6,1);}]);
@@ -483,7 +483,7 @@ function draw(){const sh=g.shake>0;if(sh){ctx.save();ctx.translate(Math.round(rn
   if(g.scene==='alley'&&g.bs&&g.gr.st==='scream'&&g.bs.t>12&&g.bs.t<175&&!g.dlg){const T='NnNiiIieEeEeEeEe!!!!11',k=Math.min(1,(g.bs.t-12)/10),fs=16;ctx.save();ctx.font=fs+'px "Wujas Pixel",monospace';ctx.textBaseline='middle';ctx.textAlign='left';
     const tw=ctx.measureText(T).width,x0=Math.round(clamp(g.gr.x-tw/2,6,W-tw-6)),y0=Math.round(g.gr.y-112);let xx=x0;ctx.globalAlpha=g.bs.t>160?(175-g.bs.t)/15:1;
     for(const ch of T){const cw=ctx.measureText(ch).width,jx=(Math.random()*3-1.5)|0,jy=(Math.random()*3-1.5)|0,yy=y0+jy-Math.round((1-k)*10);ctx.fillStyle='#000';ctx.fillText(ch,xx+jx+2,yy+2);ctx.fillStyle='#ff2a3a';ctx.fillText(ch,xx+jx+1,yy+1);ctx.fillStyle='#fff4e0';ctx.fillText(ch,xx+jx,yy);xx+=cw;}ctx.restore();}
-  if(g.scene==='street'&&R_&&R_.st!=='gone'){if(R_.st==='offer'&&(g.t>>4)&1){ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='alphabetic';{const tx=Math.round(R_.cx-g.camX),ty=Math.round(R_.cy-36);ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText('WEŹ ▼',tx+1,ty+1);ctx.fillStyle='#9aff5a';ctx.fillText('WEŹ ▼',tx,ty);ctx.textAlign='left';}}
+  if(g.scene==='street'&&R_&&R_.st!=='gone'&&R_.st!=='hidden'){if(R_.st==='offer'&&(g.t>>4)&1){ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='alphabetic';{const tx=Math.round(R_.cx-g.camX),ty=Math.round(R_.cy-36);ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText('WEŹ ▼',tx+1,ty+1);ctx.fillStyle='#9aff5a';ctx.fillText('WEŹ ▼',tx,ty);ctx.textAlign='left';}}
     if(R_.bubT>0){const bx=Math.round(R_.x-g.camX),by=Math.round(R_.y-76),a=(R_.bub0||110)-R_.bubT,sc=Math.min(1,a/6)*(R_.bubT<8?R_.bubT/8:1);ctx.save();ctx.translate(bx,by);ctx.scale(sc,sc);ctx.translate(-bx,-by);bubble(R_.bub,bx,by,'round','#9aff5a',8);ctx.restore();}}
   if(g.scene==='alley'&&g.bs){for(const e of [g.lm,g.gr])if(e.vis&&e.bubT>0){const gr=e===g.gr,bx=Math.round(e.x),by=Math.round(e.y-(gr?104:78)-e.z),a=(e.bub0||110)-e.bubT,sc=Math.min(1,a/6)*(e.bubT<8?e.bubT/8:1);ctx.save();ctx.translate(bx,by);ctx.scale(sc,sc);ctx.translate(-bx,-by);bubble(e.bub,bx,by,gr?'burst':'spike',gr?'#ff8a3a':'#ff5ad0',8);ctx.restore();}}
   ctx.restore();if(sh)ctx.restore();if(g.flash>0){ctx.fillStyle='rgba(255,255,255,'+Math.min(1,g.flash/12)+')';ctx.fillRect(0,0,W,H);}heroBubbles();if(g.cut)drawCut();if(g.dlg)drawDlg();else if((g.tilt||0)<2&&!g.cut)hud();}
@@ -527,11 +527,16 @@ const DLG_TILT=64,POR={};for(const k in A.por)POR[k]=img(A.por[k]);for(const k i
 const DLG_WHO={lm:['LADY M','#7ef0ff'],gr:['GHOST RYPIARZ','#ff6a2a'],pr:['PROF. VON BLIZZMAN','#9aff5a']};
 /* Profesor Compendiusz Von Blizzman na końcu ulicy: rozmowa, apteczka (wziąć albo strzelić: pełne HP, broń +1), znika — dopiero wtedy zaułek */
 function profUpdate(P){const R=g.prof;if(!R||g.scene!=='street')return;R.t++;if(R.bubT>0)R.bubT--;
-  if(R.st==='wait'&&g.ai>=ARENAS.length&&P.x>R.x-230&&!P.dead&&!g.dlg&&!g.cut){R.st='talk';const gr={l:'Siema, Nat!',m:'Cześć, Marewik!',b:'O, to ty Badziej.'}[g.hero];
-    dlgStart([['pr',gr+' Maaaaam coś dla ciebieeee!'],['pr','Powinno ci pomóc w walce z tymi tam skórkami. Naprawdę obrzydliwe kreatury.']],()=>{R.st='offer';msg('APTECZKA PROFESORA|weź ją albo w nią strzel',140);});}
-  if(R.st==='offer'&&P.x>R.x-16){P.x=R.x-16;if(!R.bubT)say(R,'Weź apteczkę!',70);}/* bez apteczki dalej nie puszcza */
+  /* koniec ulicy: Profesor teleportuje się na środek, gada, potem przywołuje apteczkę (też teleportem) */
+  if(R.st==='hidden'&&g.ai>=ARENAS.length&&g.camX>=END-W+100&&!P.dead&&!g.dlg&&!g.cut){R.st='arrive';R.t=0;tpFx(R.x,R.y);}
+  if(R.st==='arrive'&&R.t>45&&!g.dlg&&!g.cut){R.st='talk';const gr={l:'Siema, Nat!',m:'Cześć, Marewik!',b:'O, to ty Badziej.'}[g.hero];
+    dlgStart([['pr',gr+' Maaaaam coś dla ciebieeee!'],['pr','Powinno ci pomóc w walce z tymi tam skórkami. Naprawdę obrzydliwe kreatury.']],()=>{R.st='summon';R.t=0;tpFx(R.cx,R.cy);});}
+  if(R.st==='summon'&&R.t>30){R.st='offer';msg('APTECZKA PROFESORA|weź ją albo w nią strzel',140);}
+  /* odstęp od Profesora; przy apteczce można podejść bliżej, a bez niej dalej nie puszcza */
+  if(R.st!=='bye'&&R.st!=='gone'&&g.ai>=ARENAS.length){const lim=R.x-(R.st==='offer'?30:80);if(P.x>lim){P.x=lim;if(R.st==='offer'&&!R.bubT&&P.y<R.cy-16||R.st==='offer'&&!R.bubT&&P.y>R.cy+16)say(R,'Weź apteczkę!',70);}}
   if(R.st==='offer'&&!P.dead&&Math.abs(P.x-R.cx)<24&&Math.abs(P.y-R.cy)<14&&P.z<20)profGive();
-  if(R.st==='bye'&&R.t>110){R.st='gone';puff(R.x,R.y-40,'#9aff5a',26);puff(R.x,R.y-40,'#fff',10);beep(300,1800,.4,.06,'sine');g.go=200;}}
+  if(R.st==='bye'&&R.t>110){R.st='gone';tpFx(R.x,R.y);g.go=200;}}
+function tpFx(x,y){g.flash=Math.max(g.flash,6);puff(x,y-40,'#9aff5a',26);puff(x,y-40,'#fff',12);for(let i=0;i<10;i++)g.parts.push({x:x+rnd(-4,4),y:y-rnd(0,90),vx:rnd(-.3,.3),vy:-rnd(1,3),life:rnd(14,26),c:i%2?'#9aff5a':'#e8fff0'});beep(1800,300,.35,.06,'sine');}
 function profGive(){const R=g.prof,P=g.P;R.st='bye';R.t=0;P.hp=100;let t;if(g.wl<3){g.wl++;t='BROŃ POZIOM '+g.wl;}else{g.coins+=10;t='+10 ZŁ';}
   S.pick();puff(R.cx,R.cy-14,'#ff5a5a',14);puff(R.cx,R.cy-14,'#fff',12);msg('APTECZKA!|PEŁNE HP · '+t,100);say(R,'Powodzeeeeeniaaaa!',110);}
 function dlgStart(lines,cb){g.dlg={L:lines,i:0,t:0,cb,fl:1};}
