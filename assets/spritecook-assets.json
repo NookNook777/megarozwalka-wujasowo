@@ -166,5 +166,11 @@
     "death": "4ecd413b-08e1-4d4f-be2b-e30e17c0dff5"
    }
   }
+ },
+ "profesor": {
+  "base": "6ed02763-9acc-4f52-bc62-8e8d01cef778",
+  "idle": "4086183f-e9c1-4d51-a77b-429ad1607aae",
+  "portrait": "dc70c0a3-e926-42ef-b304-d5412e839aff",
+  "apteczka": "38e5031a-b2fa-4392-9b3a-d37308c56dfb"
  }
 }

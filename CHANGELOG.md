@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.46.0] — 2026-12-11
+### Dodane
+- **Profesor Compendiusz Von Blizzman** pojawia się w grze po raz pierwszy: na końcu ulicy w New Łódź City, przed wejściem do zaułka.
+  Szalony naukowiec (siwa czupryna, gogle, kitel, fiolka z zielonym kwasem) z własną animacją i portretem do dialogów.
+  Wita bohatera po swojemu („Siema, Nat!”, „Cześć, Marewik!”, „O, to ty Badziej.”) i ma coś na walkę z bossami.
+- **Apteczka Profesora przed bossami**, jak checkpoint przed bossem w Piwnicy: weź ją albo w nią strzel. Daje **pełne HP** i **+1 poziom broni**
+  (przy pełnej broni +10 zł). Bez niej Profesor nie puszcza dalej. Potem znika w zielonym obłoku i można iść do zaułka.
+
 ## [0.45.7] — 2026-12-11
 ### Zmienione
 - New Łódź City: **kałuża ognia z mołotowa Butelkarza pali się ok. 7 s** (było ok. 2,7 s), więc realnie zamyka kawałek ulicy.
@@ -748,7 +756,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.7...HEAD
+[Unreleased]: ../../compare/v0.46.0...HEAD
+[0.46.0]: ../../releases/tag/v0.46.0
 [0.45.7]: ../../releases/tag/v0.45.7
 [0.45.6]: ../../releases/tag/v0.45.6
 [0.45.5]: ../../releases/tag/v0.45.5
