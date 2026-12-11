@@ -183,7 +183,11 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
   g.eb=g.eb.filter(b=>b.life>0&&b.x>g.camX-60&&b.x<g.camX+W+60);
   /* znajdźki */
   for(const it of g.items){it.t++;if(it.z>0||it.vz>0){it.z+=it.vz;it.vz-=.3;if(it.z<0){it.z=0;it.vz=0;}}
-    if(!P.dead&&Math.abs(it.x-P.x)<16&&Math.abs(it.y-P.y)<12&&P.z<20){it.got=1;if(it.k==='kebab'){P.hp=Math.min(100,P.hp+35);msg('KEBAB! +35 HP',60);beep(520,1040,.18,.05,'triangle');}else if(it.k==='dopalka'){if(g.wl<3){g.wl++;msg('DOPAŁKA!|BROŃ POZIOM '+g.wl,90);}else{g.coins+=10;msg('DOPAŁKA!|BROŃ NA MAKSA · +10 ZŁ',90);}beep(400,1600,.3,.06,'square');}else{g.coins++;beep(1300,1900,.06,.04,'square');}}}
+    /* fanty zawsze w zasięgu: nie wypadają za krawędź ekranu ani poza pas */
+    if(g.scene==='street')it.x=clamp(it.x,g.camX+22,g.camX+W-22);else it.x=clamp(it.x,26,W-26);it.y=clamp(it.y,Y0,Y1);
+    /* lekki magnes: z bliska fanty same podjeżdżają do bohatera */
+    const mdx=P.x-it.x,mdy=P.y-it.y;if(!P.dead&&it.z<=0&&Math.abs(mdx)<56&&Math.abs(mdy)<30){const d=Math.hypot(mdx,mdy)||1,v=Math.min(d,2.6);it.x+=mdx/d*v;it.y+=mdy/d*v;}
+    if(!P.dead&&Math.abs(it.x-P.x)<20&&Math.abs(it.y-P.y)<14&&P.z<24){it.got=1;if(it.k==='kebab'){P.hp=Math.min(100,P.hp+35);msg('KEBAB! +35 HP',60);S.pick();}else if(it.k==='dopalka'){if(g.wl<3){g.wl++;msg('DOPAŁKA!|BROŃ POZIOM '+g.wl,90);}else{g.coins+=10;msg('DOPAŁKA!|BROŃ NA MAKSA · +10 ZŁ',90);}S.pick();}else{g.coins++;S.coin();}}}
   g.items=g.items.filter(i=>!i.got&&i.t<900);
   for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.life--;}g.parts=g.parts.filter(p=>p.life>0);
   for(const d of g.dn)d.t--;g.dn=g.dn.filter(d=>d.t>0);
@@ -375,7 +379,8 @@ function bubble(text,x,y,shape,col,fs){fs=fs||10;ctx.font=fs+'px "Wujas Pixel",m
 
 /* przeszkody: każdy niezniszczony rekwizyt ma „stopę” (prostokąt na ziemi); po osiach, żeby dało się ślizgać wzdłuż */
 function blocked(x,y,z){if(g.scene!=='street')return false;for(const o of g.br){if(o.dead)continue;const im=PR[o.k],hw=(im.width||30)/2-3,hd=7;if(z>(im.height||40)*.7)continue;if(Math.abs(x-o.x)<hw+6&&Math.abs(y-o.y)<hd+3)return true;}return false;}
-function moveBody(b,dx,dy,z){if(dx&&!blocked(b.x+dx,b.y,z))b.x+=dx;if(dy&&!blocked(b.x,b.y+dy,z))b.y+=dy;}
+/* rekwizyty (kosze, automaty, śmieci) blokują tylko gracza — wróg potrafił utknąć na kupce śmieci i fala stała */
+function moveBody(b,dx,dy,z){const pl=b===g.P;if(dx&&!(pl&&blocked(b.x+dx,b.y,z)))b.x+=dx;if(dy&&!(pl&&blocked(b.x,b.y+dy,z)))b.y+=dy;}
 function hitEn(e,d,x,y,hz,dir){const T=ET[e.k];
   if(e.k==='kark'&&e.hp>0&&dir===-e.face&&hz<60&&e.st!=='bash'){e.clang=6;puff(x,y-hz,'#ffe066',4);beep(1500,900,.05,.03,'square');return;}/* drzwi jak tarcza: od przodu i nisko — nic */e.hp-=d*(g.ultT>0&&g.hero==='m'?2:1);e.flash=4;e.x+=dir*(e.k==='rat'?6:1.5);if(e.k==='rat')e.back=Math.max(e.back||0,10);puff(x,y-hz,'#ffe9a0',3);beep(820,300,.04,.03);g.dn.push({x:e.x,y:e.y-T.h-4,t:30,v:d});if(e.hp<=0)kill(e);}
 function kill(e,tram){const T=ET[e.k];e.flash=6;g.kills++;g.st.kills++;g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};addUlt(T.ult||5);puff(e.x,e.y-T.h/2,tram?'#ff5ad0':'#7ef0ff',tram?20:10);beep(tram?160:600,80,.18,.05,'sawtooth');

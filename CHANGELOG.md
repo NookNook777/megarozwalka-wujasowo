@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.45.3] — 2026-12-11
+### Dodane
+- New Łódź City: **lekki magnes na fanty.** Złotówki, kebaby i dopałki w promieniu ok. 55 px same podjeżdżają do bohatera, a zbierają się z trochę większego obszaru.
+### Poprawione
+- Wrogowie nie zatrzymują się już na koszach, automatach i kupkach śmieci (rekwizyty blokują tylko gracza). Wcześniej wróg potrafił utknąć
+  na kupce śmieci w prawym dolnym rogu i fala nie dawała się skończyć, dopóki kupka nie została rozwalona.
+- Fanty wypadające z wroga przy krawędzi ekranu lądują w zasięgu bohatera (wcześniej mogły zostać za krawędzią, nie do zebrania).
+
 ## [0.45.2] — 2026-12-11
 ### Zmienione
 - New Łódź City: **Dresopunk szarżuje**. Z dystansu przykuca na ok. 1/3 sekundy (kurz spod butów, dźwięk zamachu), potem biegnie na gracza
@@ -719,7 +727,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.45.2...HEAD
+[Unreleased]: ../../compare/v0.45.3...HEAD
+[0.45.3]: ../../releases/tag/v0.45.3
 [0.45.2]: ../../releases/tag/v0.45.2
 [0.45.1]: ../../releases/tag/v0.45.1
 [0.45.0]: ../../releases/tag/v0.45.0
