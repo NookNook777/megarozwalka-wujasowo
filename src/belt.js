@@ -55,14 +55,16 @@ const MOBAI={
   dres(e,P,dx,dy){const T=ET.dres;if(e.cd>0)e.cd--;
     /* szarża: krótki zamach w miejscu (przykuc + kurz), potem bieg na gracza; dobiegnie — od razu wali kijem */
     if(e.st==='chW'){e.face=Math.sign(dx)||e.face;if(e.st_t%4===0)puff(e.x-e.face*10,e.y-4,'#6a6078',2);if(++e.st_t>=20){e.st='ch';e.st_t=0;beep(180,420,.18,.05,'sawtooth');}return;}
-    if(e.st==='ch'){e.st_t++;moveBody(e,e.face*5.4,clamp(dy*.08,-1,1),0);if(e.st_t%3===0)g.parts.push({x:e.x-e.face*12,y:e.y-rnd(2,10),vx:-e.face*rnd(.5,1.5),vy:-rnd(.2,.8),life:14,c:'#8a7ab8'});
+    if(e.st==='ch'){e.st_t++;moveBody(e,e.face*5.6,clamp(dy*.12,-1.6,1.6),0);if(e.st_t%3===0)g.parts.push({x:e.x-e.face*12,y:e.y-rnd(2,10),vx:-e.face*rnd(.5,1.5),vy:-rnd(.2,.8),life:14,c:'#8a7ab8'});
       if(!P.dead&&Math.abs(P.x-e.x)<46&&Math.abs(P.y-e.y)<12&&(P.x-e.x)*e.face>-6){e.st='wind';e.st_t=10;return;}
-      if((P.x-e.x)*e.face<-30||e.st_t>55||!inArena(e)&&e.st_t>10){e.st='';e.cd=40+rnd(0,20);}return;}
+      if((P.x-e.x)*e.face<-30||e.st_t>60||!inArena(e)&&e.st_t>10){e.st='';e.cd=30+rnd(0,20);}return;}
+    /* gdy tylko wejdzie cały na ekran i widzi gracza — od razu szarża */
+    if(!e.seen&&!e.st&&inArena(e)&&!P.dead){e.seen=1;e.st='chW';e.st_t=6;e.face=Math.sign(dx)||e.face;return;}
     if(e.st==='wind'){if(++e.st_t>=16){e.st='swing';e.st_t=0;beep(300,120,.12,.05,'sawtooth');if(!P.dead&&Math.abs(P.x-e.x)<44&&Math.abs(P.y-e.y)<11&&(P.x-e.x)*e.face>-6&&P.z<30){hurt(12,e.face);P.kb=e.face*4;}}return;}
     if(e.st==='swing'){if(++e.st_t>=12){e.st='';e.cd=T.cd+rnd(0,30);}return;}
     e.face=Math.sign(dx)||e.face;if(Math.abs(dx)>30)moveBody(e,Math.sign(dx)*T.spd,clamp(dy,-.9,.9),0);else moveBody(e,0,clamp(dy,-.9,.9),0);e.mv=1;
     if(e.cd<=0&&Math.abs(dx)<40&&Math.abs(P.y-e.y)<10&&!P.dead){e.st='wind';e.st_t=0;}
-    else if(e.cd<=0&&Math.abs(dx)>90&&Math.abs(dx)<260&&Math.abs(P.y-e.y)<30&&inArena(e)&&!P.dead&&Math.random()<.04){e.st='chW';e.st_t=0;e.face=Math.sign(dx)||e.face;}},
+    else if(e.cd<=0&&Math.abs(dx)>70&&Math.abs(dx)<300&&Math.abs(P.y-e.y)<45&&inArena(e)&&!P.dead&&Math.random()<.07){e.st='chW';e.st_t=0;e.face=Math.sign(dx)||e.face;}},
   /* Neonka: trzyma dystans, krótkie serie z uzi */
   neon(e,P,dx,dy){const T=ET.neon;if(e.cd>0)e.cd--;e.face=Math.sign(dx)||e.face;
     if(e.st==='burst'){e.st_t++;if(e.st_t%7===1&&e.st_t<20){g.eb.push({x:e.x+e.face*24,y:e.y,hz:40,vx:e.face*5.4,k:'neon',life:120});beep(1400,500,.04,.03,'square');e.kick=3;}if(e.st_t>=26){e.st='';e.cd=T.cd+rnd(0,40);}return;}
