@@ -128,7 +128,7 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
   else{if(I.vp&&P.z<=0&&P.hitT<=0&&!P.taunt&&!(g.ultT>0&&g.hero==='l'))P.taunt=TAUNT_T;if(P.taunt>0&&(K.l||K.r||K.u||K.d||K.j||K.f||I.xp||P.hitT>0))P.taunt=0;if(P.taunt>0)P.taunt--;/* V = docinka, jak w głównej grze */
     const tn=P.taunt>0,mx=tn?0:(K.r?1:0)-(K.l?1:0),my=tn?0:(K.d?1:0)-(K.u?1:0);
     if(P.hitT>0){P.hitT--;moveBody(P,P.kb||0,0,P.z);P.kb*=.85;}else if(g.ultT>0&&g.hero==='l'){moveBody(P,0,my*1.1,0);P.shotT=12;}/* promień: tylko góra/dół — omiatasz pasy */else{moveBody(P,mx*2.3,my*1.5,P.z);if(mx)P.face=mx;}
-    if(K.j&&P.z<=0&&!P.jl){P.vz=6.2;P.jl=1;beep(300,620,.12,.04);}if(!K.j)P.jl=0;
+    if(K.j&&P.z<=0&&!P.jl&&!(g.ultT>0&&g.hero==='l')){P.vz=6.2;/* promień Łysej: bez skoku, jak w głównej grze */P.jl=1;beep(300,620,.12,.04);}if(!K.j)P.jl=0;
     if(P.z>0||P.vz>0){P.z+=P.vz;P.vz-=.36;if(P.z<=0){P.z=0;P.vz=0;}}
     P.y=clamp(P.y,Y0,Y1);
     const lo=g.scene==='alley'?24:Math.max(20,g.camX+16),hi=g.scene==='alley'?W-24:g.camX+W-16;P.x=clamp(P.x,lo,hi);
@@ -587,7 +587,7 @@ function snapDust(){g.flash=10;g.shake=10;const dust=(x,y,n)=>{for(let i=0;i<n;i
   for(const e of g.en)if(e.hp>0&&inArena(e)){const T=ET[e.k];dust(e.x,e.y-T.h/2,26);e.hp=0;e.dieT=99;e.flash=0;kill(e);e.flash=0;}
   if(g.kur&&!g.kur.down&&onScreen(g.kur.x))kurHit(g.kur,99,g.kur.x,20);
   g.eb=g.eb.filter(b=>{if(onScreen(b.x)){dust(b.x,b.y-b.hz,4);return false;}return true;});const t=bossTgt();if(t){dust(t.x,t.y-50,40);bossDmg(t,t.max*.15);}}
-function beamGeom(P){const M=A.heroes.l.meta.shoot,m=M.muz[0]||[72,64],hz=(FW-1-m[1]),x0=P.x+(m[0]-(FW/2-4))*P.face,x1=P.face>0?g.camX+W+4:g.camX-4;return{x0,x1,y:P.y,hz,lo:Math.min(x0,x1),hi:Math.max(x0,x1)};}
+function beamGeom(P){const M=A.heroes.l.meta.shoot,m=M.muz[0]||[72,64],hz=(FW-1-m[1]),x0=P.x+(m[0]-(FW/2-4))*P.face,x1=P.face>0?g.camX+W+4:g.camX-4;return{x0,x1,y:P.y,hz:hz+(P.z||0),lo:Math.min(x0,x1),hi:Math.max(x0,x1)};}
 function beamTick(P){g.beamT=(g.beamT||0)+1;if(g.t%3===0)g.shake=Math.max(g.shake,2);const b=beamGeom(P),tick=g.beamT%4===0,D=16;
   g.eb=g.eb.filter(q=>!(q.k!=='wave'&&q.x>b.lo&&q.x<b.hi&&Math.abs(q.y-b.y)<D&&(puff(q.x,q.y-q.hz,'#ff5ad0',3),true)));
   if(g.kur&&!g.kur.down&&g.kur.x>b.lo&&g.kur.x<b.hi&&Math.abs(g.kur.y-b.y)<D)kurHit(g.kur,99,g.kur.x,20);

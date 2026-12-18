@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.46.2] — 2026-12-18
+### Poprawione
+- New Łódź City: **Łysa nie podskakuje już podczas ulta**. Skok w trakcie promienia zostawiał postać w górze, a promień na ziemi.
+  Teraz jak w głównej grze: podczas promienia stoi i omiata pasy góra–dół. Jeśli odpali ulta w powietrzu, promień leci z wysokości postaci, aż wyląduje.
+
 ## [0.46.1] — 2026-12-11
 ### Zmienione
 - New Łódź City: **Profesor teleportuje się dopiero na końcu ulicy** (zielony błysk), gada, a potem **przywołuje apteczkę teleportem**
@@ -763,7 +768,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.46.1...HEAD
+[Unreleased]: ../../compare/v0.46.2...HEAD
+[0.46.2]: ../../releases/tag/v0.46.2
 [0.46.1]: ../../releases/tag/v0.46.1
 [0.46.0]: ../../releases/tag/v0.46.0
 [0.45.7]: ../../releases/tag/v0.45.7
