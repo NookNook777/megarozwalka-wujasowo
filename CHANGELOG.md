@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.49.1] — 2026-12-19
+### Zmienione
+- Ostatnie słowa BRS-a nie są już w kolczastym dymku, który nie mieścił tekstu. Teraz to **trzęsący się napis jak wrzask Ghosta w Łodzi**,
+  w różu BRS-a, w dwóch linijkach wyśrodkowanych nad nim, rysowany nad wybuchami i scenografią.
+
 ## [0.49.0] — 2026-12-19
 ### Dodane
 - **Nowe zakończenie walki z BRS-em.** Pokonany BRS rzuca na odchodne: „Badziejku / Ciotka / Wuja, na następnych zawodach cię pokonam!”,
@@ -801,7 +806,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.49.0...HEAD
+[Unreleased]: ../../compare/v0.49.1...HEAD
+[0.49.1]: ../../releases/tag/v0.49.1
 [0.49.0]: ../../releases/tag/v0.49.0
 [0.48.0]: ../../releases/tag/v0.48.0
 [0.47.1]: ../../releases/tag/v0.47.1

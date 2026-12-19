@@ -97,7 +97,8 @@ function draw(){
     if((bs.face||-1)>0&&im.complete&&!bs.dead){/* napis DI.WA nie może być lustrzany: dorysuj go z powrotem normalnie */const sx=f*192+88,sy=98,sw=52,sh2=28,wx=Math.round(bs.x+M.ox)+88,wy=Math.round(G-167+M.oy+bs.yo)+sy;const c=Math.round(bs.x+86);ctx.translate(c,0);ctx.scale(-1,1);ctx.translate(-c,0);ctx.drawImage(im,sx,sy,sw,sh2,2*c-wx-sw,wy,sw,sh2);}
     ctx.restore();
     if(!bs.dead&&bs.active){drawArm(bs,false,g.t);drawArm(bs,true,g.t);}
-    if(bs.talk){const pop=Math.min(1,(150-bs.talk.t)/6),bx=Math.round(bs.x+60-cx),by=Math.round(G-200+bs.yo);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(bx,by);ctx.scale(pop,pop);ctx.translate(-bx,-by);bubble(bs.talk.txt,bx,by,'spike','#ff5ad0');ctx.restore();}
+    if(bs.talk&&bs.dead){/* rysowane później: drawBrsBye */}
+    else if(bs.talk){const pop=Math.min(1,(150-bs.talk.t)/6),bx=Math.round(bs.x+60-cx),by=Math.round(G-200+bs.yo);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(bx,by);ctx.scale(pop,pop);ctx.translate(-bx,-by);bubble(bs.talk.txt,bx,by,'spike','#ff5ad0');ctx.restore();}
     if((bs.st==='whistle'||bs.st==='stagger')&&!bs.dead&&!bs.talk&&(g.t>>3)&1){ctx.font='8px "Wujas Pixel",monospace';sh('▼ GŁOWA!',bmx(bs,bs.x+83),G-212,'#ffd040','center');}}
   const coin=PU.zlotowka;for(const c of g.coinsL){if(c.got)continue;ctx.drawImage(coin,Math.round(c.x-8),Math.round(c.y-8));}
   for(const it of g.items){const p=PU[it.k];ctx.drawImage(p,Math.round(it.x-12),Math.round(it.y-24+Math.sin(g.t*.1)*1.5));}
@@ -129,7 +130,7 @@ function draw(){
     if(q.t<4){ctx.fillStyle='#fff';ctx.fillRect(Math.round(q.x)-1,Math.round(q.y)-5,3,3);}}
   drawPierogi(g);xbDraw(g);
   for(const p of g.parts){ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);}
-  drawDnum();
+  drawDnum();drawBrsBye();
   ctx.restore();ctx.restore();
   drawQuip(g);
   if(state==='ultcut')drawCut();
@@ -329,3 +330,11 @@ function drawDialog(){const g=G_,d=g.dlg;if(!d)return;if(d.pan){ctx.setTransform
 /* napis z czarnym obrysem i cieniem — czytelny na każdym tle, bez prostokąta pod spodem */
 function shO(t,x,y,c){ctx.textAlign='center';ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(t,x+2,y+2);ctx.fillStyle='#0a0610';
   for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]])ctx.fillText(t,x+dx,y+dy);ctx.fillStyle=c;ctx.fillText(t,x,y);ctx.textAlign='left';}
+
+/* ostatnie słowa BRS-a: trzęsący się napis nad wszystkim (jak wrzask Ghosta w Łodzi) */
+function drawBrsBye(){const g=G_,bs=g.boss,cx=Math.round(g.camX);if(!(bs.talk&&bs.dead))return;/* ostatnie słowa: trzęsący się napis jak wrzask Ghosta w Łodzi, w dwóch linijkach */const T=bs.talk,age=150-T.t,k=Math.min(1,age/10),fs=14,txt=T.txt,ci=txt.indexOf(', '),L2=ci>0?[txt.slice(0,ci+1),txt.slice(ci+2)]:[txt];
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font=fs+'px "Wujas Pixel",monospace';ctx.textBaseline='middle';ctx.textAlign='left';ctx.globalAlpha=T.t<15?T.t/15:1;
+      const bw_=Math.max(...L2.map(l=>ctx.measureText(l).width)),mid=Math.max(6+bw_/2,Math.min(W-6-bw_/2,bs.x+95-cx));/* blok wyśrodkowany razem */
+      L2.forEach((ln,li)=>{const tw=ctx.measureText(ln).width,x0=Math.round(mid-tw/2),y0=Math.round(G-214+li*20-(1-k)*10);let xx=x0;
+        for(const ch of ln){const cw=ctx.measureText(ch).width,jx=(Math.random()*3-1.5)|0,jy=(Math.random()*3-1.5)|0;ctx.fillStyle='#000';ctx.fillText(ch,xx+jx+2,y0+jy+2);ctx.fillStyle='#ff2a9a';ctx.fillText(ch,xx+jx+1,y0+jy+1);ctx.fillStyle='#fff4e0';ctx.fillText(ch,xx+jx,y0+jy);xx+=cw;}});
+      ctx.restore();}
