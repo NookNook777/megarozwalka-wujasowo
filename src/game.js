@@ -183,14 +183,16 @@ function update(){
   if(g.banner>0)g.banner--;
   if(bs.active&&!bs.dead&&g.banner<=0&&!slowNow)bossAI(g,bs,P);
   if(bs.dead&&bs.yo<0){bs.vy=(bs.vy||0)+.5;bs.yo=Math.min(0,bs.yo+bs.vy);if(bs.yo>=0){bs.yo=0;bs.vy=0;}} // pokonany w powietrzu też spada
-  if(bs.dead&&bs.t<170){bs.t++;if(bs.t%6===0&&bs.t<110){boom(bs.x+20+Math.random()*140,G-20-Math.random()*140,2);}
+  if(bs.dead&&bs.t<230){bs.t++;if(bs.talk&&--bs.talk.t<=0)bs.talk=null;/* najpierw BRS mówi swoje, potem wybucha */if(bs.t%6===0&&bs.t>=60&&bs.t<170){boom(bs.x+20+Math.random()*140,G-20-Math.random()*(bs.talk?90:140),2);}
     /* seria dużych eksplozji na BRS-ie, na koniec jedna wielka */
-    if(bs.t%9===1&&bs.t<100){xboom(Math.random()<.6?'fire':'debris',bs.x+40+Math.random()*110,G-40-Math.random()*110,.55+Math.random()*.4);g.shake=Math.max(g.shake,7);noise(.35,.28,500+Math.random()*300,60);}
-    if(bs.t===36||bs.t===70){xboom('column',bs.x+(bs.t===36?50:140),G+4,1.1);g.shake=Math.max(g.shake,10);noise(.6,.35,300,40);}
-    if(bs.t===108){xboom('fire',bs.x+95,G-80,2.2);xboom('debris',bs.x+95,G-80,1.6,4);g.flash=12;g.shake=26;noise(1.1,.5,260,30);beep(70,30,.8,.12,'sawtooth');}}
+    if(bs.t%9===1&&bs.t>=60&&bs.t<160){xboom(Math.random()<.6?'fire':'debris',bs.x+40+Math.random()*110,G-40-Math.random()*(bs.talk?70:110),.55+Math.random()*.4);g.shake=Math.max(g.shake,7);noise(.35,.28,500+Math.random()*300,60);}
+    if(bs.t===96||bs.t===130){xboom('column',bs.x+(bs.t===96?50:140),G+4,1.1);g.shake=Math.max(g.shake,10);noise(.6,.35,300,40);}
+    if(bs.t===168){xboom('fire',bs.x+95,G-80,2.2);xboom('debris',bs.x+95,G-80,1.6,4);g.flash=12;g.shake=26;noise(1.1,.5,260,30);beep(70,30,.8,.12,'sawtooth');}}
   /* po wybuchach: czas na zebranie złotówek (do ~6 s; od razu, gdy nic nie zostało na ekranie) */
-  if(bs.dead&&!g.winQ&&!g.P.dead&&WQUIPS[g.hero]){g.winQ=1;g.quip={txt:WQUIPS[g.hero],t0:g.t-30};}
-  if(bs.dead&&bs.t>=170){bs.t++;const left=g.coinsL.some(c=>!c.got&&c.x>g.camX-10&&c.x<g.camX+W+10);if(bs.t===171&&left)msgShow('ZBIERAJ ZŁOTÓWKI!',90);if(!left||bs.t>=170+360){state='win';g.t=0;}}
+  if(bs.dead&&bs.t>=176&&!g.winQ&&!g.P.dead&&WQUIPS[g.hero]){g.winQ=1;g.quip={txt:WQUIPS[g.hero],t0:g.t-30};}
+  /* dymiący wrak */if(bs.dead&&bs.t>=168&&g.t%4===0){const fire=Math.random()<.25;g.parts.push({x:bs.x+95+(Math.random()-.5)*170,y:G-8-Math.random()*30,vx:(Math.random()-.5)*.4,vy:-(fire?1.5:2.2)-Math.random(),life:fire?14:30,c:fire?(Math.random()<.5?'#ffb030':'#ff6a20'):(Math.random()<.5?'#3a343e':'#5a5460'),s:fire?2:3});}
+  if(bs.dead&&bs.t>=230&&!g.outro){bs.t++;const left=g.coinsL.some(c=>!c.got&&c.x>g.camX-10&&c.x<g.camX+W+10);if(bs.t===231&&left)msgShow('ZBIERAJ ZŁOTÓWKI!',90);if(!left||bs.t>=230+360)profIn();}
+  if(g.outro)profTick();
   if(bs.flash>0)bs.flash--;
   for(const e of (slowNow?[]:g.eb)){e.vy+=e.g;e.x+=e.vx;e.y+=e.vy;
     if(e.k==='wave'){e.life--;if(e.life<=0||isPit(e.x)||e.x<g.camX-20||e.x>LEN)e.dead=1;if((g.t&1)===0)g.parts.push({x:e.x+(Math.random()-.5)*10,y:G-2,vx:(Math.random()-.5),vy:-Math.random()*2.5,life:14,c:Math.random()<.5?'#ff8ad0':'#fff',s:2});
@@ -231,13 +233,21 @@ const DIALOG_MAP={
   m:[['brs','Siema, wu! Co tam słychać na rejonie?'],['hero','Andżej mi piwnice okradł.'],['brs','O kurwa. Skąd wiesz, że to on?'],['hero','Nie świruj mi tu pawiana, Brys. Wiem, żeś umoczony.'],['brs','Skąd wiesz, wu?'],['hero','Wszystko zajumane. Tylko Mercedes został.']]},
  nawalon:{l:[['brs','♪ Ko-lo-nia spe-cjaaaal-naaaaa! Wszyscy tutaj mamyyy... ♪ O! Siema, Nat!'],['hero','Nie żartuj se, Brys. Gadaj gdzie ten Singapur.'],['brs','Zajumał Badziejowi smalec ze spiżarni i tera pewnie żre. Mam zdjęcia w kajecie.'],['hero','Wiesz co możesz se z tym kajetem zrobić...'],['brs','Tak, wiem. Wsadzić se.']]}};
 function dlgLines(h){const k=NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'';const M=DIALOG_MAP[k];return (M&&M[h])||DIALOG[h];}
+/* po BRS-ie: Profesor teleportuje się do gracza, gratuluje i zabiera na następną misję; dopiero potem ekran wyniku */
+function profFx(x){const g=G_;g.flash=Math.max(g.flash,6);beep(1800,300,.35,.06,'sine');for(let i=0;i<34;i++){const a=Math.random()*6.28,v=Math.random()*2.5;g.parts.push({x:x+(Math.random()-.5)*10,y:G-36+(Math.random()-.5)*60,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,life:14+Math.random()*14,c:i%3?'#9aff5a':'#e8fff0',s:2});}}
+function profIn(){const g=G_,P=g.P;const right=P.x+90<g.camX+W-30;g.outro={st:'arrive',t:0,x:right?P.x+90:P.x-90,face:right?1:-1};g.msgT=0;profFx(g.outro.x);}
+function profTick(){const g=G_,o=g.outro,P=g.P;o.t++;
+  if(o.st==='arrive'&&o.t>45){o.st='talk';const h=g.hero,T=PROF_OUTRO[h]||PROF_OUTRO.b;P.vx=0;P.anim='idle';P.face=o.x>P.x?1:-1;state='dialog';
+    g.dlg={i:0,t:0,L:[['pr',T[0]+' Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero',T[1]],['pr','Niestety nie. Sama kupa złomu i ani śladu po nim.'],['pr','Musimy być w gotowości. Nowe niebezpieczeństwa już na nas czyhają!'],['pr','Chodź za mną! Następna misja czeeeeka!']],cb:()=>{o.st='bye';o.t=0;}};}
+  if(o.st==='bye'&&o.t===30){o.st='gone';o.t=0;profFx(o.x);}
+  if(o.st==='gone'&&o.t>=50){state='win';g.t=0;}}
 function startDialog(){const g=G_;musLoad('boss');state='dialog';g.dlg={i:0,t:0,pan:true};g.boss.face=-1;g.P.vx=0;g.P.anim='idle';g.P.face=1;whistleBlip();}
 function whistleBlip(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),gg=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1500,t);o.frequency.linearRampToValueAtTime(2300,t+.12);o.frequency.linearRampToValueAtTime(1600,t+.3);gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.07,t+.03);gg.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(gg);gg.connect(OUT());o.start(t);o.stop(t+.35);}
 function bossStart(){const g=G_,bs=g.boss;if(g.st.bossT0<0)g.st.bossT0=g.st.time;musPlay('boss');bs.active=true;bs.cd=170;g.banner=110;fiuFiu();msgShow('FIU FIU! AGENT BRS NADCHODZI!',120);}
-function updDialog(){const g=G_,d=g.dlg,L=dlgLines(g.hero);
+function updDialog(){const g=G_,d=g.dlg,L=d.L||dlgLines(g.hero);
   // najpierw kamera dojeżdża tak, żeby obaj byli w kadrze twarzą w twarz
   if(d.pan){g.camX+=(ARENA-g.camX)*.15;if(Math.abs(ARENA-g.camX)<.6){g.camX=ARENA;d.pan=false;}g.P.face=1;return;}
   d.t++;const line=L[d.i][1],shown=Math.floor(d.t*1.2);
-  if(shown<line.length&&d.t%3===0)beep(L[d.i][0]==='brs'?520:760,null,.025,.025,'square');
-  if(I.jp||I.xp||I.pp||(I.f&&!d.held)){if(shown<line.length)d.t=Math.ceil(line.length/1.2)+1;else{d.i++;d.t=0;if(d.i>=L.length){state='play';g.dialogSeen=true;bossStart();return;}}}
+  if(shown<line.length&&d.t%3===0)beep(L[d.i][0]==='brs'?520:L[d.i][0]==='pr'?980:760,null,.025,.025,'square');
+  if(I.jp||I.xp||I.pp||(I.f&&!d.held)){if(shown<line.length)d.t=Math.ceil(line.length/1.2)+1;else{d.i++;d.t=0;if(d.i>=L.length&&d.L){state='play';g.dlg=null;if(d.cb)d.cb();return;}if(d.i>=L.length){state='play';g.dialogSeen=true;bossStart();return;}}}
   d.held=I.f;}

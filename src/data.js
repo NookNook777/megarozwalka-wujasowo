@@ -1120,7 +1120,7 @@ const A={
   "m": "assets/portraits/marewik.png",
   "l": "assets/portraits/lysa.png"
  },
- "xb": {"fire": "assets/fx/boom_fire.png", "column": "assets/fx/boom_column.png", "debris": "assets/fx/boom_debris.png"},
+ "xb": {"fire": "assets/fx/boom_fire.png", "column": "assets/fx/boom_column.png", "debris": "assets/fx/boom_debris.png", "wreck": "assets/fx/brs_wreck.png"},
  "pu": {
   "dopalka": "assets/pickups/dopalka.png",
   "kamizelka": "assets/pickups/kamizelka.png",

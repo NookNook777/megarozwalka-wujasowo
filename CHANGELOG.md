@@ -8,6 +8,16 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.49.0] — 2026-12-19
+### Dodane
+- **Nowe zakończenie walki z BRS-em.** Pokonany BRS rzuca na odchodne: „Badziejku / Ciotka / Wuja, na następnych zawodach cię pokonam!”,
+  i dopiero potem go rozsadza. Po wielkim wybuchu zostaje **dymiąca kupa złomu** (nowa grafika), z której nie da się już nic rozpoznać.
+- **Profesor teleportuje się po walce**, gratuluje, a na pytanie o ciało „tego placka” odpowiada, że niestety ani śladu.
+  Ostrzega przed nowymi niebezpieczeństwami, każe iść za sobą na następną misję i znika. **Dopiero potem jest ekran wyniku z rangą.**
+  Złotówki z BRS-a można jak dotąd zebrać przed jego przybyciem.
+### Zmienione
+- Seria eksplozji BRS-a rusza chwilę później, żeby dało się przeczytać jego ostatnie słowa. Kwestia zwycięstwa bohatera pada po wybuchach.
+
 ## [0.48.0] — 2026-12-19
 ### Dodane
 - **Wielki finał BRS-a**: po pokonaniu Agent B.R.S rozsadza seria dużych eksplozji (ogniste kule, wybuchy z odłamkami,
@@ -791,7 +801,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.48.0...HEAD
+[Unreleased]: ../../compare/v0.49.0...HEAD
+[0.49.0]: ../../releases/tag/v0.49.0
 [0.48.0]: ../../releases/tag/v0.48.0
 [0.47.1]: ../../releases/tag/v0.47.1
 [0.47.0]: ../../releases/tag/v0.47.0

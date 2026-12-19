@@ -81,7 +81,9 @@ function draw(){
   for(const e of g.en){if(e.dead||!e.active)continue;const T=ET[e.k];const atk=e.at>=0&&T.atk;const key=atk?T.atk:T.walk,M=A.enemies[key],im=EN[key];if(!im.complete)continue;
     let f;if(atk)f=Math.min(3,Math.floor(e.at/6));else if(e.k==='barrel')f=e.ground?(e.cd<12?1:0):(e.vy<0?3:5);else f=Math.floor(e.t/(e.k==='rat'?3:6))%M.n;
     ctx.save();ctx.translate(Math.round(e.x),Math.round(e.y));ctx.scale(-e.face,1);if(e.flash&1)ctx.filter='brightness(3)';ctx.drawImage(im,f*M.fw,0,M.fw,M.fh,-M.fw/2,-M.fh+1,M.fw,M.fh);ctx.restore();}
-  const bs=g.boss;if(!bs.dead||bs.t<170){let an,f;const BAk=A.bossA;
+  const bs=g.boss;if(bs.dead&&bs.t>=168&&XB.wreck&&XB.wreck.complete)ctx.drawImage(XB.wreck,Math.round(bs.x+95-100),G-56);/* kupa złomu po BRS-ie */
+  if(g.outro&&g.outro.st!=='gone'&&PROFI.complete){const o=g.outro;if(!(o.st==='arrive'&&o.t<16&&(o.t>>1)&1)){ctx.save();ctx.translate(Math.round(o.x),G);ctx.scale(o.face,1);if(o.st==='arrive'&&o.t<16)ctx.filter='brightness(3)';ctx.drawImage(PROFI,((g.t>>3)%8)*46,0,46,72,-23,-72,46,72);ctx.restore();}}
+  if(!bs.dead||bs.t<230){let an,f;const BAk=A.bossA;
     if(bs.dead){an='die';f=Math.min(7,Math.floor(bs.t/9));}
     else if(!bs.active||g.banner>0){an='walk';f=0;}
     else if(bs.st==='walk'){an='walk';f=Math.floor(bs.stT/7)%8;}
@@ -89,13 +91,13 @@ function draw(){
     else if(bs.st==='stagger'){an='whistle';f=Math.floor(bs.stT/4)%6;}
     else if(bs.st==='leap'){an='walk';f=bs.stT<30?0:4;}
     else{an='whistle';f=Math.floor(bs.stT/6)%6;}
-    const M=BAk[an],im=BA[an];ctx.save();if(bs.flash&1)ctx.filter='brightness(2.5)';if(bs.dead&&bs.t>112)ctx.globalAlpha=Math.max(0,1-(bs.t-112)/18);/* znika pod wielkim wybuchem */
+    const M=BAk[an],im=BA[an];ctx.save();if(bs.flash&1)ctx.filter='brightness(2.5)';if(bs.dead&&bs.t>172)ctx.globalAlpha=Math.max(0,1-(bs.t-172)/18);/* znika pod wielkim wybuchem */
     if((bs.face||-1)>0){const c=Math.round(bs.x+86);ctx.translate(c,0);ctx.scale(-1,1);ctx.translate(-c,0);}
     if(im.complete){const jx=bs.st==='whistle'&&!bs.dead?Math.round(Math.random()*2-1):0;ctx.drawImage(im,f*192,0,192,192,Math.round(bs.x+M.ox+jx),Math.round(G-167+M.oy+bs.yo),192,192);}
     if((bs.face||-1)>0&&im.complete&&!bs.dead){/* napis DI.WA nie może być lustrzany: dorysuj go z powrotem normalnie */const sx=f*192+88,sy=98,sw=52,sh2=28,wx=Math.round(bs.x+M.ox)+88,wy=Math.round(G-167+M.oy+bs.yo)+sy;const c=Math.round(bs.x+86);ctx.translate(c,0);ctx.scale(-1,1);ctx.translate(-c,0);ctx.drawImage(im,sx,sy,sw,sh2,2*c-wx-sw,wy,sw,sh2);}
     ctx.restore();
     if(!bs.dead&&bs.active){drawArm(bs,false,g.t);drawArm(bs,true,g.t);}
-    if(bs.talk&&!bs.dead){const pop=Math.min(1,(150-bs.talk.t)/6),bx=Math.round(bs.x+60-cx),by=Math.round(G-200+bs.yo);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(bx,by);ctx.scale(pop,pop);ctx.translate(-bx,-by);bubble(bs.talk.txt,bx,by,'spike','#ff5ad0');ctx.restore();}
+    if(bs.talk){const pop=Math.min(1,(150-bs.talk.t)/6),bx=Math.round(bs.x+60-cx),by=Math.round(G-200+bs.yo);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.translate(bx,by);ctx.scale(pop,pop);ctx.translate(-bx,-by);bubble(bs.talk.txt,bx,by,'spike','#ff5ad0');ctx.restore();}
     if((bs.st==='whistle'||bs.st==='stagger')&&!bs.dead&&!bs.talk&&(g.t>>3)&1){ctx.font='8px "Wujas Pixel",monospace';sh('▼ GŁOWA!',bmx(bs,bs.x+83),G-212,'#ffd040','center');}}
   const coin=PU.zlotowka;for(const c of g.coinsL){if(c.got)continue;ctx.drawImage(coin,Math.round(c.x-8),Math.round(c.y-8));}
   for(const it of g.items){const p=PU[it.k];ctx.drawImage(p,Math.round(it.x-12),Math.round(it.y-24+Math.sin(g.t*.1)*1.5));}
@@ -309,17 +311,17 @@ function drawHeart(M,tick,x0,y0,sc,dir){if(!M.heart)return;const L=M.n*8,age=((t
 
 const PORT={};
 function wrapText(t,maxW){const w=t.split(' '),lines=[];let cur='';for(const x of w){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>maxW&&cur){lines.push(cur);cur=x;}else cur=tr;}if(cur)lines.push(cur);return lines;}
-function drawDialog(){const g=G_,d=g.dlg;if(!d)return;if(d.pan){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);return;}const L=dlgLines(g.hero),[who,txt]=L[d.i];const shown=txt.slice(0,Math.floor(d.t*1.2));
+function drawDialog(){const g=G_,d=g.dlg;if(!d)return;if(d.pan){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);return;}const L=d.L||dlgLines(g.hero),[who,txt]=L[d.i];const shown=txt.slice(0,Math.floor(d.t*1.2));
   ctx.setTransform(1,0,0,1,0,0);
   // przyciemnienie + pasy kinowe
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,22);
   const bx=14,by=G+3,bw=W-28,bh=H-G-9; // na dole, ale poniżej linii podłogi — postacie zostają w pełni widoczne
   ctx.fillStyle='#0b0a18';ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle='#fff3dc';ctx.lineWidth=2;ctx.strokeRect(bx+1,by+1,bw-2,bh-2);ctx.strokeStyle='#4a3f7a';ctx.strokeRect(bx+5,by+5,bw-10,bh-10);
   // portret
-  const px=bx+10,py=by+9,ps=bh-18;ctx.fillStyle='#1c1830';ctx.fillRect(px,py,ps,ps);ctx.strokeStyle=who==='brs'?'#ff5ad0':HEROES[g.hero].c;ctx.strokeRect(px-1,py-1,ps+2,ps+2);
+  const px=bx+10,py=by+9,ps=bh-18;ctx.fillStyle='#1c1830';ctx.fillRect(px,py,ps,ps);ctx.strokeStyle=who==='brs'?'#ff5ad0':who==='pr'?'#9aff5a':HEROES[g.hero].c;ctx.strokeRect(px-1,py-1,ps+2,ps+2);
   if(who==='brs'){const im=BA.walk;if(im.complete){ctx.save();ctx.beginPath();ctx.rect(px,py,ps,ps);ctx.clip();ctx.drawImage(im,78,30,52,52,px+((d.t>>4)&1?0:0),py+2,ps,ps);ctx.restore();}}
-  else{let im=PORT[g.hero];if(!im){im=PORT[g.hero]=new Image();im.src=A.por[g.hero];}if(im.complete)ctx.drawImage(im,px,py,ps,ps);}
-  const name=who==='brs'?'AGENT B.R.S':HEROES[g.hero].name;ctx.font='8px "Wujas Pixel",monospace';sh(name,px+ps+14,by+18,who==='brs'?'#ff8ad0':HEROES[g.hero].c);
+  else{const pk=who==='pr'?'pr':g.hero;let im=PORT[pk];if(!im){im=PORT[pk]=new Image();im.src=pk==='pr'?A.belt.por.pr:A.por[g.hero];}if(im.complete)ctx.drawImage(im,px,py,ps,ps);}
+  const name=who==='brs'?'AGENT B.R.S':who==='pr'?'PROF. VON BLIZZMAN':HEROES[g.hero].name;ctx.font='8px "Wujas Pixel",monospace';sh(name,px+ps+14,by+18,who==='brs'?'#ff8ad0':who==='pr'?'#9aff5a':HEROES[g.hero].c);
   ctx.font='10px "Wujas Pixel",monospace';const lines=wrapText(shown,bw-ps-48);lines.forEach((l,i)=>sh(l,px+ps+14,by+36+i*15,'#fff3dc'));
   if(shown.length>=txt.length&&(g.t>>4)&1){ctx.font='8px "Wujas Pixel",monospace';sh('▶',bx+bw-20,by+bh-14,'#ffd040');}
   ctx.font='7px "Wujas Pixel",monospace';sh((d.i+1)+'/'+L.length,bx+bw-40,by+18,'#6a628a');}

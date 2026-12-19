@@ -10,6 +10,7 @@ const PL={};for(const k in A.propsL)PL[k]=img(A.propsL[k]);
 const PN={};for(const k in A.propsN)PN[k]=img(A.propsN[k]);
 /* duże eksplozje (Sorceress): paski 8 klatek; fw/fh = rozmiar klatki, column stoi na ziemi */
 const XB={};for(const k in A.xb)XB[k]=img(A.xb[k]);const XBM={fire:{fw:90,fh:96},column:{fw:78,fh:112,ground:1},debris:{fw:82,fh:96}};
+const PROFI=img(A.belt.sp.img.prof_idle);/* Profesor (z New Łódź City) przylatuje też po BRS-ie */
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
 const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}
 const BUL={};for(const k in A.bul)BUL[k]=img(A.bul[k]);
@@ -26,6 +27,10 @@ const QUIPS={b:['ŁUTUTUTUTU!','Walę ich na dziurę!','Szybciej bo się ściemn
 /* teksty przy śmierci */
 const DQUIPS={m:'Chyba za mało kawusi...',b:'Ja już się nażyłem, pierdolę',l:'No co za placki...'};
 /* teksty zwycięstwa po pokonaniu bossa */
+/* ostatnie słowa BRS-a, zanim go rozniesie */
+const BRS_BYE={b:'Badziejku, na następnych zawodach cię pokonam!',l:'Ciotka, na następnych zawodach cię pokonam!',m:'Wuja, na następnych zawodach cię pokonam!'};
+/* Profesor po walce z BRS-em */
+const PROF_OUTRO={l:['Siema, Nat!','Prof, a jest gdzieś ciało tego placka?'],m:['Cześć, Marewik!','Profesorze, a jest gdzieś ciało tego placka?'],b:['O, to ty Badziej.','Panie profesorze, a ciało tego placka gdzieś jest?']};
 const WQUIPS={m:'To jest nasz plej!',b:'Pan Paaaweł, kurrrwaaaa!',l:'I won do spawna, placku!'};
 /* teksty przy dobrej passie (8 zabitych z rzędu bez obrażeń) */
 const SQUIPS={b:['Ale jestem męski!','Skilla nie kupisz...','Ajm from Polend, kurrwaa!','Ale jestem sleeeeeej! ♥'],
