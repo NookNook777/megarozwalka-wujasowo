@@ -114,7 +114,7 @@ function collect(k){const g=G_;S.pick();
   // nadwyżka: bonus, którego już nie da się wzmocnić, zamienia się w trochę ulta (+ złotówki) zamiast przepadać
   const food=k==='drugie_sniadanie'||k==='kebab';
   if(FXDUR[k]){fxStart(k);msgShow(N[k],80,FX[k]);return;}
-  if(k==='dopalka'&&g.wl>=3&&(g.over||0)<50){g.over=Math.min(50,(g.over||0)+25);addUlt(10);S.pick();msgShow(N[k],90,'NADMIAR MOCY +25 HP · +10% ULTA');return;}
+  if(k==='dopalka'&&g.wl>=3&&(g.over||0)<50){g.over=Math.min(50,(g.over||0)+25);addUlt(20);S.pick();msgShow(N[k],90,'NADMIAR MOCY +25 HP · +20% ULTA');return;}
   const extra=(k==='smalec'&&g.lives>=5)?10:(k==='dopalka'&&g.wl>=3)?20:((k==='magnes'&&g.magnet)||(k==='klapki'&&g.fast))?10:(food&&g.hp>=100)?10:0;
   if(extra){addUlt(extra);g.coins+=3;S.coin();msgShow(N[k],90,'NADWYŻKA: +'+extra+'% ULTA · +3 ZŁ');return;}
   if(k==='dopalka'){g.wl=Math.min(3,g.wl+1);}else if(k==='kamizelka')g.armor=4;else if(k==='folia')g.barrier=600;else if(k==='energetyk')g.ult=Math.min(100,g.ult+50);/* bez blokady z addUlt: działa też w trakcie ulta */
@@ -152,7 +152,7 @@ function drawDnum(){const g=G_;if(!g.dn)return;ctx.font='8px "Wujas Pixel",monos
    4 s ciągłego promienia przez cały ekran w stronę, w którą patrzy (można się obracać, nie można chodzić ani skakać).
    Balans: łącznie ~40 HP bossa (25%, jak granat Badziejka) bez kary 20% za ciało; ramiona dostają ~36 (nie
    rozwala ramienia w pojedynkę); zwykli wrogowie topią się szybko; promień kasuje wrogie pociski. Łysa nietykalna. */
-const BEAM_T=240,BEAM_TICK=4,BEAM_BOSS=BOSS_HP*.25/(BEAM_T/BEAM_TICK),BEAM_ARM=.6,BEAM_EN=2;
+const BEAM_T=240,BEAM_TICK=4,BEAM_BOSS_P=.25/(BEAM_T/BEAM_TICK),/* część paska na tik, skaluje się z HP bossa */BEAM_ARM=.6,BEAM_EN=2;
 let beamOsc=null;
 function beamStart(){const g=G_;g.beamT=0;g.shake=6;if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),gg=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();
   o.type='sawtooth';o.frequency.value=92;o2.type='square';o2.frequency.value=184.7;lf.frequency.value=14;lg.gain.value=18;lf.connect(lg);lg.connect(o.frequency);
@@ -169,7 +169,7 @@ function beamTick(g,P){g.beamT=(g.beamT||0)+1;if(g.t%3===0)g.shake=Math.max(g.sh
   const bs=g.boss;if(bs.dead||!bs.active)return;const yo=bs.yo||0;
   const armIn=(k)=>{const a=bs[k];if(a.dead)return false;const p=k==='fa'?faPos(bs):baPos(bs);const ylo=k==='fa'?p.y-40:p.y-58,yhi=k==='fa'?p.y+34:p.y+6,xc=p.x+(bs.face||-1)*(k==='fa'?30:24);return xc>b.lo&&xc<b.hi&&b.y>ylo&&b.y<yhi?xc:false;};
   for(const k of ['fa','ba']){const xc=armIn(k);if(xc!==false){const a=bs[k],v=a.vul;a.vul=Math.max(1,a.vul);hitArm(a,BEAM_ARM,xc,b.y,k==='fa');if(!a.dead)a.vul=v;}}
-  const BB=bxr(bs,34,160);if(BB[0]<b.hi&&BB[1]>b.lo&&b.y>G-200+yo&&b.y<G+yo){const hx=P.face>0?Math.max(b.lo,BB[0]+6):Math.min(b.hi,BB[1]-10);dmgBoss(BEAM_BOSS,false,hx,b.y);spark(hx,b.y,'#fff');spark(hx,b.y,'#ff5ad0');}}
+  const BB=bxr(bs,34,160);if(BB[0]<b.hi&&BB[1]>b.lo&&b.y>G-200+yo&&b.y<G+yo){const hx=P.face>0?Math.max(b.lo,BB[0]+6):Math.min(b.hi,BB[1]-10);dmgBoss(bs.max*BEAM_BOSS_P,false,hx,b.y);spark(hx,b.y,'#fff');spark(hx,b.y,'#ff5ad0');}}
 function drawBeam(g,P){const b=beamGeom(g,P),T=g.beamT||0,left=g.ultT;const grow=Math.min(1,T/10),fade=Math.min(1,left/14),k=grow*fade;if(k<=0)return;
   const fl=(g.t&1)?1:0,len=(b.x1-b.x0)*Math.min(1,T/6),x=Math.min(b.x0,b.x0+len),w=Math.abs(len);
   ctx.globalAlpha=.3*k;ctx.fillStyle='#ff5ad0';ctx.fillRect(x,Math.round(b.y-11-fl),w,22+fl*2);

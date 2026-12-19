@@ -191,7 +191,7 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
     if(it.t<40){if(g.scene==='street')it.x=clamp(it.x,g.camX+22,g.camX+W-22);else it.x=clamp(it.x,26,W-26);}it.y=clamp(it.y,Y0,Y1);/* tylko przy wypadnięciu — potem leżą w miejscu (wcześniej ciągnęły się za ekranem) */
     /* lekki magnes: z bliska fanty same podjeżdżają do bohatera */
     const mdx=P.x-it.x,mdy=P.y-it.y;if(!P.dead&&it.z<=0&&Math.abs(mdx)<56&&Math.abs(mdy)<30){const d=Math.hypot(mdx,mdy)||1,v=Math.min(d,2.6);it.x+=mdx/d*v;it.y+=mdy/d*v;}
-    if(!P.dead&&Math.abs(it.x-P.x)<20&&Math.abs(it.y-P.y)<14&&P.z<24){it.got=1;if(it.k==='kebab'){P.hp=Math.min(100,P.hp+35);msg('KEBAB! +35 HP',60);S.pick();}else if(it.k==='dopalka'){if(g.wl<3){g.wl++;msg('DOPAŁKA!|BROŃ POZIOM '+g.wl,90);}else if(g.over<50){g.over=Math.min(50,g.over+25);addUlt(10);msg('DOPAŁKA!|NADMIAR MOCY +25 HP',90);}else{g.coins+=10;msg('DOPAŁKA!|NADMIAR NA MAKSA · +10 ZŁ',90);}S.pick();}else{g.coins++;S.coin();}}}
+    if(!P.dead&&Math.abs(it.x-P.x)<20&&Math.abs(it.y-P.y)<14&&P.z<24){it.got=1;if(it.k==='kebab'){P.hp=Math.min(100,P.hp+35);msg('KEBAB! +35 HP',60);S.pick();}else if(it.k==='dopalka'){if(g.wl<3){g.wl++;msg('DOPAŁKA!|BROŃ POZIOM '+g.wl,90);}else if(g.over<50){g.over=Math.min(50,g.over+25);addUlt(20);msg('DOPAŁKA!|NADMIAR MOCY +25 HP',90);}else{g.coins+=10;msg('DOPAŁKA!|NADMIAR NA MAKSA · +10 ZŁ',90);}S.pick();}else{g.coins++;S.coin();}}}
   g.items=g.items.filter(i=>!i.got&&i.t<900);
   for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.life--;}g.parts=g.parts.filter(p=>p.life>0);
   for(const d of g.dn)d.t--;g.dn=g.dn.filter(d=>d.t>0);

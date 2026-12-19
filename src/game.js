@@ -37,7 +37,7 @@ function startGame(k){beamStop();if(LODZ){BELT.start(k);return;}/* New Łódź C
     barrels:[[640,G],[1280,G],[1540,G],[2010,G],[2470,140],[2920,G],[3180,G],[3560,G],[3950,200],[4060,G],[4560,G],[4760,G],[5400,G],[5820,146],[6300,G],[6700,G]].map(([x,y])=>({x,y,hp:3,dead:false,flash:0})),
     coinsL:[],caps:[{x:700,spawned:false},{x:1600,spawned:false},{x:2450,spawned:false},{x:3800,spawned:false},{x:4900,spawned:false},{x:6350,spawned:false,k:'dopalka'}],capsA:[],
     en:SPAWN.map(([k,x,y],id)=>({id,k,x,y:y||G,vx:0,vy:0,hp:ET[k].hp,face:-1,active:false,t:0,cd:60+Math.random()*60,at:-1,flash:0,dead:false,ground:true})),
-    boss:{x:LEN-270,hp:BOSS_HP,max:BOSS_HP,yo:0,vy:0,phase:1,talk:null,flash:0,dead:false,t:0,cd:120,active:false,st:'walk',stT:0,dir:-1,step:0,at:0,fa:{hp:45,max:45,dead:false,flash:0,cd:40,t:-1,vul:0},ba:{hp:45,max:45,dead:false,flash:0,cd:95,t:-1,vul:0}}};
+    boss:{x:LEN-270,hp:bossHP(),max:bossHP(),yo:0,vy:0,phase:1,talk:null,flash:0,dead:false,t:0,cd:120,active:false,st:'walk',stT:0,dir:-1,step:0,at:0,fa:{hp:45,max:45,dead:false,flash:0,cd:40,t:-1,vul:0},ba:{hp:45,max:45,dead:false,flash:0,cd:95,t:-1,vul:0}}};
   const C=G_.coinsL;const row=(x0,y,n)=>{for(let i=0;i<n;i++)C.push({x:x0+i*22,y,got:false});};
   row(3500,G-30,5);row(3905,170,5);row(4335,120,5);row(5205,140,5);row(5795,116,5);row(6505,166,5);row(6800,G-30,6);
   row(260,G-30,5);row(580,170,5);row(1050,G-60,6);row(1725,184,5);row(2255,166,5);row(2445,110,5);row(2760,G-30,6);row(3000,G-70,5);

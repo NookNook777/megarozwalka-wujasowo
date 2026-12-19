@@ -45,7 +45,8 @@ const SQUIPS={b:['Ale jestem męski!','Skilla nie kupisz...','Ajm from Polend, k
  m:['Sie gra, sie ma...','Warolant to myyyy!','I cyk, do zgłoszenia...','Ale jestem sleeeeeej! ♥'],
  l:['Który następny?!','Sklej dziurę...','To chyba ten łyk talentu...','Ale jestem sleeeeeej! ♥']};const STREAK_N=8;
 /* balans bossa: v0.43.1 — było 160 HP i ×3 za głowę (dobry gracz kładł go w ~9 s) */
-const BOSS_HP=480,HEAD_MUL=2;
+/* HP B.R.S-a: w Piwnicy (pierwsza mapa) łagodniej, na Farmie i w Nawalonie jak dotąd */
+const BOSS_HP_PIWNICA=360,BOSS_HP=480,HEAD_MUL=2;function bossHP(){return (FARMA||NAWA)?BOSS_HP:BOSS_HP_PIWNICA;}
 const HEROES={
  b:{name:'BADZIEJEK',weap:'Karabinek seryjny',c:'#ffd040',c2:'#5a4410',stats:[4,3,5],ult:'Flesz na mordę!',cd:6,spd:9,dmg:1.3,snd:[1100,380,'square']},
  m:{name:'MAREWIK',weap:'Ciężki karabin z taśmą',c:'#ff8a3a',c2:'#4a2410',stats:[3,5,3],ult:'No i pyk!',cd:10,spd:9.5,dmg:2,snd:[700,160,'square']},
