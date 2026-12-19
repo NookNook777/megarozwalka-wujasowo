@@ -38,7 +38,7 @@ const PROF_OUTRO_DEF={
  m:[['pr','Cześć, Marewik! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Towarzyszu Profesorzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
  b:[['pr','O, to ty Badziej. Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END]};
 const PROF_OUTRO={'':{
- b:[['hero','Ej, Blizzu. Gdzie długas? Mieliśmy się doić w Frotnite.'],['pr','Wsiąknął gdzieś. Niestety ciała nie znaleziono. Tylko te resztki.'],['hero','Czaję. Eee... A mogę se ten złom wziąć? Będę miał nowy kąkuter. Trza mi na procek.'],['pr','A bierz se wszystko. Tylko pamiętaj, że to nie koniec. Nowa misja czeka.'],['hero','Tajest, magister!']]}};
+ b:[['hero','Ej, Blizzu. Gdzie długas? Mieliśmy się doić w Frotnite.'],['pr','Wsiąknął gdzieś. Niestety ciała nie znaleziono. Tylko te resztki.'],['hero','Czaję. Eee... A moge se ten złom wziąć? Sprzedam se i bede miał na nowy kąkuter. Trza mi na procek.'],['pr','A bierz se wszystko. Tylko pamiętaj, że to nie koniec. Nowa misja czeka.'],['hero','Tajest, magister!']]}};
 const WQUIPS={m:'To jest nasz plej!',b:'Pan Paaaweł, kurrrwaaaa!',l:'I won do spawna, placku!'};
 /* teksty przy dobrej passie (8 zabitych z rzędu bez obrażeń) */
 const SQUIPS={b:['Ale jestem męski!','Skilla nie kupisz...','Ajm from Polend, kurrwaa!','Ale jestem sleeeeeej! ♥'],
