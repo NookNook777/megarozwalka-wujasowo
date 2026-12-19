@@ -31,7 +31,7 @@ const deco=[['car',3480],['tires',3640],['pallet',3980],['shelf',4120],['cabinet
 let G_={};
 function startGame(k){beamStop();if(LODZ){BELT.start(k);return;}/* New Łódź City: osobny silnik beat'em up (src/belt.js) */musPlay(NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'piwnica');
   state='play';const h=HEROES[k];
-  G_={st:{deadE:[],deadB:[],gotC:[],enTotal:SPAWN.length,time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1},hero:k,h,t:0,lives:3,hp:100,dmgFlash:0,cpDone:false,cp2Done:false,coins:0,wl:1,armor:0,barrier:0,ult:0,ultT:0,magnet:false,fast:false,msg:'',msgT:0,flash:0,shake:0,banner:0,
+  G_={st:{deadE:[],deadB:[],gotC:[],enTotal:SPAWN.length,time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1},hero:k,h,t:0,lives:3,hp:100,over:0,dmgFlash:0,cpDone:false,cp2Done:false,coins:0,wl:1,armor:0,barrier:0,ult:0,ultT:0,magnet:false,fast:false,msg:'',msgT:0,flash:0,shake:0,banner:0,
     P:{x:120,y:G,vx:0,vy:0,face:1,ground:true,coyote:0,buf:0,cd:0,anim:'idle',fr:0,fi:0,ft:0,inv:60,shotT:0,flashT:0,hitT:0,kb:0,dead:false},
     bullets:[],eb:[],parts:[],items:[],camX:0,
     barrels:[[640,G],[1280,G],[1540,G],[2010,G],[2470,140],[2920,G],[3180,G],[3560,G],[3950,200],[4060,G],[4560,G],[4760,G],[5400,G],[5820,146],[6300,G],[6700,G]].map(([x,y])=>({x,y,hp:3,dead:false,flash:0})),
@@ -62,11 +62,12 @@ function onPlat(P){return plats.some(p=>P.x>=p.x+4&&P.x<=p.x+PLW-4&&Math.abs(P.y
 const DIFF=1;
 function hurt(dmg,fromX){const g=G_,P=g.P;dmg=(dmg||15)*DIFF*(G_.hero==='m'?.8:1);if(P.dead||P.inv>0||g.barrier>0||(g.ultT>0&&(g.hero==='m'||g.hero==='l')))return;g.streak=0;
   if(g.armor>0){g.armor--;dmg*=.5;}
+  if(g.over>0){const a_=Math.min(g.over,dmg);g.over-=a_;dmg-=a_;}/* nadmiar mocy schodzi pierwszy */
   g.hp-=dmg;g.st.dmg+=dmg;g.dmgFlash=10;S.hurt();g.shake=6;P.inv=42;P.hitT=24;const dir=fromX!==undefined?(P.x<fromX?-1:1):-P.face;P.kb=2.4*dir;
   if(g.hp<=0){g.hp=0;g.lives--;g.st.deaths++;g.shake=12;g.wl=Math.max(1,g.wl-1);P.hitT=0;P.dead=true;P.deathT=0;P.kb=1.8*dir;P.vy=Math.min(P.vy,-2);}}
 /* statystyki: trafienie liczone raz na pocisk (bez pestek chomika) */
 function hitMark(b){if(!b.h&&!b.seed){b.h=1;G_.st.hits++;}}
-function killFall(){const g=G_,P=g.P;g.streak=0;S.hurt();g.hp-=30*DIFF;g.st.dmg+=30*DIFF;g.dmgFlash=10;
+function killFall(){const g=G_,P=g.P;g.streak=0;S.hurt();let d_=30*DIFF;if(g.over>0){const a_=Math.min(g.over,d_);g.over-=a_;d_-=a_;}g.hp-=d_;g.st.dmg+=30*DIFF;g.dmgFlash=10;
   if(g.hp<=0){g.lives--;g.st.deaths++;g.wl=Math.max(1,g.wl-1);if(g.lives<=0){g.hp=0;state='over';g.t=0;return false;}g.hp=100;msgShow('ZOSTAŁO ŻYĆ: '+g.lives,70);}else msgShow('UPS! -30 HP',50);return true;}
 function update(){
   poll();const g=G_;if(g&&g.belt){BELT.tick();return;}if(!g.P)return;g.t++;

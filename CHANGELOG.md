@@ -8,6 +8,13 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.47.0] — 2026-12-19
+### Dodane
+- **Nadmiar mocy** (propozycja testerów): dopałka zebrana przy broni na poziomie 3 daje **+25 HP ponad pasek** (maks. +50) i +10% ulta.
+  Widać go jako złoty odcinek doklejony za paskiem zdrowia. Obrażenia (także upadek w przepaść) najpierw zjadają nadmiar, potem HP;
+  kamizelka dalej połowi każde trafienie. Nadmiar nie wygasa, trwa do końca mapy, więc chroni też poziom broni przed utratą przy śmierci.
+  Dopiero dopałka przy pełnym nadmiarze zamienia się w ulta i złotówki jak dotąd. Działa też w New Łódź City (również z apteczki Profesora).
+
 ## [0.46.3] — 2026-12-19
 ### Zmienione
 - **Nowe ikony wszystkich znajdziek**: dopałka, kamizelka, energetyk, klapki, kanapka, magnes, kawa, petardy, Amelinium, kapsle,
@@ -773,7 +780,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.46.3...HEAD
+[Unreleased]: ../../compare/v0.47.0...HEAD
+[0.47.0]: ../../releases/tag/v0.47.0
 [0.46.3]: ../../releases/tag/v0.46.3
 [0.46.2]: ../../releases/tag/v0.46.2
 [0.46.1]: ../../releases/tag/v0.46.1

@@ -135,9 +135,9 @@ function draw(){
   // HUD
   ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';
   const h=g.h;sh(h.name,8,6,h.c);
-  ctx.fillStyle='#000';ctx.fillRect(8,20,104,10);const hf=Math.max(0,g.hp)/100;ctx.fillStyle=g.dmgFlash>0&&(g.dmgFlash&2)?'#fff':(hf>.5?'#4ade5a':hf>.25?'#ffd040':'#ff3a5a');ctx.fillRect(10,22,Math.round(100*hf),6);
+  const ow=Math.round(g.over||0);ctx.fillStyle='#000';ctx.fillRect(8,20,104+ow,10);const hf=Math.max(0,g.hp)/100;if(ow){/* nadmiar mocy: złoty odcinek za paskiem */ctx.fillStyle=g.dmgFlash>0&&(g.dmgFlash&2)?'#fff':'#ffc83a';ctx.fillRect(110,22,ow,6);ctx.fillStyle='#fff3b0';ctx.fillRect(110,22,ow,2);const sx=(g.t>>1)%(ow+12)-6;ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(110+Math.max(0,sx),24,Math.max(0,Math.min(3,ow-sx)),4);}ctx.fillStyle=g.dmgFlash>0&&(g.dmgFlash&2)?'#fff':(hf>.5?'#4ade5a':hf>.25?'#ffd040':'#ff3a5a');ctx.fillRect(10,22,Math.round(100*hf),6);
   ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(10,22,Math.round(100*hf),2);if(g.armor>0){ctx.fillStyle='#8fb0c8';for(let i=0;i<g.armor;i++)ctx.fillRect(10+i*8,31,6,2);}
-  for(let i=0;i<g.lives;i++){const x=118+i*11;ctx.fillStyle='#000';ctx.fillRect(x+1,22,9,8);ctx.fillStyle='#ff3a5a';ctx.fillRect(x,21,4,4);ctx.fillRect(x+4,21,4,4);ctx.fillRect(x+1,24,6,3);ctx.fillRect(x+3,27,2,2);}
+  for(let i=0;i<g.lives;i++){const x=118+ow+i*11;ctx.fillStyle='#000';ctx.fillRect(x+1,22,9,8);ctx.fillStyle='#ff3a5a';ctx.fillRect(x,21,4,4);ctx.fillRect(x+4,21,4,4);ctx.fillRect(x+1,24,6,3);ctx.fillRect(x+3,27,2,2);}
   if(g.dmgFlash>0)g.dmgFlash--;
   if(PU.zlotowka.complete)ctx.drawImage(PU.zlotowka,8,36);sh('× '+g.coins,28,38,'#ffd040');
   sh('BROŃ',8,56,'#c8c0d8');for(let i=0;i<3;i++){ctx.fillStyle='#000';ctx.fillRect(49+i*9,58,7,9);ctx.fillStyle=i<g.wl?h.c:'#3a3458';ctx.fillRect(48+i*9,57,7,9);}

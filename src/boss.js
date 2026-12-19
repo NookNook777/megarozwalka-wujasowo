@@ -114,6 +114,7 @@ function collect(k){const g=G_;S.pick();
   // nadwyżka: bonus, którego już nie da się wzmocnić, zamienia się w trochę ulta (+ złotówki) zamiast przepadać
   const food=k==='drugie_sniadanie'||k==='kebab';
   if(FXDUR[k]){fxStart(k);msgShow(N[k],80,FX[k]);return;}
+  if(k==='dopalka'&&g.wl>=3&&(g.over||0)<50){g.over=Math.min(50,(g.over||0)+25);addUlt(10);S.pick();msgShow(N[k],90,'NADMIAR MOCY +25 HP · +10% ULTA');return;}
   const extra=(k==='smalec'&&g.lives>=5)?10:(k==='dopalka'&&g.wl>=3)?20:((k==='magnes'&&g.magnet)||(k==='klapki'&&g.fast))?10:(food&&g.hp>=100)?10:0;
   if(extra){addUlt(extra);g.coins+=3;S.coin();msgShow(N[k],90,'NADWYŻKA: +'+extra+'% ULTA · +3 ZŁ');return;}
   if(k==='dopalka'){g.wl=Math.min(3,g.wl+1);}else if(k==='kamizelka')g.armor=4;else if(k==='folia')g.barrier=600;else if(k==='energetyk')g.ult=Math.min(100,g.ult+50);/* bez blokady z addUlt: działa też w trakcie ulta */
