@@ -237,8 +237,8 @@ function dlgLines(h){const k=NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'';const M
 function profFx(x){const g=G_;g.flash=Math.max(g.flash,6);beep(1800,300,.35,.06,'sine');for(let i=0;i<34;i++){const a=Math.random()*6.28,v=Math.random()*2.5;g.parts.push({x:x+(Math.random()-.5)*10,y:G-36+(Math.random()-.5)*60,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,life:14+Math.random()*14,c:i%3?'#9aff5a':'#e8fff0',s:2});}}
 function profIn(){const g=G_,P=g.P;const right=P.x+90<g.camX+W-30;g.outro={st:'arrive',t:0,x:right?P.x+90:P.x-90,face:right?1:-1};g.msgT=0;profFx(g.outro.x);}
 function profTick(){const g=G_,o=g.outro,P=g.P;o.t++;
-  if(o.st==='arrive'&&o.t>45){o.st='talk';const h=g.hero,T=PROF_OUTRO[h]||PROF_OUTRO.b;P.vx=0;P.anim='idle';P.face=o.x>P.x?1:-1;state='dialog';
-    g.dlg={i:0,t:0,L:[['pr',T[0]+' Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero',T[1]],['pr','Niestety nie. Sama kupa złomu i ani śladu po nim.'],['pr','Musimy być w gotowości. Nowe niebezpieczeństwa już na nas czyhają!'],['pr','Chodź za mną! Następna misja czeeeeka!']],cb:()=>{o.st='bye';o.t=0;}};}
+  if(o.st==='arrive'&&o.t>45){o.st='talk';const h=g.hero,mk=NAWA?'nawalon':FARMA?'farma':'',L_=(PROF_OUTRO[mk]&&PROF_OUTRO[mk][h])||PROF_OUTRO_DEF[h]||PROF_OUTRO_DEF.b;P.vx=0;P.anim='idle';P.face=o.x>P.x?1:-1;state='dialog';
+    g.dlg={i:0,t:0,L:L_,cb:()=>{o.st='bye';o.t=0;}};}
   if(o.st==='bye'&&o.t===30){o.st='gone';o.t=0;profFx(o.x);}
   if(o.st==='gone'&&o.t>=50){state='win';g.t=0;}}
 function startDialog(){const g=G_;musLoad('boss');state='dialog';g.dlg={i:0,t:0,pan:true};g.boss.face=-1;g.P.vx=0;g.P.anim='idle';g.P.face=1;whistleBlip();}

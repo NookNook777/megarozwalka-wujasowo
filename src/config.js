@@ -30,7 +30,15 @@ const DQUIPS={m:'Chyba za mało kawusi...',b:'Ja już się nażyłem, pierdolę'
 /* ostatnie słowa BRS-a, zanim go rozniesie */
 const BRS_BYE={b:'Badziejku, na następnych zawodach cię pokonam!',l:'Ciotka, na następnych zawodach cię pokonam!',m:'Wuja, na następnych zawodach cię pokonam!'};
 /* Profesor po walce z BRS-em */
-const PROF_OUTRO={l:['Siema, Nat!','Prof, a jest gdzieś ciało tego placka?'],m:['Cześć, Marewik!','Profesorze, a jest gdzieś ciało tego placka?'],b:['O, to ty Badziej.','Panie profesorze, a ciało tego placka gdzieś jest?']};
+/* Profesor po walce z BRS-em. Łysa i Badziejek mówią do niego „Blizzu”, Marewik „Towarzyszu Profesorzu” (celowo).
+   PROF_OUTRO[mapa][postać] — mapa jak w dlgLines ('' = Piwnica); brak wpisu = PROF_OUTRO_DEF */
+const PROF_OUTRO_END=[['pr','Niestety nie. Sama kupa złomu i ani śladu po nim.'],['pr','Musimy być w gotowości. Nowe niebezpieczeństwa już na nas czyhają!'],['pr','Chodź za mną! Następna misja czeeeeka!']];
+const PROF_OUTRO_DEF={
+ l:[['pr','Siema, Nat! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
+ m:[['pr','Cześć, Marewik! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Towarzyszu Profesorzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
+ b:[['pr','O, to ty Badziej. Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END]};
+const PROF_OUTRO={'':{
+ b:[['hero','Ej, Blizzu. Gdzie długas? Mieliśmy się doić w Frotnite.'],['pr','Wsiąknął gdzieś. Niestety ciała nie znaleziono. Tylko te resztki.'],['hero','Czaję. Eee... A mogę se ten złom wziąć? Będę miał nowy kąkuter. Trza mi na procek.'],['pr','A bierz se wszystko. Tylko pamiętaj, że to nie koniec. Nowa misja czeka.'],['hero','Tajest, magister!']]}};
 const WQUIPS={m:'To jest nasz plej!',b:'Pan Paaaweł, kurrrwaaaa!',l:'I won do spawna, placku!'};
 /* teksty przy dobrej passie (8 zabitych z rzędu bez obrażeń) */
 const SQUIPS={b:['Ale jestem męski!','Skilla nie kupisz...','Ajm from Polend, kurrwaa!','Ale jestem sleeeeeej! ♥'],
