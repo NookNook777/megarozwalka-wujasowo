@@ -8,6 +8,10 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.49.5] — 2026-12-19
+### Poprawione
+- Ikona **magnesu z lodówki**: bez latających złotówek, które przy tej wielkości robiły z niej nieczytelną plamę. Sam magnes, większy i wyraźny.
+
 ## [0.49.4] — 2026-12-19
 ### Poprawione
 - Badziejek w Piwnicy: „Sprzedam se i bede miał na nowy kąkuter”. Gwara zostaje (bez ogonków w „moge” i „bede”).
@@ -821,7 +825,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.49.4...HEAD
+[Unreleased]: ../../compare/v0.49.5...HEAD
+[0.49.5]: ../../releases/tag/v0.49.5
 [0.49.4]: ../../releases/tag/v0.49.4
 [0.49.3]: ../../releases/tag/v0.49.3
 [0.49.2]: ../../releases/tag/v0.49.2
