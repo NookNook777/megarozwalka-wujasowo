@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.46.3] — 2026-12-19
+### Zmienione
+- **Nowe ikony wszystkich znajdziek**: dopałka, kamizelka, energetyk, klapki, kanapka, magnes, kawa, petardy, Amelinium, kapsle,
+  chomik Tuptuś, pierogi, kebab, nalewka, smalec, złotówka i kapsuła z bronią. Większe, wyraźniejsze, z obrysem i jednym światłem — w stylu reszty grafik.
+
 ## [0.46.2] — 2026-12-18
 ### Poprawione
 - New Łódź City: **Łysa nie podskakuje już podczas ulta**. Skok w trakcie promienia zostawiał postać w górze, a promień na ziemi.
@@ -768,7 +773,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.46.2...HEAD
+[Unreleased]: ../../compare/v0.46.3...HEAD
+[0.46.3]: ../../releases/tag/v0.46.3
 [0.46.2]: ../../releases/tag/v0.46.2
 [0.46.1]: ../../releases/tag/v0.46.1
 [0.46.0]: ../../releases/tag/v0.46.0
