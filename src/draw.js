@@ -64,7 +64,8 @@ function draw(){
   if(!g.P)return;
   if(g.belt){BELT.draw();ctx.setTransform(1,0,0,1,0,0);ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';ctx.textAlign='left';drawOverlays(g);return;}
   const sx0=g.shake>0?Math.round(Math.random()*4-2):0;
-  ctx.save();ctx.translate(sx0,0);
+  const q_=g.quake||0,qx=q_?Math.round((Math.random()*2-1)*q_):0,qy=q_?Math.round((Math.random()*2-1)*q_*.5):0;
+  ctx.save();ctx.translate(sx0+qx,qy);
   bgLayers(g.camX);if(!FARMA&&!LODZ&&!NAWA)plinth(g.camX*.6);
   const cx=Math.round(g.camX);ctx.save();ctx.translate(-cx,0);
   for(const [k,x] of (FARMA?decoF:LODZ?decoL:NAWA?decoN:deco)){const p=(FARMA?PF:LODZ?PL:NAWA?PN:PR)[k];if(p.complete&&x>cx-200&&x<cx+W+50&&!isPit(x+p.width/2)){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x+p.width/2,G+3,p.width*.5,4,0,0,6.3);ctx.fill();ctx.drawImage(p,x,G-p.height+4);}}

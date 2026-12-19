@@ -8,6 +8,11 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.49.2] — 2026-12-19
+### Zmienione
+- Wybuchy BRS-a: **ekran lekko trzęsie się przez całą serię eksplozji** (w poziomie i trochę w pionie), mocniej przy każdym huku.
+  Wstrząsy gasną zaraz po wielkim wybuchu, więc wrak i Profesor pojawiają się już na spokojnym ekranie.
+
 ## [0.49.1] — 2026-12-19
 ### Zmienione
 - Ostatnie słowa BRS-a nie są już w kolczastym dymku, który nie mieścił tekstu. Teraz to **trzęsący się napis jak wrzask Ghosta w Łodzi**,
@@ -806,7 +811,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.49.1...HEAD
+[Unreleased]: ../../compare/v0.49.2...HEAD
+[0.49.2]: ../../releases/tag/v0.49.2
 [0.49.1]: ../../releases/tag/v0.49.1
 [0.49.0]: ../../releases/tag/v0.49.0
 [0.48.0]: ../../releases/tag/v0.48.0

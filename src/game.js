@@ -183,11 +183,11 @@ function update(){
   if(g.banner>0)g.banner--;
   if(bs.active&&!bs.dead&&g.banner<=0&&!slowNow)bossAI(g,bs,P);
   if(bs.dead&&bs.yo<0){bs.vy=(bs.vy||0)+.5;bs.yo=Math.min(0,bs.yo+bs.vy);if(bs.yo>=0){bs.yo=0;bs.vy=0;}} // pokonany w powietrzu też spada
-  if(bs.dead&&bs.t<230){bs.t++;if(bs.talk&&--bs.talk.t<=0)bs.talk=null;/* najpierw BRS mówi swoje, potem wybucha */if(bs.t%6===0&&bs.t>=60&&bs.t<170){boom(bs.x+20+Math.random()*140,G-20-Math.random()*(bs.talk?90:140),2);}
+  if(bs.dead&&bs.t<230){bs.t++;/* wstrząsy: lekkie przez całą serię wybuchów, mocniejsze przy każdym huku; gasną zaraz po wielkim wybuchu, zanim pojawi się wrak i Profesor */const qb=bs.t>=60&&bs.t<168?1.2:0;g.quake=Math.max(qb,(g.quake||0)*.9);if(g.quake<.3)g.quake=0;if(bs.talk&&--bs.talk.t<=0)bs.talk=null;/* najpierw BRS mówi swoje, potem wybucha */if(bs.t%6===0&&bs.t>=60&&bs.t<170){boom(bs.x+20+Math.random()*140,G-20-Math.random()*(bs.talk?90:140),2);}
     /* seria dużych eksplozji na BRS-ie, na koniec jedna wielka */
-    if(bs.t%9===1&&bs.t>=60&&bs.t<160){xboom(Math.random()<.6?'fire':'debris',bs.x+40+Math.random()*110,G-40-Math.random()*(bs.talk?70:110),.55+Math.random()*.4);g.shake=Math.max(g.shake,7);noise(.35,.28,500+Math.random()*300,60);}
-    if(bs.t===96||bs.t===130){xboom('column',bs.x+(bs.t===96?50:140),G+4,1.1);g.shake=Math.max(g.shake,10);noise(.6,.35,300,40);}
-    if(bs.t===168){xboom('fire',bs.x+95,G-80,2.2);xboom('debris',bs.x+95,G-80,1.6,4);g.flash=12;g.shake=26;noise(1.1,.5,260,30);beep(70,30,.8,.12,'sawtooth');}}
+    if(bs.t%9===1&&bs.t>=60&&bs.t<160){xboom(Math.random()<.6?'fire':'debris',bs.x+40+Math.random()*110,G-40-Math.random()*(bs.talk?70:110),.55+Math.random()*.4);g.quake=Math.max(g.quake||0,2.4);noise(.35,.28,500+Math.random()*300,60);}
+    if(bs.t===96||bs.t===130){xboom('column',bs.x+(bs.t===96?50:140),G+4,1.1);g.quake=Math.max(g.quake||0,3.4);noise(.6,.35,300,40);}
+    if(bs.t===168){xboom('fire',bs.x+95,G-80,2.2);xboom('debris',bs.x+95,G-80,1.6,4);g.flash=12;g.quake=5;noise(1.1,.5,260,30);beep(70,30,.8,.12,'sawtooth');}}
   /* po wybuchach: czas na zebranie złotówek (do ~6 s; od razu, gdy nic nie zostało na ekranie) */
   if(bs.dead&&bs.t>=176&&!g.winQ&&!g.P.dead&&WQUIPS[g.hero]){g.winQ=1;g.quip={txt:WQUIPS[g.hero],t0:g.t-30};}
   /* dymiący wrak */if(bs.dead&&bs.t>=168&&g.t%4===0){const fire=Math.random()<.25;g.parts.push({x:bs.x+95+(Math.random()-.5)*170,y:G-8-Math.random()*30,vx:(Math.random()-.5)*.4,vy:-(fire?1.5:2.2)-Math.random(),life:fire?14:30,c:fire?(Math.random()<.5?'#ffb030':'#ff6a20'):(Math.random()<.5?'#3a343e':'#5a5460'),s:fire?2:3});}
