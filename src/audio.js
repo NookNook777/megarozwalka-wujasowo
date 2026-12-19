@@ -31,7 +31,9 @@ function mvolGain(){return .55*Math.pow(MVOL/10,1.6);}
 function musInit(){if(!ac||musVolN)return;musVolN=ac.createGain();musVolN.gain.value=mvolGain();musVolN.connect(ac.destination);musDuckN=ac.createGain();musDuckN.gain.value=1;musDuckN.connect(musVolN);
   musLoad('menu');}
 function musLoad(k){const T=TRACKS[k];if(!ac||!T||T.buf||T.loading||!T.src)return;T.loading=true;
-  fetch(T.src).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=ac.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(no);})).then(buf=>{T.buf=buf;if(musWant===k&&(!musSrc||musSrc.k!==k))musPlay(k);}).catch(e=>console.warn('muzyka '+k+':',e));}
+  /* data-URI dekodujemy sami: strona artefaktu blokuje fetch() na data:, a bez tego muzyka milczy */
+  const raw=T.src.startsWith('data:')?Promise.resolve().then(()=>{const bin=atob(T.src.slice(T.src.indexOf(',')+1)),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}):fetch(T.src).then(r=>r.arrayBuffer());
+  raw.then(b=>new Promise((ok,no)=>{const p=ac.decodeAudioData(b,ok,no);if(p&&p.catch)p.catch(no);})).then(buf=>{T.buf=buf;if(musWant===k&&(!musSrc||musSrc.k!==k))musPlay(k);}).catch(e=>console.warn('muzyka '+k+':',e));}
 /* musPlay(k): przenika do utworu k; jeśli k już gra, nic nie robi */
 function musPlay(k){k=k||'menu';musWant=k;if(!ac)return;musInit();if(musJ){musFadeOut(musJ,.4);musJ=null;}if(musSrc&&musSrc.k===k)return;const T=TRACKS[k];if(!T)return;if(!T.buf){musLoad(k);return;}
   musFadeOut(musSrc,.9);
