@@ -72,7 +72,7 @@ function killFall(){const g=G_,P=g.P;g.streak=0;S.hurt();let d_=30*DIFF;if(g.ove
 function update(){
   poll();const g=G_;if(g&&g.belt){BELT.tick();return;}if(!g.P)return;g.t++;
   if(state==='pause'){if(I.pp)state='play';return;}
-  if(state==='win'||state==='over'){for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.life--;}g.parts=g.parts.filter(p=>p.life>0);if(g.boss.dead&&g.boss.t<150){g.boss.t++;if(g.boss.t%6===0)boom(g.boss.x+20+Math.random()*140,G-20-Math.random()*140,2);}return;}
+  if(state==='win'||state==='over'){for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.life--;}g.parts=g.parts.filter(p=>p.life>0);xbTick(g);if(g.boss.dead&&g.boss.t<150){g.boss.t++;if(g.boss.t%6===0)boom(g.boss.x+20+Math.random()*140,G-20-Math.random()*140,2);}return;}
   if(state==='ultcut'){updCut();return;}
   if(state==='dialog'){updDialog();return;}
   if(state!=='play')return;
@@ -183,7 +183,11 @@ function update(){
   if(g.banner>0)g.banner--;
   if(bs.active&&!bs.dead&&g.banner<=0&&!slowNow)bossAI(g,bs,P);
   if(bs.dead&&bs.yo<0){bs.vy=(bs.vy||0)+.5;bs.yo=Math.min(0,bs.yo+bs.vy);if(bs.yo>=0){bs.yo=0;bs.vy=0;}} // pokonany w powietrzu też spada
-  if(bs.dead&&bs.t<170){bs.t++;if(bs.t%6===0&&bs.t<110){boom(bs.x+20+Math.random()*140,G-20-Math.random()*140,2);}}
+  if(bs.dead&&bs.t<170){bs.t++;if(bs.t%6===0&&bs.t<110){boom(bs.x+20+Math.random()*140,G-20-Math.random()*140,2);}
+    /* seria dużych eksplozji na BRS-ie, na koniec jedna wielka */
+    if(bs.t%9===1&&bs.t<100){xboom(Math.random()<.6?'fire':'debris',bs.x+40+Math.random()*110,G-40-Math.random()*110,.55+Math.random()*.4);g.shake=Math.max(g.shake,7);noise(.35,.28,500+Math.random()*300,60);}
+    if(bs.t===36||bs.t===70){xboom('column',bs.x+(bs.t===36?50:140),G+4,1.1);g.shake=Math.max(g.shake,10);noise(.6,.35,300,40);}
+    if(bs.t===108){xboom('fire',bs.x+95,G-80,2.2);xboom('debris',bs.x+95,G-80,1.6,4);g.flash=12;g.shake=26;noise(1.1,.5,260,30);beep(70,30,.8,.12,'sawtooth');}}
   /* po wybuchach: czas na zebranie złotówek (do ~6 s; od razu, gdy nic nie zostało na ekranie) */
   if(bs.dead&&!g.winQ&&!g.P.dead&&WQUIPS[g.hero]){g.winQ=1;g.quip={txt:WQUIPS[g.hero],t0:g.t-30};}
   if(bs.dead&&bs.t>=170){bs.t++;const left=g.coinsL.some(c=>!c.got&&c.x>g.camX-10&&c.x<g.camX+W+10);if(bs.t===171&&left)msgShow('ZBIERAJ ZŁOTÓWKI!',90);if(!left||bs.t>=170+360){state='win';g.t=0;}}
@@ -197,7 +201,7 @@ function update(){
     if(e.k==='splash'){e.dead=1;}
     if(!e.dead&&Math.abs(e.x-P.x)<e.r+6&&e.y>P.y-62&&e.y<P.y+4){if(pierogCatch(e))continue;hurt(e.dmg||15,e.x);e.dead=1;microBoom(e.x,e.y,e.k);}if(e.y>H+30)e.dead=1;}
   g.eb=g.eb.filter(e=>!e.dead);
-  for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy=p.vy*.93+.05;p.life--;}g.parts=g.parts.filter(p=>p.life>0);updDnum();fxTick(g);
+  for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy=p.vy*.93+.05;p.life--;}g.parts=g.parts.filter(p=>p.life>0);updDnum();fxTick(g);xbTick(g);
   if(g.puffs){for(const q of g.puffs)q.t++;g.puffs=g.puffs.filter(q=>q.t<14);}
   for(const br of g.barrels)if(br.flash>0)br.flash--;
   const tgt=Math.min(ARENA,P.x-W*.4);g.camX+=(tgt-g.camX)*.12;g.camX=Math.max(0,Math.min(ARENA,g.camX));if(g.arenaLock&&!g.boss.dead)g.camX=ARENA;

@@ -132,6 +132,11 @@ function fire(){const g=G_,P=g.P,h=g.h;let dx=P.face,dy=0;
   else{if(wl===1)add(base);else if(wl===2)add(base,{dmg:h.dmg+1,sc:1.4});else[-.16,0,.16].forEach(d=>add(base+d,{dmg:h.dmg+.5,sc:1.2}));}
   P.flashT=3;beep(h.snd[0],h.snd[1],.06,.05,h.snd[2]);}
 function spark(x,y,c){for(let i=0;i<4;i++)G_.parts.push({x,y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,life:8+Math.random()*6,c,s:1});}
+/* xboom: duża eksplozja ze sprite'a; sc = skala, d = opóźnienie w klatkach */
+function xboom(k,x,y,sc,d){(G_.xb=G_.xb||[]).push({k,x,y,sc:sc||1,t:-(d||0)});}
+function xbTick(g){if(!g.xb)return;for(const e of g.xb)e.t++;g.xb=g.xb.filter(e=>e.t<32);}
+function xbDraw(g){if(!g.xb)return;for(const e of g.xb){if(e.t<0)continue;const im=XB[e.k],M=XBM[e.k];if(!im||!im.complete)continue;const f=Math.min(7,e.t>>2),w=Math.round(M.fw*e.sc),h=Math.round(M.fh*e.sc);
+  ctx.drawImage(im,f*M.fw,0,M.fw,M.fh,Math.round(e.x-w/2),Math.round(M.ground?e.y-h:e.y-h/2),w,h);}}
 function boom(x,y,s){for(let i=0;i<10*s;i++){const a=Math.random()*6.28,v=Math.random()*2.2*s;G_.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.5,life:18+Math.random()*20,c:['#fff','#ffe066','#ff9a2e','#e0401e','#9aff5a'][Math.floor(Math.random()*5)],s:1+Math.floor(Math.random()*3)});}}
 
 /* liczby obrażeń: trafienia w ten sam cel w krótkim czasie sumują się w jedną liczbę */

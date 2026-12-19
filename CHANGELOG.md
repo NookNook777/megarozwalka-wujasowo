@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.48.0] — 2026-12-19
+### Dodane
+- **Wielki finał BRS-a**: po pokonaniu Agent B.R.S rozsadza seria dużych eksplozji (ogniste kule, wybuchy z odłamkami,
+  dwie kolumny ognia z grzybem dymu), z drżeniem ekranu i hukiem. Na koniec jeden ogromny wybuch z białym błyskiem, pod którym BRS znika.
+  Nowe grafiki eksplozji w `assets/fx/` (Sorceress), gotowe do użycia przy innych bossach.
+
 ## [0.47.1] — 2026-12-19
 ### Poprawione
 - **Muzyka znów gra w wersji jednoplikowej** (artefakt). Utwory wklejone w plik są teraz dekodowane bezpośrednio,
@@ -785,7 +791,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.47.1...HEAD
+[Unreleased]: ../../compare/v0.48.0...HEAD
+[0.48.0]: ../../releases/tag/v0.48.0
 [0.47.1]: ../../releases/tag/v0.47.1
 [0.47.0]: ../../releases/tag/v0.47.0
 [0.46.3]: ../../releases/tag/v0.46.3

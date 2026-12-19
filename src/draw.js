@@ -89,7 +89,7 @@ function draw(){
     else if(bs.st==='stagger'){an='whistle';f=Math.floor(bs.stT/4)%6;}
     else if(bs.st==='leap'){an='walk';f=bs.stT<30?0:4;}
     else{an='whistle';f=Math.floor(bs.stT/6)%6;}
-    const M=BAk[an],im=BA[an];ctx.save();if(bs.flash&1)ctx.filter='brightness(2.5)';if(bs.dead&&bs.t>130)ctx.globalAlpha=Math.max(0,1-(bs.t-130)/40);
+    const M=BAk[an],im=BA[an];ctx.save();if(bs.flash&1)ctx.filter='brightness(2.5)';if(bs.dead&&bs.t>112)ctx.globalAlpha=Math.max(0,1-(bs.t-112)/18);/* znika pod wielkim wybuchem */
     if((bs.face||-1)>0){const c=Math.round(bs.x+86);ctx.translate(c,0);ctx.scale(-1,1);ctx.translate(-c,0);}
     if(im.complete){const jx=bs.st==='whistle'&&!bs.dead?Math.round(Math.random()*2-1):0;ctx.drawImage(im,f*192,0,192,192,Math.round(bs.x+M.ox+jx),Math.round(G-167+M.oy+bs.yo),192,192);}
     if((bs.face||-1)>0&&im.complete&&!bs.dead){/* napis DI.WA nie może być lustrzany: dorysuj go z powrotem normalnie */const sx=f*192+88,sy=98,sw=52,sh2=28,wx=Math.round(bs.x+M.ox)+88,wy=Math.round(G-167+M.oy+bs.yo)+sy;const c=Math.round(bs.x+86);ctx.translate(c,0);ctx.scale(-1,1);ctx.translate(-c,0);ctx.drawImage(im,sx,sy,sw,sh2,2*c-wx-sw,wy,sw,sh2);}
@@ -125,7 +125,7 @@ function draw(){
     ctx.fillStyle=`rgba(${c2},${al*.9})`;ctx.beginPath();ctx.ellipse(Math.round(q.x),Math.round(q.y-r*.45),r*.55,r*.45,0,0,6.3);ctx.fill();
     ctx.strokeStyle=`rgba(${c1},${al})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(Math.round(q.x),Math.round(q.y-r*.4),r,r*.6,0,Math.PI,2*Math.PI);ctx.stroke();
     if(q.t<4){ctx.fillStyle='#fff';ctx.fillRect(Math.round(q.x)-1,Math.round(q.y)-5,3,3);}}
-  drawPierogi(g);
+  drawPierogi(g);xbDraw(g);
   for(const p of g.parts){ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);}
   drawDnum();
   ctx.restore();ctx.restore();

@@ -8,6 +8,8 @@ const PR={};for(const k in A.props)PR[k]=img(A.props[k]);
 const PF={};for(const k in A.propsF)PF[k]=img(A.propsF[k]);
 const PL={};for(const k in A.propsL)PL[k]=img(A.propsL[k]);
 const PN={};for(const k in A.propsN)PN[k]=img(A.propsN[k]);
+/* duże eksplozje (Sorceress): paski 8 klatek; fw/fh = rozmiar klatki, column stoi na ziemi */
+const XB={};for(const k in A.xb)XB[k]=img(A.xb[k]);const XBM={fire:{fw:90,fh:96},column:{fw:78,fh:112,ground:1},debris:{fw:82,fh:96}};
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
 const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}
 const BUL={};for(const k in A.bul)BUL[k]=img(A.bul[k]);
