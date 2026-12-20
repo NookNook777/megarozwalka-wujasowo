@@ -168,7 +168,7 @@ function update(){readInput();const P=g.P,h=HERO[g.hero];g.t++;if(g.dmgFlash>0)g
     for(const e of g.en){if(e.hp<=0||!inArena(e))continue;const T=ET[e.k];if(b.hit.includes(e))continue;if(Math.abs(b.y-e.y)<b.tol&&Math.abs(b.x-e.x)<T.w/2+5&&b.hz<T.h+12){hitEn(e,b.dmg,b.x,b.y,b.hz,Math.sign(b.vx));hitMark(b);if(b.pierce)b.hit.push(e);else{b.life=0;break;}}}
     for(const o of g.br){if(o.dead)continue;const im=PR[o.k];if(Math.abs(b.y-o.y)<b.tol+2&&Math.abs(b.x-o.x)<im.width/2+3&&b.hz<im.height+6){b.life=0;o.hp-=b.dmg;o.flash=4;puff(b.x,b.y-b.hz,'#c8c0d8',3);
       if(o.hp<=0){o.dead=true;puff(o.x,o.y-20,'#8a7ab8',14);beep(220,60,.2,.06,'sawtooth');const r_=Math.random(),k=r_<.1?'dopalka':r_<.45?'kebab':'zlotowka',n=k==='zlotowka'?3:1;for(let i=0;i<n;i++)g.items.push({k,x:o.x+rnd(-12,12),y:clamp(o.y+rnd(-8,8),Y0,Y1),z:10,vz:rnd(2,4),t:0});}break;}}}
-  g.bul=g.bul.filter(b=>b.life>0);
+  g.bul=g.bul.filter(b=>b.life>0);hfxTick(g);
   kurUpdate();
   /* wrogowie */
   for(const e of g.en){const T=ET[e.k];e.t++;if(e.flash>0)e.flash--;if(e.hp<=0)continue;const dx=P.x-e.x,dy=(P.y+e.off)-e.y;
@@ -363,6 +363,7 @@ function lmReticle(){const L=g.lm;if(!(L&&L.st==='aim'&&g.bs&&g.bs.st==='p1'))re
   ring('#000',4);ring(c,2);ctx.fillStyle=c;ctx.fillRect(x-1,y-1,2,2);ctx.lineWidth=1;}
 function drawBossFx(){const Pp=g.P;if(Pp.stunT>0)for(let i=0;i<3;i++){const a=g.t/7+i*2.1;R(Pp.x-g.camX+Math.cos(a)*12-1,Pp.y-Pp.z-82+Math.sin(a)*3,3,3,'#ffe066');}
 lmReticle();
+  hfxDraw(g,g.camX,0);/* iskry trafień jak w głównej grze */
   for(const f of g.fx){if(f.k==='mflash'){const x=Math.round(f.x-g.camX),y=Math.round(f.y-f.hz);ctx.fillStyle='#fff';ctx.fillRect(x-2,y-2,5,5);ctx.fillStyle='rgba(126,240,255,.7)';ctx.fillRect(x-4,y-1,9,3);ctx.fillRect(x-1,y-4,3,9);continue;}
     if(f.k==='tracer'){ctx.strokeStyle='rgba(220,255,255,'+(f.t/8)+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(f.x+f.face*32,f.y-53);ctx.lineTo(f.rx,f.ry-30);ctx.stroke();ctx.lineWidth=1;}
     else if(f.k==='cone'){ctx.fillStyle='rgba(255,200,120,'+(f.t/14)+')';for(let i=0;i<26;i++){const r=rnd(20,190),wd=(10+r*(f.rage?.32:.22));ctx.fillRect(Math.round(f.x+f.face*(30+r)),Math.round(f.y-50+rnd(-wd,wd)*.5),3,2);}
@@ -465,7 +466,7 @@ function draw(){const sh=g.shake>0;if(sh){ctx.save();ctx.translate(Math.round(rn
   const R_=g.prof;if(g.scene==='street'&&R_&&R_.st!=='gone'&&R_.st!=='hidden'){list.push([R_.y,()=>{if(R_.st==='arrive'&&R_.t<16&&(R_.t>>1)&1)return;shadow(R_.x-g.camX,R_.y,14,0);bFrame('prof_idle',g.t>>3,R_.x-g.camX,R_.y,1,{flash:R_.st==='arrive'&&R_.t<16});}]);
     if(R_.st==='summon'||R_.st==='offer')list.push([R_.cy,()=>{if(R_.st==='summon'&&R_.t<20&&(R_.t>>1)&1)return;shadow(R_.cx-g.camX,R_.cy,17,0);bFrame('apteczka',0,R_.cx-g.camX,R_.cy,1,{flash:R_.st==='offer'&&((g.t>>3)&1)===1});}]);}for(const f of g.fires)list.push([f.y-6,()=>drawFire(f)]);
   /* pociski w kolejce głębokości jak postacie (wcześniej zawsze na wierzchu — np. butelka zza tramwaju albo fala Ghosta przed graczem) */
-  const bi=BUL[g.hero];for(const b of g.bul)list.push([b.y+.5,()=>{ctx.save();ctx.translate(Math.round(b.x-g.camX),Math.round(b.y-b.hz));ctx.scale(Math.sign(b.vx)*b.sc,b.sc);if(bi.complete)ctx.drawImage(bi,-bi.width+6,-bi.height/2);ctx.restore();
+  const bi=(BUL2[g.hero]&&BUL2[g.hero][g.wl-1])||BUL[g.hero];for(const b of g.bul)list.push([b.y+.5,()=>{ctx.save();ctx.translate(Math.round(b.x-g.camX),Math.round(b.y-b.hz));ctx.scale(Math.sign(b.vx),1);if(bi.complete)ctx.drawImage(bi,-bi.width+6,-bi.height/2);ctx.restore();
     ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(b.x-g.camX)-3,Math.round(b.y),6,1);}]);
   for(const b of g.eb)list.push([b.y+.5,()=>{const x=Math.round(b.x-g.camX),y=Math.round(b.y-b.hz);if(b.k==='wave'){/* smuga po ziemi — widać, że fala sunie po bruku */
       const T=b.tr||[],n=T.length;for(let i=1;i<n;i++){const k=i/n,[x0,y0]=T[i-1],[x1,y1]=T[i];

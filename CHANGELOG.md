@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.50.0] — 2026-12-20
+### Zmienione
+- **Nowe pociski Golden Trio** (grafiki z Sorceress) zamiast dotychczasowych kresek. Każda postać ma własny sprajt **na każdy poziom broni**:
+  Badziejek żółte smugi (na 3. poziomie ognisty pocisk), Marewik mosiężne naboje z ogonem ognia (na 3. poziomie płonący),
+  Łysa różowa plazma (na 3. poziomie świecąca kula z wyładowaniami). Pociski obracają się w kierunku lotu.
+- **Błysk z lufy** w kolorze postaci przy każdym strzale (Marewik z kłębem dymu) zamiast białego krzyżyka.
+- **Iskra trafienia** w kolorze postaci, gdy pocisk trafi wroga, beczkę, ramię albo bossa. Także w New Łódź City.
+
 ## [0.49.7] — 2026-12-20
 ### Zmienione — balans
 - **Moździerz B.R.S-a w Piwnicy łatwiej zniszczyć** (tester: drugie ramię było za trudne): **36 HP** zamiast 45,
@@ -837,7 +845,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.49.7...HEAD
+[Unreleased]: ../../compare/v0.50.0...HEAD
+[0.50.0]: ../../releases/tag/v0.50.0
 [0.49.7]: ../../releases/tag/v0.49.7
 [0.49.6]: ../../releases/tag/v0.49.6
 [0.49.5]: ../../releases/tag/v0.49.5

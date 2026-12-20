@@ -116,8 +116,9 @@ function draw(){
     if(ghost)ctx.globalAlpha=.4;if(g.ultT>0&&g.hero==='l'&&(g.t>>2)&1)ctx.filter='brightness(1.5) saturate(1.6)';
     if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';ctx.drawImage(im,P.fr*FW,0,FW,FW,-(FW/2-4)+rc,-(FW-1),FW,FW);ctx.restore();}}
   if(g.barrier>0&&(g.barrier>120||(g.t>>2)&1)){for(let i=0;i<14;i++){const a=i/14*6.28+g.t*.08;ctx.fillStyle=i%2?'#5af0ff':'#fff';ctx.fillRect(Math.round(P.x+Math.cos(a)*26)-1,Math.round(P.y-34+Math.sin(a)*38)-1,3,3);}}
-  if(P.flashT>0){P.flashT--;const m=muzzle();ctx.fillStyle='#fff6b0';ctx.fillRect(Math.round(m.x)-3,Math.round(m.y)-1,6,3);ctx.fillRect(Math.round(m.x)-1,Math.round(m.y)-3,3,6);}
-  const bi=BUL[g.hero];for(const b of g.bullets){if(b.seed){ctx.fillStyle='#000';ctx.fillRect(Math.round(b.x)-2,Math.round(b.y)-2,5,5);ctx.fillStyle='#ffb84a';ctx.fillRect(Math.round(b.x)-1,Math.round(b.y)-1,3,3);continue;}ctx.save();ctx.translate(Math.round(b.x),Math.round(b.y));ctx.rotate(Math.atan2(b.vy,b.vx));ctx.scale(b.sc,b.sc);if(b.pierce){ctx.fillStyle='rgba(255,140,40,.35)';ctx.fillRect(-bi.width-10,-2,bi.width+8,4);ctx.fillStyle='rgba(255,230,120,.6)';ctx.fillRect(-bi.width-2,-1,bi.width,2);}ctx.drawImage(bi,-bi.width+6,-bi.height/2);ctx.restore();}
+  if(P.flashT>0){P.flashT--;const m=muzzle(),fi=BFX[g.hero]&&BFX[g.hero].flash;if(fi&&fi.complete){ctx.save();ctx.translate(Math.round(m.x),Math.round(m.y));ctx.rotate(P.fang||0);if(Math.cos(P.fang||0)<0)ctx.scale(1,-1);ctx.drawImage(fi,-3,-Math.round(fi.height/2));ctx.restore();}}
+  const bi=(BUL2[g.hero]&&BUL2[g.hero][g.wl-1])||BUL[g.hero];for(const b of g.bullets){if(b.seed){ctx.fillStyle='#000';ctx.fillRect(Math.round(b.x)-2,Math.round(b.y)-2,5,5);ctx.fillStyle='#ffb84a';ctx.fillRect(Math.round(b.x)-1,Math.round(b.y)-1,3,3);continue;}ctx.save();ctx.translate(Math.round(b.x),Math.round(b.y));ctx.rotate(Math.atan2(b.vy,b.vx));ctx.drawImage(bi,-bi.width+6,-bi.height/2);ctx.restore();}
+  hfxDraw(g,0,0);/* iskry trafień */
   if(g.hero==='l'&&g.ultT>0)drawBeam(g,g.P);
   drawFxWorld(g);
   for(const e of g.eb){if(e.k==='wave'){const h=14+Math.sin(g.t*.5)*3;ctx.fillStyle='rgba(255,140,210,.8)';ctx.beginPath();ctx.moveTo(e.x-10,G);ctx.quadraticCurveTo(e.x,G-h*2,e.x+10,G);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(Math.round(e.x)-2,G-h,4,4);continue;}

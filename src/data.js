@@ -1110,6 +1110,8 @@ const A={
    "victory": "assets/heroes/lysa/victory.png"
   }
  },
+ "bul2": {"b": ["assets/bullets/badziejek_1.png", "assets/bullets/badziejek_2.png", "assets/bullets/badziejek_3.png"], "m": ["assets/bullets/marewik_1.png", "assets/bullets/marewik_2.png", "assets/bullets/marewik_3.png"], "l": ["assets/bullets/lysa_1.png", "assets/bullets/lysa_2.png", "assets/bullets/lysa_3.png"]},
+ "bfx": {"b": {"flash": "assets/bullets/badziejek_flash.png", "hit": "assets/bullets/badziejek_hit.png"}, "m": {"flash": "assets/bullets/marewik_flash.png", "hit": "assets/bullets/marewik_hit.png"}, "l": {"flash": "assets/bullets/lysa_flash.png", "hit": "assets/bullets/lysa_hit.png"}},
  "bul": {
   "b": "assets/bullets/badziejek.png",
   "m": "assets/bullets/marewik.png",

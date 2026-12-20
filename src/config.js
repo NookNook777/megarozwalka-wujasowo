@@ -14,6 +14,8 @@ const PROFI=img(A.belt.sp.img.prof_idle);/* Profesor (z New Łódź City) przyla
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
 const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}
 const BUL={};for(const k in A.bul)BUL[k]=img(A.bul[k]);
+/* pociski z Sorceress: osobny sprajt na każdy poziom broni + błysk z lufy i iskra trafienia */
+const BUL2={},BFX={};for(const k in A.bul2){BUL2[k]=A.bul2[k].map(img);BFX[k]={flash:img(A.bfx[k].flash),hit:img(A.bfx[k].hit)};}
 const UP={};for(const k in A.ult)UP[k]=img(A.ult[k].img);
 const EN={};for(const k in A.enemies)EN[k]=img(A.enemies[k].img);
 const BA={};for(const k in A.bossA)BA[k]=img(A.bossA[k].img);

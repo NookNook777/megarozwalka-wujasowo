@@ -66,7 +66,9 @@ function hurt(dmg,fromX){const g=G_,P=g.P;dmg=(dmg||15)*DIFF*(G_.hero==='m'?.8:1
   g.hp-=dmg;g.st.dmg+=dmg;g.dmgFlash=10;S.hurt();g.shake=6;P.inv=42;P.hitT=24;const dir=fromX!==undefined?(P.x<fromX?-1:1):-P.face;P.kb=2.4*dir;
   if(g.hp<=0){g.hp=0;g.lives--;g.st.deaths++;g.shake=12;g.wl=Math.max(1,g.wl-1);P.hitT=0;P.dead=true;P.deathT=0;P.kb=1.8*dir;P.vy=Math.min(P.vy,-2);}}
 /* statystyki: trafienie liczone raz na pocisk (bez pestek chomika) */
-function hitMark(b){if(!b.h&&!b.seed){b.h=1;G_.st.hits++;}}
+function hitMark(b){if(!b.seed){const g=G_;(g.hfx=g.hfx||[]).push({x:b.x,y:b.hz!==undefined?b.y-b.hz:b.y,t:0});if(g.hfx.length>24)g.hfx.shift();}if(!b.h&&!b.seed){b.h=1;G_.st.hits++;}}
+function hfxTick(g){if(!g.hfx)return;for(const f of g.hfx)f.t++;g.hfx=g.hfx.filter(f=>f.t<10);}
+function hfxDraw(g,ox,oy){if(!g.hfx)return;const im=BFX[g.hero]&&BFX[g.hero].hit;if(!im||!im.complete)return;for(const f of g.hfx){const s=.6+.4*Math.min(1,f.t/3);ctx.globalAlpha=Math.max(0,1-Math.max(0,f.t-4)/6);const w=Math.round(im.width*s),h=Math.round(im.height*s);ctx.drawImage(im,Math.round(f.x-ox-w/2),Math.round(f.y-oy-h/2),w,h);}ctx.globalAlpha=1;}
 function killFall(){const g=G_,P=g.P;g.streak=0;S.hurt();let d_=30*DIFF;if(g.over>0){const a_=Math.min(g.over,d_);g.over-=a_;d_-=a_;}g.hp-=d_;g.st.dmg+=30*DIFF;g.dmgFlash=10;
   if(g.hp<=0){g.lives--;g.st.deaths++;g.wl=Math.max(1,g.wl-1);if(g.lives<=0){g.hp=0;state='over';g.t=0;return false;}g.hp=100;msgShow('ZOSTAŁO ŻYĆ: '+g.lives,70);}else msgShow('UPS! -30 HP',50);return true;}
 function update(){
@@ -203,7 +205,7 @@ function update(){
     if(e.k==='splash'){e.dead=1;}
     if(!e.dead&&Math.abs(e.x-P.x)<e.r+6&&e.y>P.y-62&&e.y<P.y+4){if(pierogCatch(e))continue;hurt(e.dmg||15,e.x);e.dead=1;microBoom(e.x,e.y,e.k);}if(e.y>H+30)e.dead=1;}
   g.eb=g.eb.filter(e=>!e.dead);
-  for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy=p.vy*.93+.05;p.life--;}g.parts=g.parts.filter(p=>p.life>0);updDnum();fxTick(g);xbTick(g);
+  for(const p of g.parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy=p.vy*.93+.05;p.life--;}g.parts=g.parts.filter(p=>p.life>0);updDnum();fxTick(g);xbTick(g);hfxTick(g);
   if(g.puffs){for(const q of g.puffs)q.t++;g.puffs=g.puffs.filter(q=>q.t<14);}
   for(const br of g.barrels)if(br.flash>0)br.flash--;
   const tgt=Math.min(ARENA,P.x-W*.4);g.camX+=(tgt-g.camX)*.12;g.camX=Math.max(0,Math.min(ARENA,g.camX));if(g.arenaLock&&!g.boss.dead)g.camX=ARENA;
