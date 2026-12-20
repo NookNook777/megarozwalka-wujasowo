@@ -19,7 +19,7 @@ function armsAI(g,bs,P,enr){if(bs.fa.vul>0)bs.fa.vul--;if(bs.ba.vul>0)bs.ba.vul-
       if(fa.t>=46){fa.t=-1;fa.vul=70;}}else if(--fa.cd<=0){fa.t=0;fa.vul=0;fa.cd=enr?130:170;beep(200,500,.25,.06,'sawtooth');}}
   if(!ba.dead){if(ba.t>=0){ba.t++;if(ba.t===16){const p=baPos(bs);const sx=p.x+(bs.face||-1)*46,sy=p.y-48,T=54,gg=.22,dx=P.x-sx,dy=(P.y-20)-sy;
         g.eb.push({x:sx,y:sy,vx:dx/T,vy:(dy-.5*gg*T*T)/T,g:gg,r:7,k:'bag',dmg:20,rot:0});noise(.2,.25,1200,200);}
-      if(ba.t>=34){ba.t=-1;ba.vul=70;}}else if(--ba.cd<=0){ba.t=0;ba.vul=0;ba.cd=enr?100:140;}}}
+      if(ba.t>=34){ba.t=-1;ba.vul=baVul();}}else if(--ba.cd<=0){ba.t=0;ba.vul=0;ba.cd=enr?100:140;}}}
 function hitArm(a,d,x,y,isFront){const g=G_,bs=g.boss;if(!(a.t>=0||a.vul>0)){for(let i=0;i<3;i++)g.parts.push({x,y,vx:-1-Math.random()*2,vy:(Math.random()-.5)*3,life:8,c:'#d8d8e0',s:1});if((g.t&3)===0)beep(1900,1500,.03,.03,'square');return;}a.hp-=d;a.flash=4;dnum(x,y,d,'#ffb030');beep(700,250,.04,.05);spark(x,y,'#ffd060');
   if(a.hp<=0&&!a.dead){a.dead=true;a.t=-1;boom(x,y,3);S.big();g.shake=12;dmgBoss(Math.round(bs.max*.075));dropCoins(x,y,6);msgShow(isFront?'PIĘŚĆ ZNISZCZONA!':'MOŹDZIERZ ZNISZCZONY!',90);
     if(bs.fa.dead&&bs.ba.dead){msgShow('B.R.S WPADA W SZAŁ!',100);fiuFiu();}}}

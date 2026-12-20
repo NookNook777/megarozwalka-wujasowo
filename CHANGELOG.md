@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.49.7] — 2026-12-20
+### Zmienione — balans
+- **Moździerz B.R.S-a w Piwnicy łatwiej zniszczyć** (tester: drugie ramię było za trudne): **36 HP** zamiast 45,
+  a po strzale da się go trafiać dłużej (ok. 1,6 s zamiast 1,2 s). Tempo i siła strzałów bez zmian.
+  Na Farmie i w Nawalonie moździerz zostaje jak był.
+
 ## [0.49.6] — 2026-12-19
 ### Zmienione — balans
 - **B.R.S w Piwnicy łagodniejszy** (testerzy: boss zrobił się za trudny): **360 HP** zamiast 480. To pierwsza mapa,
@@ -831,7 +837,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.49.6...HEAD
+[Unreleased]: ../../compare/v0.49.7...HEAD
+[0.49.7]: ../../releases/tag/v0.49.7
 [0.49.6]: ../../releases/tag/v0.49.6
 [0.49.5]: ../../releases/tag/v0.49.5
 [0.49.4]: ../../releases/tag/v0.49.4
