@@ -818,7 +818,13 @@ function godToggle(){GOD=!GOD;try{localStorage.setItem('nawaGod',GOD?'1':'0');}c
 GB.onclick=e=>{godToggle();e.target.blur();};addEventListener('keydown',e=>{if(e.code==='KeyI')godToggle();});godLbl();
 /* skrót testowy: od razu na dach (checkpoint też tam, żeby śmierć nie cofała na dół) */
 function toRoof(){if(!g||g.done)return;const P=g.P;g.rx=4;g.ry=-1;g.cam.x=4*W;g.cam.y=-1*RH;P.x=4*W+9*T+16;P.y=-1*RH+10*T;P.vx=P.vy=0;P.climb=false;P.dead=0;P.hp=100;g.ride=null;g.trans=null;g.check={rx:4,ry:-1,x:P.x,y:P.y};enterRoom();g.fade=20;msg('DACH',60);}
-document.getElementById('roof').onclick=e=>{toRoof();e.target.blur();};addEventListener('keydown',e=>{if(e.code==='KeyO')toRoof();});
+document.getElementById('roof').onclick=e=>{toRoof();e.target.blur();};
+/* przełącznik pięter (test): wybór pokoju z listy; start na pierwszym wolnym miejscu nad podłogą, licząc od dołu */
+(()=>{const sel=document.getElementById('floor');if(!sel)return;const keys=Object.keys(ROOMS).sort((a,b)=>{const[ax,ay]=a.split(',').map(Number),[bx,by]=b.split(',').map(Number);return by-ay||ax-bx;});
+  const cnt={},tot={};keys.forEach(k=>tot[ROOMS[k].name]=(tot[ROOMS[k].name]||0)+1);sel.innerHTML='<option value="">PIĘTRO…</option>'+keys.map(k=>{const n=ROOMS[k].name;cnt[n]=(cnt[n]||0)+1;return '<option value="'+k+'">'+n+(tot[n]>1?' '+cnt[n]+'/'+tot[n]:'')+'</option>';}).join('');
+  sel.onchange=()=>{const k=sel.value;sel.value='';sel.blur();if(!k||!g||g.done)return;const[rx,ry]=k.split(',').map(Number),m=ROOMS[k].map,ok=c=>c==='.'||c==='H';
+    let tx=1,ty=10;if(k==='4,-1'){toRoof();return;}outer:for(let y=m.length-1;y>=2;y--)for(let x=2;x<m[0].length-2;x++){const below=tileAt(rx*W+x*T+16,ry*RH+(y+1)*T+4);if(ok(m[y][x])&&ok(m[y-1][x])&&ok(m[y-2]?m[y-2][x]:'.')&&(below==='#'||below==='=')){tx=x;ty=y+1;break outer;}}
+    const P=g.P;g.rx=rx;g.ry=ry;g.cam.x=rx*W;g.cam.y=ry*RH;P.x=rx*W+tx*T+16;P.y=ry*RH+ty*T;P.vx=P.vy=0;P.climb=false;P.dead=0;P.hp=100;g.ride=null;g.trans=null;g.dlg=null;g.check={rx,ry,x:P.x,y:P.y};enterRoom();g.fade=20;msg(ROOMS[k].name,60);};})();addEventListener('keydown',e=>{if(e.code==='KeyO')toRoof();});
 reset('m');requestAnimationFrame(loop);
 window.DBG={get g(){return g},ROOMS,K,corpse,goto(rx,ry,tx,ty){g.rx=rx;g.ry=ry;g.cam.x=rx*W;g.cam.y=ry*RH;g.P.x=rx*W+tx*T+16;g.P.y=ry*RH+ty*T;g.P.vy=0;g.P.climb=false;enterRoom();}};
 }
