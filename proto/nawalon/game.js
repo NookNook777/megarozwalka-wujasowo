@@ -537,12 +537,12 @@ function bossAI(e,P){const {ox,oy,fy}=bossRoom(),p2=e.bhp<BOSS_HP/2,sp=p2?3.2:2.
   if(e.st==='intro'){e.emo='smug';e.face=P.x<e.x?-1:1;fly(ox+W/2,oy+120,2);if(e.wt===95&&!e.talked){e.talked=1;P.vx=0;g.bul=[];g.dlg={L:DIALOG_PREZES[g.hero]||DIALOG_PREZES.m,i:0,t:0,cb:()=>{g.bossBanner=220;beep(80,40,1.2,.08,'sawtooth');}};}if(e.wt>=190){bossPick(e);}return;}
   if(e.st==='dead'){/* ginie na dobre: animacja rozpadu, fotel siada na dachu i zostaje jako dymiący wrak */const ty=fy-62;if(e.wt<40){e.y+=Math.sin(e.wt*.7)*.6;e.x+=rnd(-1,1);}else{e.vy=Math.min(5,(e.vy||0)+.2);e.y=Math.min(ty,e.y+e.vy);if(e.y>=ty&&!e.landed){e.landed=1;boom(e.x,fy-20,1.2);g.shake=10;beep(70,30,.5,.1,'sawtooth');}}
     /* seria wielkich eksplozji jak po BRS-ie: lekkie wstrząsy przez całą serię, mocniejsze przy każdym huku, finał tuż przed złomem */
-    if(e.wt>=8&&e.wt<128)g.shake=Math.max(g.shake||0,1.6);
-    if(e.wt%9===1&&e.wt>=8&&e.wt<120){xboom(Math.random()<.6?'fire':'debris',e.x+rnd(-55,55),e.y+rnd(-60,25),.55+Math.random()*.4);g.shake=Math.max(g.shake,3.2);beep(rnd(70,160),30,.3,.07,'sawtooth');}
-    if(e.wt===50||e.wt===90){xboom('column',e.x+(e.wt===50?-55:55),fy+2,1.1);g.shake=Math.max(g.shake,4.5);beep(60,30,.5,.1,'sawtooth');}
-    if(e.wt===126){xboom('fire',e.x,e.y-10,2.2);xboom('debris',e.x,e.y-10,1.6,4);g.stormFlash=10;g.shake=9;beep(50,25,.9,.14,'sawtooth');}
-    if(e.wt>130&&e.wt%11===0)g.parts.push({x:e.x+rnd(-50,50),y:fy-rnd(8,40),vx:rnd(-.6,.6),vy:-rnd(.8,1.8),life:14,c:Math.random()<.5?'#ffffff':'#8ae8ff'});/* iskry ze złomu */
-    if(e.wt===200){msg('PREZES ODŁĄCZONY OD SIECI|zarząd fundacji Nawalon rozwiązany',260);}if(e.wt>=420){g.done=true;}return;}
+    if(e.wt>=8&&e.wt<248)g.shake=Math.max(g.shake||0,1.6);
+    if(e.wt%9===1&&e.wt>=8&&e.wt<240){xboom(Math.random()<.6?'fire':'debris',e.x+rnd(-55,55),e.y+rnd(-60,25),.55+Math.random()*.4);g.shake=Math.max(g.shake,3.2);beep(rnd(70,160),30,.3,.07,'sawtooth');}
+    if(e.wt===50||e.wt===100||e.wt===150||e.wt===200){xboom('column',e.x+(e.wt%100===50?-55:55)+rnd(-15,15),fy+2,1.1);g.shake=Math.max(g.shake,4.5);beep(60,30,.5,.1,'sawtooth');}
+    if(e.wt===246){xboom('fire',e.x,e.y-10,2.2);xboom('debris',e.x,e.y-10,1.6,4);g.stormFlash=10;g.shake=9;beep(50,25,.9,.14,'sawtooth');}
+    if(e.wt>250&&e.wt%11===0)g.parts.push({x:e.x+rnd(-50,50),y:fy-rnd(8,40),vx:rnd(-.6,.6),vy:-rnd(.8,1.8),life:14,c:Math.random()<.5?'#ffffff':'#8ae8ff'});/* iskry ze złomu */
+    if(e.wt===320){msg('PREZES ODŁĄCZONY OD SIECI|zarząd fundacji Nawalon rozwiązany',260);}if(e.wt>=540){g.done=true;}return;}
   if(!['rev','dash','dazed'].includes(e.st))e.y+=Math.sin(e.t*.07)*.35;if(p2&&e.t%5===0)g.parts.push({x:e.x-e.face*44+rnd(-4,4),y:e.y-10,vx:-e.face*rnd(.3,1),vy:-rnd(.6,1.4),life:22,c:Math.random()<.6?'#4a4a52':'#ff8a30'});
   if(e.st==='move'){e.emo=p2?'sweat':'smug';if(fly(e.tx,e.ty)<4||e.wt>e.mvT+60){e.cyc++;const c=e.cyc%4;bossGo(e,c===1||c===3?'shoot':c===0?'land':(e.lastBig==='storm'?'zap':'storm'));}}
   else if(e.st==='land'){e.emo='grin';/* RAJD: ląduje przy murku dalej od gracza */if(e.wt===1){e.dir=P.x<ox+W/2?-1:1;e.lx=e.dir<0?ox+W-70:ox+70;e.dash=0;}
@@ -600,7 +600,7 @@ function crtFace(x,y,emo,t){/* ekran 24x18, piksel 2 */const G=emo==='bsod'?'#ff
 const BOSS_SCR=[[-2.9,-41.2,12.6,13.9],[-9.2,-41.2,13,14.3],[-12.6,-41.2,13,13.9],[-15.1,-41.6,12.6,13.9],[-27.3,-37.8,14.3,12.6],[-26.9,-38.2,11.8,13.9]];
 const ZB={fw:150,fh:150,ax:75,ay:80,row:{idle:0,shoot:1,storm:2,stun:3,hit:4,death:5}};/* arkusz Złobastiana (SpriteCook): rzędy animacji, klatka 150×150, środek postaci = (75,80) */
 function zbFrame(e){const p2=e.bhp<BOSS_HP/2;
-  if(e.st==='dead')return ['death',Math.min(9,Math.floor(e.wt/12))];
+  if(e.st==='dead')return ['death',Math.min(9,Math.floor(e.wt/22))];
   if(e.st==='dazed')return ['stun',(e.wt>>2)%6];
   if(e.st==='shoot'){const gap=p2?14:20,vol=p2?4:3;if(e.wt<gap*vol+6){const k=e.wt%gap;return ['shoot',Math.min(5,Math.floor(k*6/Math.min(gap,18)))];}return ['idle',(e.t>>3)%6];}
   if(e.st==='storm'){const WARN=55,DUR=p2?190:160;if(e.wt<WARN)return ['storm',Math.min(3,Math.floor(e.wt/14))];if(e.wt<WARN+DUR)return ['storm',3+((e.wt>>2)%3)];return ['storm',Math.min(7,6+((e.wt-WARN-DUR)>>3))];}
@@ -610,7 +610,7 @@ function zbRing(e,x,y){if(e.st==='dead')return;const t=e.t,dash=e.st==='dash'||e
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(138,232,255,.18)';ctx.beginPath();ctx.ellipse(x,yy,w+8,7,0,0,6.3);ctx.fill();ctx.strokeStyle='rgba(138,232,255,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,yy,w,4.5,0,0,6.3);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,yy,w-6,3,0,0,6.3);ctx.stroke();
   if(t%3===0)for(let i=0;i<2;i++){const a=Math.random()*6.3;ctx.fillStyle=Math.random()<.5?'#ffffff':'#8ae8ff';ctx.fillRect(Math.round(x+Math.cos(a)*w),Math.round(yy+Math.sin(a)*4+rnd(0,6)),1,2);}ctx.restore();}
 function drawBossSprite(e,x,y){const im=SP.zlob,f=e.face||-1;const [an,fr]=zbFrame(e);
-  if(e.st==='dead'&&e.wt>=130&&SP.zwreck.complete){/* po wielkim wybuchu zostaje sam złom (jak wrak BRS-a) */const w=SP.zwreck,fy=bossRoom().fy-g.cam.y;ctx.save();ctx.scale(1,1);ctx.translate(Math.round(x),Math.round(fy));ctx.scale(-f,1);ctx.drawImage(w,-Math.round(w.width/2),-w.height+2);ctx.restore();return;}
+  if(e.st==='dead'&&e.wt>=250&&SP.zwreck.complete){/* po wielkim wybuchu zostaje sam złom (jak wrak BRS-a) */const w=SP.zwreck,fy=bossRoom().fy-g.cam.y;ctx.save();ctx.scale(1,1);ctx.translate(Math.round(x),Math.round(fy));ctx.scale(-f,1);ctx.drawImage(w,-Math.round(w.width/2),-w.height+2);ctx.restore();return;}
   if(e.st==='dash'){ctx.save();ctx.globalAlpha=.35;for(let k=1;k<=3;k++){ctx.save();ctx.translate(x-e.dir*k*16,y);ctx.scale(-f,1);ctx.rotate(-.1);ctx.drawImage(im,0,0,ZB.fw,ZB.fh,-ZB.ax,-ZB.ay,ZB.fw,ZB.fh);ctx.restore();ctx.globalAlpha*=.6;}ctx.restore();}
   zbRing(e,x,y);
   ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(-f,1);if(e.st==='dash')ctx.rotate(-.1);else if(e.st==='rev')ctx.rotate(-.04+.02*Math.sin(e.wt));
