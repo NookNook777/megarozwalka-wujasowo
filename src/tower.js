@@ -860,8 +860,7 @@ function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
     else if(o.ty==='door'){bimg('dDoor',x,y,24,64);if((g.t>>4)&1){ctx.font='8px "Wujas Pixel",monospace';sh('META ▼',Math.round(x),Math.round(y-74),'#9aff5a','center');}}
   }
   const Rd=g.ride;if(Rd){const x=Math.round(Rd.x-cx),y=Math.round(Rd.py-cy),im=SP.lift;ctx.fillStyle='#1a1a1a';ctx.fillRect(x+10,Math.max(-10,y-RH*3),2,RH*3);ctx.fillRect(x+Rd.w-12,Math.max(-10,y-RH*3),2,RH*3);if(im.complete)ctx.drawImage(im,x-4,y-im.height+10);}
-  for(const e of g.en){if(drawNew(e,cx,cy))continue;const im=EN[e.k==='walk'?'robol_walk':'kanalarz_shoot'],M=A.en[e.k==='walk'?'robol_walk':'kanalarz_shoot'];if(!im.complete)continue;const f=e.k==='walk'?(e.t>>3)%M.n:(e.st>0?1+((e.st>>2)%3):0);
-    ctx.save();ctx.translate(Math.round(e.x-cx),Math.round(e.y-cy));ctx.scale(-e.face,1);if(e.flash>0)ctx.filter='brightness(3)';ctx.drawImage(im,f*M.fw,0,M.fw,M.fh,-M.fw/2,-M.fh+4,M.fw,M.fh);ctx.restore();}
+  for(const e of g.en)drawNew(e,cx,cy);/* każdy wróg ma własne rysowanie; bez zapasowych sprite'ów z Piwnicy */
   drawHero();
   drawItems(cx,cy);drawProf(cx,cy);if(g.ultT>0&&g.hero==='l')drawBeam(cx,cy);
   {/* pociski jak w głównej grze: sprite zależny od poziomu broni, błysk z lufy, iskry trafień */const bi=(BUL2[g.hero]||[])[g.wl-1]||BUL[g.hero];for(const b of g.bul){ctx.save();ctx.translate(Math.round(b.x-cx),Math.round(b.y-cy));ctx.rotate(b.rot);if(bi&&bi.complete){const w=bi.width*(b.sc||1),hh=bi.height*(b.sc||1);ctx.drawImage(bi,-w/2,-hh/2,w,hh);}ctx.restore();}
