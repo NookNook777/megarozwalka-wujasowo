@@ -182,7 +182,8 @@
     "charge": "978abc87-57b8-4215-bb10-aba52cf21131",
     "stun": "4c9f5339-239e-4af1-9725-89b697f29940",
     "hit": "3e6e1f1b-512f-4127-ba9d-c2a59d542f21",
-    "death": "3130009c-2fcf-4c6f-9a4c-7132b15439d5"
+    "death": "3130009c-2fcf-4c6f-9a4c-7132b15439d5",
+    "wreck": "059e4481-ed13-495e-a26c-4e526ac07315"
   },
   "climb": {
     "pose_b": "6dabadf7-2055-45c5-8fa9-4e18817be7d2",
