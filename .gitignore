@@ -16,3 +16,4 @@ __pycache__/
 # robocze pliki graficzne (źródła .aseprite/.psd trzymaj w art-src/, jeśli chcesz je wersjonować)
 *.tmp
 *~
+proto/nawalon/dist.html
