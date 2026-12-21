@@ -212,5 +212,8 @@
     "idle": "db29664a-4e10-4714-9001-1bea49aea6d3",
     "throw": "1842f736-243d-4cec-9a4f-9685178dc22a",
     "die": "afc61346-1ea1-4742-9d0d-7931abee41b8"
+  },
+  "nawalon": {
+    "crate": "cca4a7d4-71c9-4445-b8da-0d6e8ee39f08"
   }
 }
