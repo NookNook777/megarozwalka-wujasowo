@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.4] — 2026-12-21
+### Zmienione — balans
+- **Nawalon łagodniejszy:** wrogowie, ich pociski i pułapki (kable, strzykawki, kaloryfery, kawa) zadają **65% obrażeń**.
+  Prezes i upadki w przepaść bez zmian.
+### Poprawione
+- **Zeskok z drabiny:** SKOK na drabinie puszcza ją i bohater spada aż na podłogę (wcześniej po chwili łapał drabinę z powrotem).
+  SKOK z kierunkiem dalej odbija w bok, a GÓRA łapie drabinę z powrotem. Podpowiedź na starcie mówi o zeskoku.
+
 ## [0.51.3] — 2026-12-21
 ### Dodane
 - **Nawalon: teksty Golden Trio na wejście**, jak na innych mapach. Łysa ma tu wyjątkowo swój: „Kuźwa, znowu do roboty...”,
@@ -885,7 +893,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.3...HEAD
+[Unreleased]: ../../compare/v0.51.4...HEAD
+[0.51.4]: ../../releases/tag/v0.51.4
 [0.51.3]: ../../releases/tag/v0.51.3
 [0.51.2]: ../../releases/tag/v0.51.2
 [0.51.1]: ../../releases/tag/v0.51.1

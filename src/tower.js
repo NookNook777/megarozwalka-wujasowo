@@ -263,7 +263,7 @@ const solid=c=>c==='#'||c==='^'||c==='v';
 let g;
 function reset(h){g={tower:true,hero:h,t:0,lives:3,coins:0,wl:1,over:0,ult:0,ultT:0,cut:null,dmgFlash:0,streak:0,st:{time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1,enTotal:ENTOTAL},items:[],killed:{},hfx:[],flash:0,rx:START.rx,ry:START.ry,cam:{x:START.rx*W,y:START.ry*RH},ride:null,taken:{},check:null,trans:null,bul:[],eb:[],parts:[],wr:[],fx:[],en:[],objs:[],fade:30,deaths:0,msg:'',msgT:0,shake:0,done:false,
   P:{x:START.rx*W+START.x,y:START.ry*RH+10*T,vx:0,vy:0,face:1,ground:false,climb:false,cd:0,hp:100,inv:0,hitT:0,kb:0,anim:'idle',fr:0,at:0,dead:0,clT:0,buf:0,coy:0,drop:0}};
-  g.check={rx:g.rx,ry:g.ry,x:g.P.x,y:g.P.y};enterRoom(true);msg('FUNDACJA „NAWALON” — CEL: DACH|drabiny: GÓRA / DÓŁ · zeskok z kratki: DÓŁ + SKOK',220);}
+  g.check={rx:g.rx,ry:g.ry,x:g.P.x,y:g.P.y};enterRoom(true);msg('FUNDACJA „NAWALON” — CEL: DACH|drabina: GÓRA / DÓŁ, zeskok: SKOK · z kratki w dół: DÓŁ + SKOK',220);}
 function msg(s,t){g.msg=s;g.msgT=t||90;}
 function puff(x,y,c,n){for(let i=0;i<(n||8);i++)g.parts.push({x,y,vx:rnd(-2,2),vy:rnd(-2.5,.5),life:rnd(14,26),c});}
 function enterRoom(first){const R=roomAt(g.rx,g.ry),ox=g.rx*W,oy=g.ry*RH;g.en=[];g.eb=[];g.objs=[];g.wr=[];g.fx=[];g.corpse=[];g.papers=[];g.items=[];g.hfx=[];
@@ -342,7 +342,7 @@ function drawProf(cx,cy){const o=g.prof;if(!o||o.st==='gone'||!PROFI.complete)re
 /* ================= SYSTEMY Z GŁÓWNEJ GRY: złotówki, dopałki, nadmiar mocy, ulty, statystyki ================= */
 const CRATE={'2,9:96':'dopalka','1,7:544':'dopalka','0,5:128':'kebab','3,1:384':'dopalka'};/* zawartość skrzynek (klucz: pokój:x w px od lewej krawędzi pokoju) + zawsze 3 złotówki */
 const COINS={walk:2,shoot:3,drone:1,zomb:2,nurse:3,chair:1,cam:2,heavy:5},ULTV={walk:6,shoot:7,drone:5,zomb:6,nurse:7,chair:5,cam:6,heavy:16};
-const CUTL={b:46,m:56,l:50},TB=240;
+const CUTL={b:46,m:56,l:50},TB=240,MOB_DMG=.65;/* Nawalon: obrażenia od wrogów i pułapek ×0,65 (testy: było za ciężko); boss i upadki bez zmian */
 const QUIPS_NAWA={l:'Kuźwa, znowu do roboty...'};/* tekst na wejście do Nawalonu (Łysa tu pracuje); pozostali losują z QUIPS */
 function shotPattern(k,wl,h){const d=h.dmg;/* jak w Łodzi: 1–3 poziom broni */
   if(k==='b'){if(wl===1)return[{dmg:d}];if(wl===2)return[{dmg:d,dy:-6},{dmg:d,dy:6}];return[{dmg:d},{dmg:d,va:-.12},{dmg:d,va:.12}];}
@@ -427,7 +427,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   const ladHere=onLad(tileAt(P.x,P.y-8))||onLad(tileAt(P.x,P.y-30)),ladBelow=onLad(tileAt(P.x,P.y+4));
   if(KP.j)P.buf=7;if(P.buf>0)P.buf--;
   /* ---- wspinaczka ---- */
-  if(P.ladCD>0)P.ladCD--;const airGrab=!P.ground&&!(P.ladCD>0)&&ladHere&&!K.d&&P.vy>-3&&Math.abs(P.x-lc)<12;/* skok z platformy na drabinę: łapie sam, w locie */
+  if(P.ladCD>0)P.ladCD--;if(P.ground)P.noGrab=false;const airGrab=!P.ground&&!P.noGrab&&!(P.ladCD>0)&&ladHere&&!K.d&&P.vy>-3&&Math.abs(P.x-lc)<12;/* skok z platformy na drabinę: łapie sam, w locie */
   if(!P.climb&&P.hitT<=0&&((K.u&&ladHere&&(!K.f||!P.ground)&&!(P.ladCD>0&&!P.ground))||(K.d&&ladBelow&&P.ground)||airGrab)&&Math.abs(P.x-lc)<16){P.climb=true;P.x=lc;P.vx=P.vy=0;if(K.d&&ladBelow&&P.ground)P.y+=6;}
   if(P.climb){const dy=(K.d?1:0)-(K.u?1:0);const shoot=K.f;P.y+=shoot?0:dy*1.8;if(dy&&!shoot)P.clT+=1.8;
     const stillLad=onLad(tileAt(P.x,P.y-4))||onLad(tileAt(P.x,P.y-30))||onLad(tileAt(P.x,P.y+2));
@@ -435,7 +435,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
     if(dy<0&&!onLad(tileAt(P.x,P.y-1))&&!solid(tileAt(P.x,P.y-1))&&onLad(tileAt(P.x,P.y+1))){P.y=Math.floor((P.y+1)/T)*T;P.climb=false;P.ground=true;}
     else if(!stillLad){P.climb=false;}
     /* skok z drabiny: z kierunkiem — odbicie w bok, bez kierunku — puszczenie się */
-    if(P.buf>0){P.climb=false;P.buf=0;P.ladCD=24;P.vy=mx?-8.2:0;if(mx){P.face=mx;P.ljT=14;}}
+    if(P.buf>0){P.climb=false;P.buf=0;P.ladCD=24;P.vy=mx?-8.2:0;P.noGrab=true;if(mx){P.face=mx;P.ljT=14;}}/* zeskok: bez kierunku spada aż do podłogi (nie łapie drabiny w locie), z kierunkiem odbija się w bok; GÓRA łapie drabinę z powrotem */
     if(dy>0&&solid(tileAt(P.x,P.y+1))){P.climb=false;}
     P.ground=false;
   }else{
@@ -500,7 +500,7 @@ function objUpdate(){const P=g.P;
   }}
 /* ---------- przeszkody ---------- */
 const GOD=false;
-function hurt(d,pit,force){/* force: jak tramwaj w Łodzi — przebija nietykalność po trafieniu */const P=g.P;if(P.dead||(!pit&&!force&&P.inv>0))return;if(GOD){if(pit){P.x=g.spawn.x;P.y=g.spawn.y;P.vx=P.vy=0;P.climb=!!g.spawn.climb;}else{P.inv=40;P.hitT=10;P.kb=-P.face*2;}return;}/* tryb testowy: bez obrażeń */if(g.over>0){const a_=Math.min(g.over,d);g.over-=a_;d-=a_;}P.hp-=d;g.st.dmg+=d;g.dmgFlash=10;g.streak=0;P.inv=70;P.hitT=14;P.kb=-P.face*2.5;g.shake=8;beep(200,80,.15,.06,'square');
+function hurt(d,pit,force){/* force: jak tramwaj w Łodzi — przebija nietykalność po trafieniu */const P=g.P;if(P.dead||(!pit&&!force&&P.inv>0))return;if(GOD){if(pit){P.x=g.spawn.x;P.y=g.spawn.y;P.vx=P.vy=0;P.climb=!!g.spawn.climb;}else{P.inv=40;P.hitT=10;P.kb=-P.face*2;}return;}/* tryb testowy: bez obrażeń */if(!pit&&!(bossE()&&bossE().st!=='dead'))d=Math.round(d*MOB_DMG);if(g.over>0){const a_=Math.min(g.over,d);g.over-=a_;d-=a_;}P.hp-=d;g.st.dmg+=d;g.dmgFlash=10;g.streak=0;P.inv=70;P.hitT=14;P.kb=-P.face*2.5;g.shake=8;beep(200,80,.15,.06,'square');
   if(P.hp<=0){P.hp=0;P.dead=1;P.climb=false;g.lives--;g.st.deaths++;g.wl=Math.max(1,g.wl-1);g.over=0;g.ultT=0;puff(P.x,P.y-30,'#ff5a5a',16);return;}
   if(pit){P.x=g.spawn.x;P.y=g.spawn.y;P.vx=P.vy=0;P.climb=!!g.spawn.climb;msg('AUĆ! Z POWROTEM',50);}}
 function hazards(P){
