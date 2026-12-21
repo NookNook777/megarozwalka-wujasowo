@@ -239,6 +239,8 @@ const DIALOG_PREZES={
  l:[['zb','O, Natalia. Jak miło Cie widzieć? Już fajrant?'],['hero','Tak, "szefie". Ale zanim pójdę, muszę załatwić jeszcze jedną rzecz.'],['zb','A co, jeśli można wiedzieć?'],['hero','Ciebie, placku jeden. DAWAJ NA ŚRODEK!']],
  b:[['zb','Witamy nowych podopiecznych!'],['hero','Eee... M-m-mam rentę. Nadam się do Was tam? Natalia mówiła, żeście fajne pee... znaczy sie kumple. I że sie opierdzielacie tam za piniondze,'],['zb','Znajdziemy miejsce dla wszystkich, drogi Badzieju. Ale zanim przyjmiemy Cie w nasze progi, to musimy wykonać... kilka testów.'],['hero','Ale że co?! Jakie testy?! Natalia nic mi nie mówiła! A jak będą za trudne, to ci wypłace loda w kubku, placku.'],['zb','Że jak...?'],['hero','Sklej pizdę, cwelotronie. ŁUTUTUTUTU!']],
  m:[['zb','Witamy nowych podopiecznych! Czy też masz rente?'],['hero','Nie mam.'],['zb','A co masz?'],['hero','Mam zlecenie na ciebie, placku. Ostatnie słowa?'],['zb','KOCHAĆ WSZYSTKICH! NIKOGO NIE OSZCZĘDZAĆ!'],['hero','Ech. Będe potrzebował urlopu na Bahamach po tym wszystkim.']]};
+/* ostatnie słowa Prezesa — ginie na dobre (zostaje wrak z nim w środku) */
+const PREZES_BYE='Miłość zwyciężyyyyyyyyy!';
 function dlgLines(h){const k=NAWA?'nawalon':LODZ?'lodz':FARMA?'farma':'';const M=DIALOG_MAP[k];return (M&&M[h])||DIALOG[h];}
 /* po BRS-ie: Profesor teleportuje się do gracza, gratuluje i zabiera na następną misję; dopiero potem ekran wyniku */
 function profFx(x){const g=G_;g.flash=Math.max(g.flash,6);beep(1800,300,.35,.06,'sine');for(let i=0;i<34;i++){const a=Math.random()*6.28,v=Math.random()*2.5;g.parts.push({x:x+(Math.random()-.5)*10,y:G-36+(Math.random()-.5)*60,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2,life:14+Math.random()*14,c:i%3?'#9aff5a':'#e8fff0',s:2});}}
