@@ -625,7 +625,7 @@ function bossAI(e,P){const {ox,oy,fy}=bossRoom(),p2=e.bhp<BOSS_HP/2,sp=p2?3.2:2.
     if(e.wt>250&&e.wt%11===0)g.parts.push({x:e.x+rnd(-50,50),y:fy-rnd(8,40),vx:rnd(-.6,.6),vy:-rnd(.8,1.8),life:14,c:Math.random()<.5?'#ffffff':'#8ae8ff'});/* iskry ze złomu */
     if(e.wt===320){msg('PREZES ODŁĄCZONY OD SIECI|zarząd fundacji Nawalon rozwiązany',120);}if(e.wt===420&&!g.prof)profIn();return;}
   if(!['rev','dash','dazed'].includes(e.st))e.y+=Math.sin(e.t*.07)*.35;if(p2&&e.t%5===0)g.parts.push({x:e.x-e.face*44+rnd(-4,4),y:e.y-10,vx:-e.face*rnd(.3,1),vy:-rnd(.6,1.4),life:22,c:Math.random()<.6?'#4a4a52':'#ff8a30'});
-  if(e.st==='move'){e.emo=p2?'sweat':'smug';if(fly(e.tx,e.ty)<4||e.wt>e.mvT+60){e.cyc++;const c=e.cyc%4;bossGo(e,c===1||c===3?'shoot':c===0?'land':(e.lastBig==='storm'?'zap':'storm'));}}
+  if(e.st==='move'){e.emo=p2?'sweat':'smug';if(fly(e.tx,e.ty)<4||e.wt>e.mvT+60){e.cyc++;const c=e.cyc%4;bossGo(e,c===1||c===3||(c===2&&g.dishDead)?'shoot':c===0?'land':(e.lastBig==='storm'?'zap':'storm'));}}/* sekret: rozwalona antena = Prezes bez burzy i zwarcia */
   else if(e.st==='land'){e.emo='grin';/* RAJD: ląduje przy murku dalej od gracza */if(e.wt===1){e.dir=P.x<ox+W/2?-1:1;e.lx=e.dir<0?ox+W-70:ox+70;e.dash=0;}
     e.face=e.dir;if(fly(e.lx,e.ph0=fy-40,4.5)<4||e.wt>90){bossGo(e,'rev');boom(e.x,fy-8,.7);g.shake=6;beep(70,50,.3,.08,'sawtooth');}}
   else if(e.st==='rev'){e.emo='grin';e.face=e.dir;e.x+=rnd(-1,1);if(e.x0!==undefined&&e.wt>1)e.y+=(rallyY(e,e.x0)-e.y)*.15;if(e.wt===1){rallyPrep(e);msg('RAJD PO DACHU!',60);}if(e.wt%10===0)beep(80+e.wt*6,120+e.wt*6,.12,.05,'sawtooth');
@@ -637,8 +637,8 @@ function bossAI(e,P){const {ox,oy,fy}=bossRoom(),p2=e.bhp<BOSS_HP/2,sp=p2?3.2:2.
       for(let i=0;i<3;i++)boom(e.x+e.dir*40+rnd(-10,10),fy-30+rnd(-20,10),1,i*4);g.shake=16;beep(60,30,.6,.1,'sawtooth');
       if(p2&&e.dash<2){bossGo(e,'rev');e.wt=20;rallyPrep(e);}else bossGo(e,'dazed');}}
   else if(e.st==='dazed'){e.emo='dizzy';e.y+=(fy-40-e.y)*.12;if(e.wt%6===0)g.parts.push({x:e.x+rnd(-30,30),y:e.y-40,vx:rnd(-.5,.5),vy:-rnd(.5,1.5),life:20,c:Math.random()<.5?'#4a4a52':'#ffd040'});if(e.wt>=(p2?80:110))bossPick(e);}
-  else if(e.st==='shoot'){e.emo='evil';const n=p2?5:3,gap=p2?14:20,vol=p2?4:3;
-    if(e.wt%gap===0&&e.wt/gap<vol&&!P.dead){const mx=e.x+e.face*55,my=e.y-10,a0=Math.atan2((P.y-30)-my,P.x-mx);for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.22;g.eb.push({x:mx,y:my,vx:Math.cos(a)*3.1,vy:Math.sin(a)*3.1,life:260,orb:true,pass:true});}beep(900,300,.12,.05,'square');for(let i=0;i<5;i++)g.parts.push({x:mx,y:my,vx:rnd(-2,2),vy:rnd(-2,2),life:8,c:'#8ae8ff'});}
+  else if(e.st==='shoot'){e.emo='evil';const n=3,gap=p2?22:26,vol=3;/* Nawalon: rzadkie wachlarze do przeskoczenia między kulami; gęste strumienie zostają na trudniejsze poziomy */
+    if(e.wt%gap===0&&e.wt/gap<vol&&!P.dead){const mx=e.x+e.face*55,my=e.y-10,a0=Math.atan2((P.y-30)-my,P.x-mx);for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.36;g.eb.push({x:mx,y:my,vx:Math.cos(a)*2.8,vy:Math.sin(a)*2.8,life:280,orb:true,pass:true});}beep(900,300,.12,.05,'square');for(let i=0;i<5;i++)g.parts.push({x:mx,y:my,vx:rnd(-2,2),vy:rnd(-2,2),life:8,c:'#8ae8ff'});}
     if(e.x<ox+60||e.x>ox+W-60)fly(ox+W/2,e.y,1);else fly(P.x+(P.x<e.x?170:-170),oy+rnd(100,160),1.2);
     if(e.wt>gap*vol+30)bossPick(e);}
   else if(e.st==='storm'){e.lastBig='storm';e.emo='angry';fly(ox+W/2,oy+92,3);const WARN=55,DUR=p2?190:160;/* ostrzeżenie jak tramwaj w Łodzi: ~0,9 s */
@@ -651,7 +651,7 @@ function bossAI(e,P){const {ox,oy,fy}=bossRoom(),p2=e.bhp<BOSS_HP/2,sp=p2?3.2:2.
     if(e.wt===1){msg('ZWARCIE!|podłoga pod prądem — wskocz wyżej',WARN+20);beep(200,1200,.8,.05,'square');}if(e.wt<WARN&&e.wt%14===0)beep(1500,1500,.08,.05,'square');
     e.zap=e.wt<WARN?1:e.wt<WARN+DUR?2:0;
     if(e.zap===2){if(e.zt>0)e.zt--;if(P.ground&&!P.dead&&Math.abs(P.y-fy)<3&&!P.climb&&!(e.zt>0)){hurt(26,false,true);e.zt=40;if(!GOD)P.stun=24;g.shake=10;for(let i=0;i<4;i++)g.parts.push({x:P.x+rnd(-10,10),y:P.y-rnd(0,40),vx:rnd(-1,1),vy:rnd(-2,0),life:8,c:'#8ae8ff'});}
-      if(p2&&e.wt%40===0&&!P.dead){const mx=e.x,my=e.y,a0=Math.atan2((P.y-30)-my,P.x-mx);for(let i=0;i<3;i++){const a=a0+(i-1)*.25;g.eb.push({x:mx,y:my,vx:Math.cos(a)*2.8,vy:Math.sin(a)*2.8,life:240,orb:true,pass:true});}}
+      if(p2&&e.wt%40===0&&!P.dead){const mx=e.x,my=e.y,a0=Math.atan2((P.y-30)-my,P.x-mx);for(let i=0;i<3;i++){const a=a0+(i-1)*.36;g.eb.push({x:mx,y:my,vx:Math.cos(a)*2.6,vy:Math.sin(a)*2.6,life:260,orb:true,pass:true});}}
       if(e.wt%6===0)beep(rnd(120,220),60,.05,.02,'square');}
     if(e.wt>=WARN+DUR){e.zap=0;bossPick(e);}}
   // kolizja z ciałem
@@ -764,7 +764,11 @@ function enemies(P){for(const e of g.en){e.t++;if(e.flash>0)e.flash--;if(e.hp<=0
   g.eb=g.eb.filter(b=>b.life>0);}
 /* kable i kaloryfery da się rozwalić: kilka trafień i przestają szkodzić */
 function boom(x,y,sc,dl){g.fx.push({x,y,sc:sc||1,t:-(dl|0)});}
-function hitHazard(b){for(const o of g.objs){if(o.dead||(o.ty!=='zap'&&o.ty!=='rad'))continue;const w=o.ty==='zap'?48:52,top=o.ty==='zap'?o.y:o.y-40,hgt=o.ty==='zap'?36:40;
+function dishHit(b){/* sekret: talerz anteny na dachu da się rozwalić */if(g.dishDead)return false;const o=g.objs.find(o=>o.ty==='deco'&&o.k==='dish');if(!o)return false;
+  if(b.x>o.x+4&&b.x<o.x+48&&b.y>o.y-76&&b.y<o.y-30){o.dhp=(o.dhp==null?24:o.dhp)-b.dmg;o.flash=4;puff(b.x,b.y,'#c8d0d0',3);beep(1400,900,.03,.03,'triangle');
+    if(o.dhp<=0){g.dishDead=true;boom(o.x+26,o.y-56,1.3);boom(o.x+18,o.y-40,.8,6);puff(o.x+26,o.y-56,'#8ae8ff',24);puff(o.x+26,o.y-56,'#6a6a6a',14);g.shake=8;beep(900,60,.5,.08,'sawtooth');msg('ANTENA ROZWALONA!|Prezes stracił zasięg',110);
+      const B=bossE();if(B&&(B.st==='storm'||B.st==='zap')){B.zap=0;g.storm=0;bossPick(B);}}return true;}return false;}
+function hitHazard(b){if(dishHit(b))return true;for(const o of g.objs){if(o.dead||(o.ty!=='zap'&&o.ty!=='rad'))continue;const w=o.ty==='zap'?48:52,top=o.ty==='zap'?o.y:o.y-40,hgt=o.ty==='zap'?36:40;
   if(b.x>o.x&&b.x<o.x+w&&b.y>top&&b.y<top+hgt){o.hp=(o.hp==null?(o.ty==='zap'?5:8):o.hp)-b.dmg;o.flash=4;puff(b.x,b.y,o.ty==='zap'?'#8ae8ff':'#ff9a40',3);
     if(o.hp<=0){o.dead=true;boom(o.x+w/2,top+hgt/2,o.ty==='zap'?.8:1);puff(o.x+w/2,top+hgt/2,o.ty==='zap'?'#8ae8ff':'#ff8a30',18);puff(o.x+w/2,top+hgt/2,'#6a6a6a',10);g.shake=4;beep(o.ty==='zap'?900:180,60,.3,.06,o.ty==='zap'?'sawtooth':'square');}return true;}}return false;}
 function corpse(e,k,row,sc,fw){(g.corpse=g.corpse||[]).push({x:e.x,y:e.y,face:e.face||1,t:0,k,row,sc:sc||1,fw:fw||96});
@@ -851,7 +855,7 @@ function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
   /* dekoracje i obiekty */
   for(const o of g.objs){const x=o.x-cx,y=o.y-cy;
     if(o.ty==='deco'&&o.k==='palarnia'&&!(SP.palarnia&&SP.palarnia.complete)){drawPalarnia(o,x,y);}
-    else if(o.ty==='deco'){const im=SP[o.k];if(im&&im.complete)ctx.drawImage(im,Math.round(x),Math.round(y-im.height));}
+    else if(o.ty==='deco'){const im=SP[o.k];if(o.k==='dish'&&g.dishDead){if(im&&im.complete)ctx.drawImage(im,0,48,52,28,Math.round(x),Math.round(y-28),52,28);if(g.t%5===0)g.parts.push({x:o.x+26+rnd(-6,6),y:o.y-28,vx:rnd(-.6,.6),vy:-rnd(.6,1.6),life:rnd(10,20),c:Math.random()<.3?'#8ae8ff':'#5a5a5a'});}else if(im&&im.complete){if(o.flash>0)ctx.filter='brightness(2)';ctx.drawImage(im,Math.round(x),Math.round(y-im.height));ctx.filter='none';}}
     else if(o.ty==='rad'){if(o.dead)continue;else{if(o.flash>0)ctx.filter='brightness(2)';bimg('radiator',x,y,0,40);ctx.filter='none';}}
     else if(o.ty==='zap'){if(o.dead)continue;else{const fr=o.on?((g.t>>2)&1?2:1):0;bimg('zap'+fr,x,y);}}
     else if(o.ty==='fan'){bimg('fan'+((g.t>>2)&3),x-28,y-28);ctx.fillStyle='rgba(200,240,240,.12)';for(let i=0;i<4;i++){const lx=x+o.dir*((g.t*3+i*70)%(o.w*T)),ly=y-20+i*14;ctx.fillRect(Math.round(lx),Math.round(ly),18,1);}}
@@ -911,7 +915,7 @@ function hud(){const P=g.P,h=HERO[g.hero];ctx.save();ctx.font='8px "Wujas Pixel"
   ctx.restore();}
 /* ---------- połączenie z główną grą ---------- */
 function start(k){reset(k);g.quip={txt:QUIPS_NAWA[k]||pickQ(QUIPS[k],'q'),t0:g.t};g.noP=12;G_=g;state='play';musLoad('boss');musPlay('nawalon');}
-function cont(){const o=g;reset(o.hero);g.coins=o.coins;g.st=o.st;g.taken=o.taken;g.killed=o.killed;g.talked0=o.talked0;
+function cont(){const o=g;reset(o.hero);g.coins=o.coins;g.st=o.st;g.taken=o.taken;g.killed=o.killed;g.talked0=o.talked0;g.dishDead=o.dishDead;g.visited=o.visited||{};
   const C=o.check,P=g.P;g.check=C;g.rx=C.rx;g.ry=C.ry;g.cam.x=C.rx*W;g.cam.y=C.ry*RH;P.x=C.x;P.y=C.y;P.inv=100;g.fade=30;enterRoom();msg('WRACAMY DO AKCJI!',100);
   g.noP=12;G_=g;state='play';musPlay('nawalon');}
 function tick(){if(state==='pause'){if(I.pp)state='play';return;}
