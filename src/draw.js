@@ -62,6 +62,7 @@ function draw(){
   if(state==='select'){drawTitleCycle(st,true);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(6,4,14,.55)';ctx.fillRect(0,0,W,H);return;}
   const g=G_;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050408';ctx.fillRect(0,0,W,H);
   if(!g.P)return;
+  if(g.tower){TOWER.draw();ctx.setTransform(1,0,0,1,0,0);ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';ctx.textAlign='left';drawOverlays(g);return;}
   if(g.belt){BELT.draw();ctx.setTransform(1,0,0,1,0,0);ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';ctx.textAlign='left';drawOverlays(g);return;}
   const sx0=g.shake>0?Math.round(Math.random()*4-2):0;
   const q_=g.quake||0,qx=q_?Math.round((Math.random()*2-1)*q_):0,qy=q_?Math.round((Math.random()*2-1)*q_*.5):0;

@@ -12,7 +12,7 @@ const PN={};for(const k in A.propsN)PN[k]=img(A.propsN[k]);
 const XB={};for(const k in A.xb)XB[k]=img(A.xb[k]);const XBM={fire:{fw:90,fh:96},column:{fw:78,fh:112,ground:1},debris:{fw:82,fh:96}};
 const PROFI=img(A.belt.sp.img.prof_idle);/* Profesor (z New Łódź City) przylatuje też po BRS-ie */
 const PU={};for(const k in A.pu)PU[k]=img(A.pu[k]);
-const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory'])HS[k][n]=img(A.heroes[k][n]);}
+const HS={};for(const k in A.heroes){HS[k]={};for(const n of ['idle','run','jump','shoot','up','down','hit','die','victory','climb'])if(A.heroes[k][n])HS[k][n]=img(A.heroes[k][n]);}
 const BUL={};for(const k in A.bul)BUL[k]=img(A.bul[k]);
 /* pociski z Sorceress: osobny sprajt na każdy poziom broni + błysk z lufy i iskra trafienia */
 const BUL2={},BFX={};for(const k in A.bul2){BUL2[k]=A.bul2[k].map(img);BFX[k]={flash:img(A.bfx[k].flash),hit:img(A.bfx[k].hit)};}
@@ -39,7 +39,12 @@ const PROF_OUTRO_DEF={
  l:[['pr','Siema, Nat! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
  m:[['pr','Cześć, Marewik! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Towarzyszu Profesorzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
  b:[['pr','O, to ty Badziej. Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END]};
-const PROF_OUTRO={'':{
+/* Nawalon (wieżowiec): rozmowa z Profesorem po Prezesie — TYMCZASOWA, do podmiany na tekst od Tomka */
+const PROF_OUTRO_NAWA={
+ l:[['pr','Siema, Nat! Brawooo! Prezes odłączony od sieci!'],['hero','Blizzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]],
+ m:[['pr','Cześć, Marewik! Brawooo! Prezes odłączony od sieci!'],['hero','Towarzyszu Profesorzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]],
+ b:[['pr','O, to ty Badziej. Brawooo! Prezes odłączony od sieci!'],['hero','Blizzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]]};
+const PROF_OUTRO={nawalon:PROF_OUTRO_NAWA,'':{
  b:[['hero','Ej, Blizzu. Gdzie długas? Mieliśmy się doić w Frotnite.'],['pr','Wsiąknął gdzieś. Niestety ciała nie znaleziono. Tylko te resztki.'],['hero','Czaję. Eee... A moge se ten złom wziąć? Sprzedam se i bede miał na nowy kąkuter. Trza mi na procek.'],['pr','A bierz se wszystko. Tylko pamiętaj, że to nie koniec. Nowa misja czeka.'],['hero','Tajest, magister!']]}};
 const WQUIPS={m:'To jest nasz plej!',b:'Pan Paaaweł, kurrrwaaaa!',l:'I won do spawna, placku!'};
 /* teksty przy dobrej passie (8 zabitych z rzędu bez obrażeń) */

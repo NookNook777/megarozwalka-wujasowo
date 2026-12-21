@@ -8,6 +8,24 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.0] — 2026-12-21
+### Zmienione
+- **Fundacja „Nawalon” od nowa: pionowy wieżowiec** w stylu Mega Mana zamiast poziomej mapy. Wspinasz się non stop w górę
+  przez 19 pomieszczeń (recepcja, open space, izolatki, archiwum, winda towarowa, serwerownia, zarząd), a boss czeka na dachu.
+  Kamera przeskakuje o cały pokój, są drabiny, kratki do przeskakiwania od dołu, kruszejące kratki, windy, wózki, wiatraki,
+  kable pod napięciem, kaloryfery, strzykawki w podłodze i dwa checkpointy.
+- **Wspinaczka Golden Trio** — nowe animacje od tyłu (SpriteCook). Na drabinie i w skoku postać celuje prosto albo po skosie,
+  a pocisk wylatuje z lufy.
+- **Nowi wrogowie (SpriteCook):** hipis w kaftanie wyskakujący z wentylacji, ochroniarz z elektryczną tarczą, pani z HR
+  rzucająca kubkami (kawa rozlewa się i parzy), agent, informatyk, drony z kroplówką, fotele-kamikaze, kamery w ścianach.
+  Każdy ma animację śmierci.
+- **Nowy boss: Prezes Złobastian Zwarcioch-Zimoski** w lewitującym fotelu (SpriteCook): salwy z działka, burza piorunów
+  w kałuże, zwarcia podłogi, szarże. Dialog z każdym z trójki, ostatnie słowa, seria wielkich eksplozji ze wstrząsami
+  i kupa złomu po walce. Potem przylatuje Profesor (rozmowa tymczasowa).
+- Wszystko z innych map: HUD, 3 życia i kontynuacja od checkpointu, złotówki z wrogów, **znajdźki w skrzynkach do rozstrzelania**
+  (dopałki, kebab, złotówki), poziomy broni, nadmiar mocy, ulty całej trójki, muzyka bossa i ekran wyniku z rangą.
+  Wcześniejsza pozioma wersja Nawalonu z B.R.S-em zniknęła z wyboru map.
+
 ## [0.50.0] — 2026-12-20
 ### Zmienione
 - **Nowe pociski Golden Trio** (grafiki z Sorceress) zamiast dotychczasowych kresek. Każda postać ma własny sprajt **na każdy poziom broni**:
@@ -845,7 +863,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.50.0...HEAD
+[Unreleased]: ../../compare/v0.51.0...HEAD
+[0.51.0]: ../../releases/tag/v0.51.0
 [0.50.0]: ../../releases/tag/v0.50.0
 [0.49.7]: ../../releases/tag/v0.49.7
 [0.49.6]: ../../releases/tag/v0.49.6
