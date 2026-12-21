@@ -8,6 +8,10 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.9] — 2026-12-21
+### Zmienione — balans
+- **Rajd Prezesa po dachu jest rzadszy:** raz na 6 ataków zamiast raz na 4. Obrażenia bez zmian.
+
 ## [0.51.8] — 2026-12-21
 ### Zmienione — balans
 - **Prezes łagodniejszy:** strzela rzadszymi wachlarzami po 3 kule, z większymi odstępami i wolniej, więc da się przemknąć między pociskami.
@@ -919,7 +923,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.8...HEAD
+[Unreleased]: ../../compare/v0.51.9...HEAD
+[0.51.9]: ../../releases/tag/v0.51.9
 [0.51.8]: ../../releases/tag/v0.51.8
 [0.51.7]: ../../releases/tag/v0.51.7
 [0.51.6]: ../../releases/tag/v0.51.6

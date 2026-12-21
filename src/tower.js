@@ -625,7 +625,7 @@ function bossAI(e,P){const {ox,oy,fy}=bossRoom(),p2=e.bhp<BOSS_HP/2,sp=p2?3.2:2.
     if(e.wt>250&&e.wt%11===0)g.parts.push({x:e.x+rnd(-50,50),y:fy-rnd(8,40),vx:rnd(-.6,.6),vy:-rnd(.8,1.8),life:14,c:Math.random()<.5?'#ffffff':'#8ae8ff'});/* iskry ze złomu */
     if(e.wt===320){msg('PREZES ODŁĄCZONY OD SIECI|zarząd fundacji Nawalon rozwiązany',120);}if(e.wt===420&&!g.prof)profIn();return;}
   if(!['rev','dash','dazed'].includes(e.st))e.y+=Math.sin(e.t*.07)*.35;if(p2&&e.t%5===0)g.parts.push({x:e.x-e.face*44+rnd(-4,4),y:e.y-10,vx:-e.face*rnd(.3,1),vy:-rnd(.6,1.4),life:22,c:Math.random()<.6?'#4a4a52':'#ff8a30'});
-  if(e.st==='move'){e.emo=p2?'sweat':'smug';if(fly(e.tx,e.ty)<4||e.wt>e.mvT+60){e.cyc++;const c=e.cyc%4;bossGo(e,c===1||c===3||(c===2&&g.dishDead)?'shoot':c===0?'land':(e.lastBig==='storm'?'zap':'storm'));}}/* sekret: rozwalona antena = Prezes bez burzy i zwarcia */
+  if(e.st==='move'){e.emo=p2?'sweat':'smug';if(fly(e.tx,e.ty)<4||e.wt>e.mvT+60){e.cyc++;const c=e.cyc%6;bossGo(e,c===0?'land':(c===2||c===4)&&!g.dishDead?(e.lastBig==='storm'?'zap':'storm'):'shoot');}}/* cykl 6: rajd raz na cykl (rzadziej niż wcześniej), 2× burza/zwarcie, reszta salwy *//* sekret: rozwalona antena = Prezes bez burzy i zwarcia */
   else if(e.st==='land'){e.emo='grin';/* RAJD: ląduje przy murku dalej od gracza */if(e.wt===1){e.dir=P.x<ox+W/2?-1:1;e.lx=e.dir<0?ox+W-70:ox+70;e.dash=0;}
     e.face=e.dir;if(fly(e.lx,e.ph0=fy-40,4.5)<4||e.wt>90){bossGo(e,'rev');boom(e.x,fy-8,.7);g.shake=6;beep(70,50,.3,.08,'sawtooth');}}
   else if(e.st==='rev'){e.emo='grin';e.face=e.dir;e.x+=rnd(-1,1);if(e.x0!==undefined&&e.wt>1)e.y+=(rallyY(e,e.x0)-e.y)*.15;if(e.wt===1){rallyPrep(e);msg('RAJD PO DACHU!',60);}if(e.wt%10===0)beep(80+e.wt*6,120+e.wt*6,.12,.05,'sawtooth');
