@@ -343,6 +343,7 @@ function drawProf(cx,cy){const o=g.prof;if(!o||o.st==='gone'||!PROFI.complete)re
 const CRATE={'2,9:96':'dopalka','1,7:544':'dopalka','0,5:128':'kebab','3,1:384':'dopalka'};/* zawartość skrzynek (klucz: pokój:x w px od lewej krawędzi pokoju) + zawsze 3 złotówki */
 const COINS={walk:2,shoot:3,drone:1,zomb:2,nurse:3,chair:1,cam:2,heavy:5},ULTV={walk:6,shoot:7,drone:5,zomb:6,nurse:7,chair:5,cam:6,heavy:16};
 const CUTL={b:46,m:56,l:50},TB=240;
+const QUIPS_NAWA={l:'Kuźwa, znowu do roboty...'};/* tekst na wejście do Nawalonu (Łysa tu pracuje); pozostali losują z QUIPS */
 function shotPattern(k,wl,h){const d=h.dmg;/* jak w Łodzi: 1–3 poziom broni */
   if(k==='b'){if(wl===1)return[{dmg:d}];if(wl===2)return[{dmg:d,dy:-6},{dmg:d,dy:6}];return[{dmg:d},{dmg:d,va:-.12},{dmg:d,va:.12}];}
   if(k==='m'){if(wl>=3)return[{dmg:d+1.2,sc:1.45,pierce:true}];return[{dmg:d,pierce:true}];}
@@ -351,7 +352,7 @@ function addUlt(v){if(g.ultT>0||g.cut)return;const was=g.ult;g.ult=Math.min(100,
 function onScreen(x,y){return x>g.cam.x-10&&x<g.cam.x+W+10&&y>g.cam.y-20&&y<g.cam.y+RH+40;}
 function hitMark(x,y){(g.hfx=g.hfx||[]).push({x,y,t:0});}
 /* zabicie wroga: unikalne (raz na wroga w całym budynku) liczą się do statystyk i sypią złotówki */
-function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;addUlt(ULTV[e.k]||6);g.streak++;
+function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;addUlt(ULTV[e.k]||6);g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
   if(e.uid&&!g.killed[e.uid]){g.killed[e.uid]=1;g.st.kills++;const n=COINS[e.k]||1,yy=e.k==='drone'?e.y:e.y-20;for(let i=0;i<n;i++)drop('zlotowka',e.x+rnd(-8,8),yy,rnd(-1.6,1.6),-rnd(2.5,4.5));if(e.k==='heavy')drop('kebab',e.x,yy-10,0,-4);}}
 function drop(k,x,y,vx,vy){(g.items=g.items||[]).push({k,x,y,vx:vx||0,vy:vy||0,t:0,gr:false});}
 function crateOpen(o){const c=CRATE[o.id.split(':')[0]+':'+(o.x-g.rx*W)]||'kebab';drop(c,o.x+12,o.y-24,0,-5);for(let i=0;i<3;i++)drop('zlotowka',o.x+12+rnd(-6,6),o.y-20,rnd(-2,2),-rnd(3,5));o.got=true;g.taken[o.id]=1;}
@@ -417,7 +418,7 @@ function aimPose(P){const dy=K.u?-1:K.d?1:0;if(P.climb)return dy<0?['up',0]:dy>0
 function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const k in KP)delete KP[k];return;}if(g.cut){updCut();for(const k in KP)delete KP[k];return;}if(g.flash>0)g.flash--;if(g.dmgFlash>0)g.dmgFlash--;if(!g.done)g.st.time++;for(const q of g.hfx)q.t++;g.hfx=g.hfx.filter(q=>q.t<10);if(g.msgT>0)g.msgT--;if(g.fade>0)g.fade--;if(g.shake>0)g.shake*=.85;
   if(g.trans){const t=g.trans;t.t++;const k=Math.min(1,t.t/40),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;g.cam.x=t.fx+(t.tx-t.fx)*e;g.cam.y=t.fy+(t.ty-t.fy)*e;P.x+=t.px/40;P.y+=t.py/40;if(P.onRide&&g.ride)g.ride.py+=t.py/40;if(t.t>=40){g.trans=null;enterRoom();}return;}
   objUpdate();if(g.prof)profTick();
-  if(P.dead){P.dead++;if(P.dead>70){if(g.lives<=0){state='over';g.t=0;return;}const C=g.check;P.dead=0;P.hp=100;P.inv=100;g.rx=C.rx;g.ry=C.ry;g.cam.x=C.rx*W;g.cam.y=C.ry*RH;P.x=C.x;P.y=C.y;P.vx=P.vy=0;P.climb=false;g.ride=null;g.fade=20;enterRoom();msg('ZOSTAŁO ŻYĆ: '+g.lives,70);}parts();return;}
+  if(P.dead){P.dead++;if(P.dead>120){if(g.lives<=0){state='over';g.t=0;return;}const C=g.check;P.dead=0;P.hp=100;P.inv=100;g.rx=C.rx;g.ry=C.ry;g.cam.x=C.rx*W;g.cam.y=C.ry*RH;P.x=C.x;P.y=C.y;P.vx=P.vy=0;P.climb=false;g.ride=null;g.fade=20;enterRoom();msg('ZOSTAŁO ŻYĆ: '+g.lives,70);}parts();return;}
   ultTick(P);
   if(P.inv>0)P.inv--;if(P.cd>0)P.cd--;if(P.drop>0)P.drop--;
   if(P.stun>0){P.stun--;for(const k in K)K[k]=0;for(const k in KP)KP[k]=0;if(P.stun%3===0)g.parts.push({x:P.x+rnd(-12,12),y:P.y-rnd(10,60),vx:rnd(-1,1),vy:rnd(-1,0),life:6,c:Math.random()<.5?'#8ae8ff':'#ffffff'});}
@@ -866,6 +867,7 @@ function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
   const Rd=g.ride;if(Rd){const x=Math.round(Rd.x-cx),y=Math.round(Rd.py-cy),im=SP.lift;ctx.fillStyle='#1a1a1a';ctx.fillRect(x+10,Math.max(-10,y-RH*3),2,RH*3);ctx.fillRect(x+Rd.w-12,Math.max(-10,y-RH*3),2,RH*3);if(im.complete)ctx.drawImage(im,x-4,y-im.height+10);}
   for(const e of g.en)drawNew(e,cx,cy);/* każdy wróg ma własne rysowanie; bez zapasowych sprite'ów z Piwnicy */
   drawHero();
+  if(g.quip&&!g.dlg&&!g.cut){const P=g.P,f={quip:g.quip,P:{x:P.x,y:P.y-cy,face:P.face,dead:P.dead},camX:cx,t:g.t,h:HERO[g.hero],hero:g.hero};drawQuip(f);if(f.quip===null)g.quip=null;}
   drawItems(cx,cy);drawProf(cx,cy);if(g.ultT>0&&g.hero==='l')drawBeam(cx,cy);
   {/* pociski jak w głównej grze: sprite zależny od poziomu broni, błysk z lufy, iskry trafień */const bi=(BUL2[g.hero]||[])[g.wl-1]||BUL[g.hero];for(const b of g.bul){ctx.save();ctx.translate(Math.round(b.x-cx),Math.round(b.y-cy));ctx.rotate(b.rot);if(bi&&bi.complete){const w=bi.width*(b.sc||1),hh=bi.height*(b.sc||1);ctx.drawImage(bi,-w/2,-hh/2,w,hh);}ctx.restore();}
    const F=BFX[g.hero];if(F&&g.mz&&g.mz.t>0&&F.flash.complete&&!g.P.dead){ctx.save();ctx.translate(Math.round(g.mz.x-cx),Math.round(g.mz.y-cy));ctx.rotate(g.mz.a);if(Math.cos(g.mz.a)<0)ctx.scale(1,-1);ctx.drawImage(F.flash,-3,-Math.round(F.flash.height/2));ctx.restore();}
@@ -887,7 +889,9 @@ function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
   for(const p of g.parts){ctx.globalAlpha=Math.min(1,p.life/10);ctx.fillStyle=p.c;ctx.fillRect(Math.round(p.x-cx),Math.round(p.y-cy),2,2);}ctx.globalAlpha=1;
   xbDraw(cx,cy);ctx.restore();drawStorm();if(g.cut)drawCut(g.cam.x,g.cam.y);if(g.flash>0){ctx.fillStyle='rgba(255,255,255,'+Math.min(.85,g.flash/14)+')';ctx.fillRect(0,0,W,H);}hud();drawBossHUD();drawBye();drawDlg();if(g.fade>0){ctx.fillStyle=`rgba(0,0,0,${g.fade/30})`;ctx.fillRect(0,0,W,H);}}
 function drawHero(){const P=g.P;const x=Math.round(P.x-g.cam.x),y=Math.round(P.y-g.cam.y);
-  if(P.dead){const im=HS[g.hero].die,M=A.heroes[g.hero].meta.die;if(im&&im.complete&&M){/* śmierć jak w głównej grze (iksy w oczach / język) */ctx.save();ctx.translate(x,y);ctx.scale(P.face,1);ctx.drawImage(im,Math.min(M.n-1,P.dead>>2)*FW,0,FW,FW,-(FW/2-4),-(FW-1),FW,FW);ctx.restore();}return;}else if(P.inv>0&&P.hitT<=0&&(P.inv>>2)&1)return;
+  if(P.dead){/* śmierć jak w głównej grze: animacja (klatka 128 px), tekst przy śmierci i czaszka */const im=HS[g.hero].die,fw=128,dt=P.dead;if(im&&im.complete){ctx.save();ctx.translate(x,y);ctx.scale(P.face,1);ctx.drawImage(im,Math.min(7,dt>>3)*fw,0,fw,96,-(fw/2-4),-95,fw,96);ctx.restore();}
+    if(dt>10&&DQUIPS[g.hero]){const bx=x+P.face*6,by=Math.max(40,y-78),s_=Math.min(1,(dt-10)/5);ctx.save();ctx.translate(bx,by);ctx.scale(s_,s_);ctx.translate(-bx,-by);bubble(DQUIPS[g.hero],bx,by,'round',HERO[g.hero].c,8);ctx.restore();}
+    if(dt>44)skullBubble(Math.round(x-P.face*20),Math.round(y-30),Math.min(1,(dt-44)/6),g.t);return;}else if(P.inv>0&&P.hitT<=0&&(P.inv>>2)&1)return;
   let an=P.anim,fr=P.fr,face=P.face;{const ap=(an==='climb'&&K.f)||(an==='jump'&&P.shotT>0)?aimPose(P):null;if(ap){an=ap[0];fr=ap[1];}}if(an==='climb'){{const ci=HS[g.hero].climb;if(ci&&ci.complete&&ci.naturalWidth){ctx.save();ctx.translate(x,y);if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';ctx.drawImage(ci,(Math.floor(P.clT/6)%6)*96,0,96,96,-48,-95,96,96);ctx.restore();return;}an='up';fr=2;}}/* wspinaczka: widok od tyłu, 6 klatek, klatka idzie razem z ruchem po drabinie */
   let im=HS[g.hero][an];if(!im||!im.naturalWidth)im=HS[g.hero].idle;if(!im.complete||!im.naturalWidth)return;ctx.save();ctx.translate(x,y);ctx.scale(face,1);if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';
   ctx.drawImage(im,fr*FW,0,FW,FW,-(FW/2-4),-(FW-1),FW,FW);ctx.restore();}
@@ -903,7 +907,7 @@ function hud(){const P=g.P,h=HERO[g.hero];ctx.save();ctx.font='8px "Wujas Pixel"
   if(g.msgT>0){const [a,b]=g.msg.split('|');ctx.globalAlpha=Math.min(1,g.msgT/20);ctx.font='10px "Wujas Pixel",monospace';sh(a,W/2,104,'#ffd040','center');if(b){ctx.font='8px "Wujas Pixel",monospace';sh(b,W/2,120,'#e8e0f0','center');}ctx.globalAlpha=1;}
   ctx.restore();}
 /* ---------- połączenie z główną grą ---------- */
-function start(k){reset(k);g.noP=12;G_=g;state='play';musLoad('boss');musPlay('nawalon');}
+function start(k){reset(k);g.quip={txt:QUIPS_NAWA[k]||pickQ(QUIPS[k],'q'),t0:g.t};g.noP=12;G_=g;state='play';musLoad('boss');musPlay('nawalon');}
 function cont(){const o=g;reset(o.hero);g.coins=o.coins;g.st=o.st;g.taken=o.taken;g.killed=o.killed;g.talked0=o.talked0;
   const C=o.check,P=g.P;g.check=C;g.rx=C.rx;g.ry=C.ry;g.cam.x=C.rx*W;g.cam.y=C.ry*RH;P.x=C.x;P.y=C.y;P.inv=100;g.fade=30;enterRoom();msg('WRACAMY DO AKCJI!',100);
   g.noP=12;G_=g;state='play';musPlay('nawalon');}

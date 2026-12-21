@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.3] — 2026-12-21
+### Dodane
+- **Nawalon: teksty Golden Trio na wejście**, jak na innych mapach. Łysa ma tu wyjątkowo swój: „Kuźwa, znowu do roboty...”,
+  Badziejek i Marewik losują ze swoich zwykłych tekstów. Wróciły też teksty przy dobrej passie (8 zabitych bez obrażeń).
+### Poprawione
+- **Nawalon: śmierć jak w głównej grze** — pełna animacja (wcześniej była ucięta), tekst przy śmierci i czaszka w dymku;
+  powrót do checkpointu po 2 sekundach, tak jak na innych mapach.
+
 ## [0.51.2] — 2026-12-21
 ### Poprawione
 - **Nawalon: podłoga sięga dołu ekranu.** Pod podłogą prześwitywał pasek tła, teraz bloki podłogi idą do samego dołu.
@@ -877,7 +885,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.2...HEAD
+[Unreleased]: ../../compare/v0.51.3...HEAD
+[0.51.3]: ../../releases/tag/v0.51.3
 [0.51.2]: ../../releases/tag/v0.51.2
 [0.51.1]: ../../releases/tag/v0.51.1
 [0.51.0]: ../../releases/tag/v0.51.0
