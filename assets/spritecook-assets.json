@@ -191,5 +191,13 @@
     "back_b": "df9df3c8-303f-41a1-bcb4-61cdf12ae8ff",
     "back_m": "bebec6d8-9b99-4207-a400-008946fc5c79",
     "back_l": "1a568c41-53fc-486d-a89d-ea38ceb782a6"
+  },
+  "hippie": {
+    "base": "faf2e35e-a195-4708-8a46-f8109b8f248b",
+    "pose_run": "768d4c14-0c8a-40e0-9c12-7ea4b08ad899",
+    "pose_leap": "e05cc051-f6c6-4113-bb3f-ddd68dfd7cea",
+    "run": "e359edc7-bef5-402f-a541-0937df0e3f9c",
+    "leap": "75030957-f94f-4681-af2e-d20cdf59a450",
+    "die": "3169d253-2413-4076-9307-adeb639c4785"
   }
 }
