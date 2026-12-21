@@ -342,7 +342,7 @@ function drawProf(cx,cy){const o=g.prof;if(!o||o.st==='gone'||!PROFI.complete)re
 /* ================= SYSTEMY Z GŁÓWNEJ GRY: złotówki, dopałki, nadmiar mocy, ulty, statystyki ================= */
 const CRATE={'2,9:96':'dopalka','1,7:544':'dopalka','0,5:128':'kebab','3,1:384':'dopalka'};/* zawartość skrzynek (klucz: pokój:x w px od lewej krawędzi pokoju) + zawsze 3 złotówki */
 const COINS={walk:2,shoot:3,drone:1,zomb:2,nurse:3,chair:1,cam:2,heavy:5},ULTV={walk:6,shoot:7,drone:5,zomb:6,nurse:7,chair:5,cam:6,heavy:16};
-const CUTL={b:46,m:56,l:50},TB=240,MOB_DMG=.65;/* Nawalon: obrażenia od wrogów i pułapek ×0,65 (testy: było za ciężko); boss i upadki bez zmian */
+const CUTL={b:46,m:56,l:50},TB=240,MOB_DMG=.55;/* Nawalon: obrażenia od wrogów i pułapek ×0,55 (testy: było za ciężko); boss i upadki bez zmian */
 const QUIPS_NAWA={l:'Kuźwa, znowu do roboty...'};/* tekst na wejście do Nawalonu (Łysa tu pracuje); pozostali losują z QUIPS */
 function shotPattern(k,wl,h){const d=h.dmg;/* jak w Łodzi: 1–3 poziom broni */
   if(k==='b'){if(wl===1)return[{dmg:d}];if(wl===2)return[{dmg:d,dy:-6},{dmg:d,dy:6}];return[{dmg:d},{dmg:d,va:-.12},{dmg:d,va:.12}];}
