@@ -8,6 +8,13 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.7] — 2026-12-21
+### Poprawione
+- **Łysa nie strzela w trakcie ulta:** dopóki trwa promień, zwykłe strzały są zablokowane, tak jak w reszcie gry.
+### Zmienione — balans
+- **Wylęgarnie dronów w Nawalonie** dają tylko po jednej porcji dronów na całą grę. Kiedy je zestrzelisz, wylęgarnia już nic nie wypuszcza.
+  Odradzanie się dronów zostaje na trudniejsze poziomy.
+
 ## [0.51.6] — 2026-12-21
 ### Zmienione — balans
 - **Nawalon jeszcze łagodniejszy:** wrogowie i pułapki zadają **55% obrażeń** (było 65%). Prezes i przepaście bez zmian.
@@ -905,7 +912,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.6...HEAD
+[Unreleased]: ../../compare/v0.51.7...HEAD
+[0.51.7]: ../../releases/tag/v0.51.7
 [0.51.6]: ../../releases/tag/v0.51.6
 [0.51.5]: ../../releases/tag/v0.51.5
 [0.51.4]: ../../releases/tag/v0.51.4

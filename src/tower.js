@@ -352,7 +352,7 @@ function addUlt(v){if(g.ultT>0||g.cut)return;const was=g.ult;g.ult=Math.min(100,
 function onScreen(x,y){return x>g.cam.x-10&&x<g.cam.x+W+10&&y>g.cam.y-20&&y<g.cam.y+RH+40;}
 function hitMark(x,y){(g.hfx=g.hfx||[]).push({x,y,t:0});}
 /* zabicie wroga: unikalne (raz na wroga w całym budynku) liczą się do statystyk i sypią złotówki */
-function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;addUlt(ULTV[e.k]||6);g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
+function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;if(e.sp)g.killed[e.sp]=(g.killed[e.sp]||0)+1;addUlt(ULTV[e.k]||6);g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
   if(e.uid&&!g.killed[e.uid]){g.killed[e.uid]=1;g.st.kills++;const n=COINS[e.k]||1,yy=e.k==='drone'?e.y:e.y-20;for(let i=0;i<n;i++)drop('zlotowka',e.x+rnd(-8,8),yy,rnd(-1.2,1.2),-rnd(1.5,3));if(e.k==='heavy')drop('kebab',e.x,yy-10,0,-4);}}
 function drop(k,x,y,vx,vy){(g.items=g.items||[]).push({k,x,y,vx:vx||0,vy:vy||0,t:0,gr:false});}
 function crateOpen(o){const c=CRATE[o.id.split(':')[0]+':'+(o.x-g.rx*W)]||'kebab';drop(c,o.x+12,o.y-24,0,-5);for(let i=0;i<3;i++)drop('zlotowka',o.x+12+rnd(-6,6),o.y-20,rnd(-2,2),-rnd(3,5));o.got=true;g.taken[o.id]=1;}
@@ -461,7 +461,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   if(P.hitT>0)P.hitT--;
   /* strzał: poziomo, w górę (GÓRA na ziemi), na drabinie w lewo/prawo */
   /* strzał jak w głównej grze: GÓRA/DÓŁ = po skosie (na ziemi z ruchem, w powietrzu i na drabinie zawsze) */
-  if(K.f&&P.cd<=0){P.cd=h.cd;let dx=P.face,dy=0,sx,sy;
+  if(K.f&&P.cd<=0&&!(g.hero==='l'&&g.ultT>0)){/* Łysa nie strzeła w trakcie promienia ulta */P.cd=h.cd;let dx=P.face,dy=0,sx,sy;
     if(P.climb||!P.ground){dy=K.u?-1:K.d?1:0;const ap=aimPose(P)||['jump',P.fr],M=A.heroes[g.hero].meta[ap[0]],mz=M.muz[Math.min(ap[1],M.muz.length-1)]||M.muz[0];sx=P.x+P.face*(mz[0]-(FW/2-4));sy=P.y-(FW-1)+mz[1];}
     else{const an=K.u?'up':(K.d&&mx)?'down':mx?'run':'shoot';dy=an==='up'?-1:an==='down'?1:0;const M=A.heroes[g.hero].meta[an];const mz=M.muz[Math.min(P.fr,M.muz.length-1)]||M.muz[0];sx=P.x+P.face*(mz[0]-(FW/2-4));sy=P.y-(FW-1)+mz[1];}
     const a_=Math.atan2(dy,dx);for(const q of shotPattern(g.hero,g.wl,h)){const a2=a_+(q.va||0)*P.face,ox_=q.dy?-Math.sin(a_)*q.dy:0,oy_=q.dy?Math.cos(a_)*q.dy:0;g.bul.push({x:sx+ox_,y:sy+oy_,vx:Math.cos(a2)*h.spd,vy:Math.sin(a2)*h.spd,life:70,dmg:q.dmg,sc:q.sc||1,pierce:!!q.pierce,rot:a2});}g.st.shots++;g.mz={x:sx,y:sy,a:a_,t:4};
@@ -494,7 +494,7 @@ function objUpdate(){const P=g.P;
   for(const o of g.objs){
     if(o.ty==='cp'&&!o.done&&Math.abs(P.x-o.x)<30&&Math.abs(P.y-o.y)<40&&!P.dead){const C=g.check;if(!(C.rx===g.rx&&C.ry===g.ry)){g.check={rx:g.rx,ry:g.ry,x:o.x,y:o.y};P.hp=100;msg('CHECKPOINT! HP ODNOWIONE',90);beep(600,1200,.25,.05,'triangle');}o.done=true;}
     if(o.ty==='hp'&&o.open&&o.pop>24&&!o.got&&Math.abs(P.x-(o.x+8))<20&&P.y>o.y-30&&P.y-PH<o.y){o.got=true;g.taken[o.id]=1;P.hp=Math.min(100,P.hp+30);msg('KEBAB! +30 HP',60);beep(520,1040,.18,.05,'triangle');}
-    if(o.ty==='spawn'){o.tm2=(o.tm2||0)+1;if(o.tm2>=o.every){o.tm2=0;if(g.en.filter(e=>e.k==='drone'&&e.hp>0).length<o.n&&!P.dead){g.en.push(mkDrone(o.x,o.y));puff(o.x,o.y,'#9aff5a',10);}}}
+    if(o.ty==='spawn'){o.tm2=(o.tm2||0)+1;if(o.tm2>=o.every){o.tm2=0;const sk='sp:'+g.rx+','+g.ry+':'+(o.x|0);if((g.killed[sk]||0)<o.n&&g.en.filter(e=>e.k==='drone'&&e.hp>0).length<o.n&&!P.dead){const d_=mkDrone(o.x,o.y);d_.sp=sk;g.en.push(d_);/* wylęgarnia daje tylko n dronów na całą grę — odradzanie zostawiamy na trudniejsze poziomy */puff(o.x,o.y,'#9aff5a',10);}}}
   }
   for(const o of g.objs){o.tm++;
     if(o.ty==='lift'){const py=o.py;o.py+=o.dir*o.spd;if(o.py<o.y1){o.py=o.y1;o.dir=1;}if(o.py>o.y0){o.py=o.y0;o.dir=-1;}o.vyPrev=o.py-py;const P=g.P;if(P.ground&&!P.climb&&Math.abs(P.y-py)<2.5&&P.x>o.x-4&&P.x<o.x+o.w+4){P.y=o.py;}}
