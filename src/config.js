@@ -39,11 +39,11 @@ const PROF_OUTRO_DEF={
  l:[['pr','Siema, Nat! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
  m:[['pr','Cześć, Marewik! Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Towarzyszu Profesorzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END],
  b:[['pr','O, to ty Badziej. Brawooo! Agent B.R.S rozniesiony w drobny mak!'],['hero','Blizzu, a jest gdzieś ciało tego placka?'],...PROF_OUTRO_END]};
-/* Nawalon (wieżowiec): rozmowa z Profesorem po Prezesie — TYMCZASOWA, do podmiany na tekst od Tomka */
+/* Nawalon (wieżowiec): rozmowa z Profesorem po Prezesie (tekst od Tomka, v0.52.0) */
 const PROF_OUTRO_NAWA={
- l:[['pr','Siema, Nat! Brawooo! Prezes odłączony od sieci!'],['hero','Blizzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]],
- m:[['pr','Cześć, Marewik! Brawooo! Prezes odłączony od sieci!'],['hero','Towarzyszu Profesorzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]],
- b:[['pr','O, to ty Badziej. Brawooo! Prezes odłączony od sieci!'],['hero','Blizzu, co teraz będzie z tą całą fundacją?'],PROF_OUTRO_END[1],PROF_OUTRO_END[2]]};
+ b:[['pr','Dobra robota, Badziejku. Prezes to była wyjątkowo wredna skórka. Zasłużył na bęcki.'],['hero','Czy... Czy to znaczy, że mogę zostać nowym prezesem tej fundacji?!'],['pr','Nie wiem. To już musisz zapytać Nat.'],['hero','Już lecę składać sybi. ♪ Badziej jest faaaaaajny, Badziej jest dobryyyyy, lalala... ♪']],
+ l:[['pr','Dobra robota, Nat. Prezes to była wyjątkowo wredna skórka. Zasłużył na bęcki.'],['hero','To prawda. Menda jedna. I płacił mało. Co teraz?'],['pr','Badziejek mówił, że będzie startował na nowego prezesa.'],['hero','CO?! Po moim trupie. Idę robić do Biedry.']],
+ m:[['pr','Dobra robota, Marewik. Prezes to była wyjątkowo wredna skórka. Zasłużył na bęcki.'],['hero','Wyjątkowo szkaradna kreatura. W ogóle to co teraz?'],['pr','Nie wiem. Potrzebuję wakacji. Ma być daleko, ciepło, tanio. Masz coś?'],['hero','Znam pewną farmę. Wchodzisz w to?'],['pr','Chyba kojarzę lokację. Twarde, zdecydowane, definitywne "raczej nie".']]};
 const PROF_OUTRO={nawalon:PROF_OUTRO_NAWA,'':{
  b:[['hero','Ej, Blizzu. Gdzie długas? Mieliśmy się doić w Frotnite.'],['pr','Wsiąknął gdzieś. Niestety ciała nie znaleziono. Tylko te resztki.'],['hero','Czaję. Eee... A moge se ten złom wziąć? Sprzedam se i bede miał na nowy kąkuter. Trza mi na procek.'],['pr','A bierz se wszystko. Tylko pamiętaj, że to nie koniec. Nowa misja czeka.'],['hero','Tajest, magister!']]}};
 const WQUIPS={m:'To jest nasz plej!',b:'Pan Paaaweł, kurrrwaaaa!',l:'I won do spawna, placku!'};
