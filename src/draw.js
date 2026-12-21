@@ -295,7 +295,7 @@ function drawStats(g,t){if(t<30)return;const {L,R}=statRows(g);ctx.font='8px "Wu
   L.forEach((r,i)=>row(r,i,28,'left'));R.forEach((r,i)=>row(r,i,W-28,'right'));}
 function statsText(g){const {L,R}=statRows(g),map=NAWA?'Fundacja „Nawalon”':FARMA?'Farma Badzieja':LODZ?'New Łódź City':'Piwnica Marewika',v=(document.getElementById('ver')||{}).textContent||'';
   const o=Object.fromEntries(L.concat(R));
-  return '🏆 Megarozwałka w Wujasowie '+v+'\n'+map+' zaliczona — '+g.h.name+' · ranga '+o.RANGA+' — '+RANKN[o.RANGA].charAt(0)+RANKN[o.RANGA].slice(1).toLowerCase().replace(/ (\S)/g,(m,c)=>' '+c.toUpperCase())+'\n'
+  return '🏆 Megarozwałka w Wujasowie '+v+'\n'+map+' zaliczona — '+HEROES[g.hero].name+' · ranga '+o.RANGA+' — '+RANKN[o.RANGA].charAt(0)+RANKN[o.RANGA].slice(1).toLowerCase().replace(/ (\S)/g,(m,c)=>' '+c.toUpperCase())+'\n'
    +'⏱ czas '+o.CZAS+' · boss '+o.BOSS+'\n💀 wrogowie '+o.WROGOWIE+' · 🪵 deseczki '+o.DESECZKI+'\n❤️ obrażenia '+o['OBRAŻENIA']+' · 🎯 celność '+o['CELNOŚĆ']+'\n💰 złotówki '+o['ZŁOTÓWKI']+' · 🏅 punkty '+o.PUNKTY;}
 function copyStats(){const g=G_,txt=statsText(g);g.copied=150;g.copyOk=true;
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();g.copyOk=document.execCommand('copy');ta.remove();}catch(e){g.copyOk=false;}};

@@ -8,6 +8,10 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.52.3] — 2026-12-21
+### Poprawione
+- **Kopiowanie wyniku po Nawalonie** (C albo klik na ekranie wygranej) nie działało — teraz kopiuje wynik jak na innych mapach.
+
 ## [0.52.2] — 2026-12-21
 ### Zmienione — balans
 - **Ult w Nawalonie ładuje się szybciej:** za zabicie wroga +60% (w wieżowcu jest mniej wrogów niż na innych mapach),
@@ -936,7 +940,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.52.2...HEAD
+[Unreleased]: ../../compare/v0.52.3...HEAD
+[0.52.3]: ../../releases/tag/v0.52.3
 [0.52.2]: ../../releases/tag/v0.52.2
 [0.52.1]: ../../releases/tag/v0.52.1
 [0.52.0]: ../../releases/tag/v0.52.0
