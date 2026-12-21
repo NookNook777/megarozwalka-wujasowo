@@ -450,8 +450,10 @@ function ventAI(e,P){e.t++;
   /* zombie po wyskoczeniu: grawitacja, ląduje i lezie do gracza */
   e.vy=Math.min(8,e.vy+GRAV);const yp=e.y;e.y+=e.vy;let gr=false;
   if(e.vy>=0){if(solid(tileAt(e.x,e.y))){e.y=Math.floor(e.y/T)*T;e.vy=0;gr=true;}else{const top=oneWayTop(e.x,yp,e.y);if(top!==null){e.y=top;e.vy=0;gr=true;}}}
-  e.gr=gr;if(gr){const dir=Math.sign(P.x-e.x)||e.face;const nx=e.x+dir*(Math.abs(P.x-e.x)<200?1.9:1.2),ahead=tileAt(nx+dir*12,e.y+4),wall=tileAt(nx+dir*12,e.y-20);
-    if(!solid(wall)&&(solid(ahead)||ahead==='='||ahead==='H'))e.x=nx;e.face=dir;}else{e.x+=e.vx;if(solid(tileAt(e.x,e.y-20)))e.x-=e.vx;}
+  e.gr=gr;if(gr){/* hipis: nie staje na krawędzi — zbiega z platform i spada; przy ścianie albo gdy gracz jest wyżej, podskakuje */const dir=Math.abs(P.x-e.x)>6?Math.sign(P.x-e.x):e.face,sp=Math.abs(P.x-e.x)<200?1.9:1.2,nx=e.x+dir*sp,wall=tileAt(nx+dir*12,e.y-20)||'.',wall2=tileAt(nx+dir*12,e.y-50)||'.';
+    if(!solid(wall)&&!solid(wall2)){e.x=nx;e.vx=dir*sp;e.stk=0;}else{e.vx=0;e.stk=(e.stk||0)+1;}e.face=dir;
+    if(!P.dead&&(e.stk>24||(P.y<e.y-50&&Math.abs(P.x-e.x)<90&&e.t%45===0))){e.vy=-7.2;e.vx=dir*2.2;e.stk=0;e.y-=2;beep(500,900,.1,.04,'square');}}else{e.x+=e.vx;if(solid(tileAt(e.x,e.y-20)))e.x-=e.vx;}
+  if(e.y>g.ry*RH+RH+80||e.y<g.ry*RH-80){e.hp=0;e.flash=0;}/* wypadł z pokoju (np. szybem drabiny) */
   if(!P.dead&&Math.abs(P.x-e.x)<20&&P.y>e.y-56&&P.y-PH<e.y)hurt(14);}
 /* pielęgniarka: strzykawki po łuku; wbite w podłogę zostają chwilę i kłują */
 /* pani z HR: zamach (poza rzutu) -> firmowy kubek po łuku -> rozbija się w kałużę kawy, która chwilę parzy */
