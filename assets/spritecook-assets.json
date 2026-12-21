@@ -199,5 +199,18 @@
     "run": "e359edc7-bef5-402f-a541-0937df0e3f9c",
     "leap": "75030957-f94f-4681-af2e-d20cdf59a450",
     "die": "3169d253-2413-4076-9307-adeb639c4785"
+  },
+  "heavy": {
+    "base": "8792cabd-8543-4645-ad6e-ccff50c7b5f7",
+    "walk": "e60bcc9a-e676-4bba-8e14-b8f62a99bcb6",
+    "wind": "b6fcd9cb-99a9-4b32-84c3-85414e8f3afa",
+    "lunge": "8ccf2772-dd06-4a44-8d43-6af2b1c5524b",
+    "die": "688a4c75-28bb-4a07-8049-560a55549859"
+  },
+  "hr": {
+    "base": "54033463-c701-4226-961e-c1645c347883",
+    "idle": "db29664a-4e10-4714-9001-1bea49aea6d3",
+    "throw": "1842f736-243d-4cec-9a4f-9685178dc22a",
+    "die": "afc61346-1ea1-4742-9d0d-7931abee41b8"
   }
 }
