@@ -352,7 +352,7 @@ function addUlt(v){if(g.ultT>0||g.cut)return;const was=g.ult;g.ult=Math.min(100,
 function onScreen(x,y){return x>g.cam.x-10&&x<g.cam.x+W+10&&y>g.cam.y-20&&y<g.cam.y+RH+40;}
 function hitMark(x,y){(g.hfx=g.hfx||[]).push({x,y,t:0});}
 /* zabicie wroga: unikalne (raz na wroga w całym budynku) liczą się do statystyk i sypią złotówki */
-function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;if(e.sp)g.killed[e.sp]=(g.killed[e.sp]||0)+1;addUlt(ULTV[e.k]||6);g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
+function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;if(e.sp)g.killed[e.sp]=(g.killed[e.sp]||0)+1;addUlt((ULTV[e.k]||6)*1.6);/* mniej wrogów niż w innych mapach — za zabójstwo ładuje się szybciej */g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
   if(e.uid&&!g.killed[e.uid]){g.killed[e.uid]=1;g.st.kills++;const n=COINS[e.k]||1,yy=e.k==='drone'?e.y:e.y-20;for(let i=0;i<n;i++)drop('zlotowka',e.x+rnd(-8,8),yy,rnd(-1.2,1.2),-rnd(1.5,3));if(e.k==='heavy')drop('kebab',e.x,yy-10,0,-4);}}
 function drop(k,x,y,vx,vy){(g.items=g.items||[]).push({k,x,y,vx:vx||0,vy:vy||0,t:0,gr:false});}
 function crateOpen(o){const c=CRATE[o.id.split(':')[0]+':'+(o.x-g.rx*W)]||'kebab';drop(c,o.x+12,o.y-24,0,-5);for(let i=0;i<3;i++)drop('zlotowka',o.x+12+rnd(-6,6),o.y-20,rnd(-2,2),-rnd(3,5));o.got=true;g.taken[o.id]=1;}
@@ -661,7 +661,7 @@ function bossBolt(e,x,aimed){const s=shelter(),{oy,fy}=bossRoom();let y1=fy;if(s
   e.bolts.push({x,y1,t:10,seed:Math.random()*999});g.stormFlash=3;beep(rnd(300,600),40,.15,.05,'sawtooth');for(let i=0;i<5;i++)g.parts.push({x:x+rnd(-6,6),y:y1-2,vx:rnd(-2,2),vy:rnd(-3,-.5),life:10,c:Math.random()<.5?'#ffffff':'#8ae8ff'});
   if(!P.dead&&Math.abs(P.x-x)<16&&!underShelter(P)&&P.y>oy){if(aimed){hurt(34,false,true);if(!GOD)P.stun=30;g.shake=14;}else hurt(20);}}
 function bossDie(e){if(e.st==='dead')return;e.bhp=0;bossGo(e,'dead');e.zap=0;g.storm=0;g.eb=[];g.ultT=0;g.st.bossEnd=g.st.time;addUlt(0);beep(60,20,2,.1,'sawtooth');}
-function bossHit(e,b){if(e.st==='intro'||e.st==='dead')return false;if(Math.abs(b.x-e.x)<50&&b.y>e.y-60&&b.y<e.y+40){e.bhp-=bdmg(b)*(e.st==='dazed'?2:1);if(e.st==='dazed'&&g.t%6===0)g.parts.push({x:b.x,y:b.y,vx:rnd(-1,1),vy:-1.5,life:14,c:'#ffd040'});e.flash=3;e.hurtT=14;b.life=0;
+function bossHit(e,b){if(e.st==='intro'||e.st==='dead')return false;if(Math.abs(b.x-e.x)<50&&b.y>e.y-60&&b.y<e.y+40){{const d_=bdmg(b)*(e.st==='dazed'?2:1);e.bhp-=d_;addUlt(d_*.45);}/* trafienia w Prezesa ładują ult jak trafienia w B.R.S-a */if(e.st==='dazed'&&g.t%6===0)g.parts.push({x:b.x,y:b.y,vx:rnd(-1,1),vy:-1.5,life:14,c:'#ffd040'});e.flash=3;e.hurtT=14;b.life=0;
   if(e.bhp<=0)bossDie(e);else if(e.bhp<BOSS_HP/2&&!e.p2){e.p2=1;msg('PREZES SIĘ WKURZYŁ',90);boom(e.x,e.y,1.2);g.shake=8;}return true;}return false;}
 /* --- rysowanie bossa (placeholder: fotel-poduszkowiec, frak z muchą, monitor CRT) --- */
 function crtFace(x,y,emo,t){/* ekran 24x18, piksel 2 */const G=emo==='bsod'?'#ffffff':emo==='angry'||emo==='evil'?'#ff6a6a':'#9aff9a';
