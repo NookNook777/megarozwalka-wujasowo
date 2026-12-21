@@ -336,6 +336,8 @@ function drawDlg(){const d=g.dlg;if(!d)return;const [who,txt]=d.L[d.i],shown=txt
 function drawBye(){const e=g.en.find(e=>e.k==='boss');if(!e||e.st!=='dead'||e.wt>150)return;const a=Math.min(1,e.wt/6,(150-e.wt)/15);
   ctx.save();ctx.globalAlpha=a;ctx.font='14px "Wujas Pixel",monospace';ctx.textAlign='center';ctx.textBaseline='alphabetic';const X=W/2,Y=Math.max(40,Math.round(e.y-g.cam.y-100));let x=X-ctx.measureText(PREZES_BYE).width/2;
   for(const ch of PREZES_BYE){const w=ctx.measureText(ch).width,dx=rnd(-1.5,1.5),dy=rnd(-1.5,1.5),cx=x+w/2+dx;ctx.fillStyle='#0a3a50';for(const [ox,oy] of [[-2,0],[2,0],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]])ctx.fillText(ch,cx+ox,Y+dy+oy);ctx.fillStyle='#ffffff';ctx.fillText(ch,cx,Y+dy);x+=w;}ctx.restore();}
+/* poza strzału na drabinie i w powietrzu: skos w górę / w dół / prosto — pocisk wylatuje z lufy tej pozy */
+function aimPose(P){const dy=K.u?-1:K.d?1:0;if(P.climb)return dy<0?['up',0]:dy>0?['down',0]:['jump',3];if(!P.ground&&dy)return [dy<0?'up':'down',0];return null;}
 function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const k in KP)delete KP[k];return;}if(g.msgT>0)g.msgT--;if(g.fade>0)g.fade--;if(g.shake>0)g.shake*=.85;
   if(g.trans){const t=g.trans;t.t++;const k=Math.min(1,t.t/40),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;g.cam.x=t.fx+(t.tx-t.fx)*e;g.cam.y=t.fy+(t.ty-t.fy)*e;P.x+=t.px/40;P.y+=t.py/40;if(P.onRide&&g.ride)g.ride.py+=t.py/40;if(t.t>=40){g.trans=null;enterRoom();}return;}
   objUpdate();
@@ -380,7 +382,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   /* strzał: poziomo, w górę (GÓRA na ziemi), na drabinie w lewo/prawo */
   /* strzał jak w głównej grze: GÓRA/DÓŁ = po skosie (na ziemi z ruchem, w powietrzu i na drabinie zawsze) */
   if(K.f&&P.cd<=0){P.cd=h.cd;let dx=P.face,dy=0,sx,sy;
-    if(P.climb||!P.ground){dy=K.u?-1:K.d?1:0;sx=P.x+P.face*(dy?14:20);sy=dy<0?P.y-50:dy>0?P.y-24:P.y-38;}
+    if(P.climb||!P.ground){dy=K.u?-1:K.d?1:0;const ap=aimPose(P)||['jump',P.fr],M=A.heroes[g.hero].meta[ap[0]],mz=M.muz[Math.min(ap[1],M.muz.length-1)]||M.muz[0];sx=P.x+P.face*(mz[0]-(FW/2-4));sy=P.y-(FW-1)+mz[1];}
     else{const an=K.u?'up':(K.d&&mx)?'down':mx?'run':'shoot';dy=an==='up'?-1:an==='down'?1:0;const M=A.heroes[g.hero].meta[an];const mz=M.muz[Math.min(P.fr,M.muz.length-1)]||M.muz[0];sx=P.x+P.face*(mz[0]-(FW/2-4));sy=P.y-(FW-1)+mz[1];}
     const a_=Math.atan2(dy,dx);g.bul.push({x:sx,y:sy,vx:Math.cos(a_)*h.spd,vy:Math.sin(a_)*h.spd,life:70,dmg:h.dmg,rot:a_});
     beep(h.snd[0],h.snd[1],.05,.035,h.snd[2]);P.shotT=10;}
@@ -780,7 +782,7 @@ function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
   ctx.restore();drawStorm();hud();drawBossHUD();drawBye();drawDlg();if(g.fade>0){ctx.fillStyle=`rgba(0,0,0,${g.fade/30})`;ctx.fillRect(0,0,W,H);}}
 function drawHero(){const P=g.P;const x=Math.round(P.x-g.cam.x),y=Math.round(P.y-g.cam.y);
   if(P.dead){if((P.dead>>2)&1)return;}else if(P.inv>0&&P.hitT<=0&&(P.inv>>2)&1)return;
-  let an=P.anim,fr=P.fr,face=P.face;if(an==='climb'){if(K.f){an='jump';fr=3;}else{const ci=HS[g.hero].climb;if(ci&&ci.complete&&ci.naturalWidth){ctx.save();ctx.translate(x,y);if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';ctx.drawImage(ci,(Math.floor(P.clT/6)%6)*96,0,96,96,-48,-95,96,96);ctx.restore();return;}an='up';fr=2;}}/* wspinaczka: widok od tyłu, 6 klatek, klatka idzie razem z ruchem po drabinie */
+  let an=P.anim,fr=P.fr,face=P.face;{const ap=(an==='climb'&&K.f)||(an==='jump'&&P.shotT>0)?aimPose(P):null;if(ap){an=ap[0];fr=ap[1];}}if(an==='climb'){{const ci=HS[g.hero].climb;if(ci&&ci.complete&&ci.naturalWidth){ctx.save();ctx.translate(x,y);if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';ctx.drawImage(ci,(Math.floor(P.clT/6)%6)*96,0,96,96,-48,-95,96,96);ctx.restore();return;}an='up';fr=2;}}/* wspinaczka: widok od tyłu, 6 klatek, klatka idzie razem z ruchem po drabinie */
   let im=HS[g.hero][an];if(!im||!im.naturalWidth)im=HS[g.hero].idle;if(!im.complete||!im.naturalWidth)return;ctx.save();ctx.translate(x,y);ctx.scale(face,1);if(P.hitT>0&&(P.hitT>>1)&1)ctx.filter='brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)';
   ctx.drawImage(im,fr*FW,0,FW,FW,-(FW/2-4),-(FW-1),FW,FW);ctx.restore();}
 function hud(){const P=g.P,h=HERO[g.hero];ctx.save();ctx.font='8px "Wujas Pixel",monospace';ctx.textBaseline='top';
