@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.2] — 2026-12-21
+### Poprawione
+- **Nawalon: podłoga sięga dołu ekranu.** Pod podłogą prześwitywał pasek tła, teraz bloki podłogi idą do samego dołu.
+- **Nawalon: strzykawki w podłodze równo z podłogą.** Betonowa listwa jest na wysokości podłogi, a igły wystają ponad nią
+  (wcześniej cały pas był obniżony).
+- **Nawalon: dymek hipisa „AAAAAA!” już nie miga ani nie drga.** Pokazuje się, kiedy hipis biegnie na ciebie, i zostaje chwilę
+  po wylądowaniu.
+
 ## [0.51.1] — 2026-12-21
 ### Poprawione
 - **Nawalon: gra zawieszała się przy wejściu do drugiego pomieszczenia.** Agent w garniturze w pierwszej klatce po wejściu
@@ -869,7 +877,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.1...HEAD
+[Unreleased]: ../../compare/v0.51.2...HEAD
+[0.51.2]: ../../releases/tag/v0.51.2
 [0.51.1]: ../../releases/tag/v0.51.1
 [0.51.0]: ../../releases/tag/v0.51.0
 [0.50.0]: ../../releases/tag/v0.50.0

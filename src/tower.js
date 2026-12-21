@@ -799,9 +799,12 @@ function drawRoom(rx,ry){const R=roomAt(rx,ry);if(!R)return;const ox=Math.round(
       const up=y>0?R.map[y-1][x]:'#';if(up!=='#'){ctx.fillStyle='#0c1414';ctx.fillRect(px,py,32,2);ctx.fillStyle='#3f6a66';ctx.fillRect(px,py+2,32,1);}}
     else if(c==='='){const L=x>0&&R.map[y][x-1]==='=',Rr=x<COLS-1&&R.map[y][x+1]==='=';const im=SP.grT;if(im.complete)ctx.drawImage(im,!L?0:!Rr?64:32,0,32,16,px,py,32,16);}
     else if(c==='H'){const im=SP.ladder;if(im.complete){ctx.drawImage(im,0,(y%3)*32+8,32,32,px,py,32,32);}if(y===0||R.map[y-1][x]!=='H'){const t=SP.ladTop;if(t.complete)ctx.drawImage(t,px-4,py-8);}}
-    else if(c==='^'){const im=SP.spkU;if(im.complete)ctx.drawImage(im,(x%4)*31,0,32,22,px,py-6,32,22);ctx.fillStyle='#1a2222';ctx.fillRect(px,py+16,32,16);}
+    else if(c==='^'){/* strzykawki: pod spodem zwykły blok podłogi, betonowa listwa równo z podłogą, igły wystają ponad nią */const b=SP[(x+y)%3?'blkA':'blkB'];if(b.complete)ctx.drawImage(b,(x%2)*32,(y%2)*32,32,32,px,py,32,32);const im=SP.spkU;if(im.complete)ctx.drawImage(im,(x%4)*31,0,32,22,px,py-14,32,22);}
     else if(c==='v'){const im=SP.spkD;if(im.complete)ctx.drawImage(im,(x%4)*31,0,32,22,px,py+10,32,22);}
   }}
+/* podłoga sięga dołu ekranu: ekran ma 360 px, pokój 352 — pod pełną podłogą dorysowujemy 8 px bloków, żeby nie prześwitywało tło */
+function floorExt(rx,ry){const R=roomAt(rx,ry);if(!R||R.bg==='dach')return;const ox=Math.round(rx*W-g.cam.x),oy=Math.round((ry+1)*RH-g.cam.y);if(oy>=H||oy<0)return;const D=roomAt(rx,ry+1),y=ROWS-1;
+  for(let x=0;x<COLS;x++){const c=R.map[y][x];if(c!=='#'&&c!=='^')continue;if(D&&D.map[0][x]!=='#')continue;const im=SP[(x+y+1)%3?'blkA':'blkB'];if(im.complete)ctx.drawImage(im,(x%2)*32,((y+1)%2)*32,32,8,ox+x*T,oy,32,8);}}
 function bimg(k,x,y,ax,ay,a){const im=SP[k];if(!im||!im.complete)return;ctx.drawImage(im,Math.round(x-(ax||0)),Math.round(y-(ay||0)));}
 /* rysowanie nowych wrogów — sylwetki zastępcze, póki nie ma sprite'ów */
 function drawNew(e,cx,cy){const x=Math.round(e.x-cx),y=Math.round(e.y-cy),fl=e.flash>0;
@@ -828,7 +831,7 @@ function drawNew(e,cx,cy){const x=Math.round(e.x-cx),y=Math.round(e.y-cy),fl=e.f
   if(e.k==='vent'){const sx=e.st==='rattle'?((e.wt>>1)&1?2:-2):0;const v=SP.vent;if(v.complete)ctx.drawImage(v,x-30+sx,y-15);return true;}
   if(e.k==='zomb'){/* hipis w kaftanie (SpriteCook): w locie skulony, na ziemi szarżuje z wrzaskiem */const im=SP.hippie;if(!im.complete)return true;const air=!e.gr,row=air?1:0,fr=air?(e.t>>2)%4:(e.t>>2)%8;
     ctx.save();ctx.translate(x,y);ctx.scale(e.face||1,1);if(fl)ctx.filter='brightness(3)';ctx.drawImage(im,fr*96,row*96,96,96,-48,air?-70:-95,96,96);ctx.restore();
-    if(!air&&Math.abs(g.P.x-e.x)<220&&((e.t>>4)&3)!==3){ctx.save();ctx.font='8px "Wujas Pixel",monospace';ctx.textAlign='center';const tx=x+(e.face||1)*6,ty=y-80+((e.t>>1)&1);const w=ctx.measureText('AAAAAA!').width+8;ctx.fillStyle='#fff3dc';ctx.fillRect(tx-w/2,ty-10,w,13);ctx.fillRect(tx-2,ty+3,4,3);ctx.fillStyle='#000';ctx.strokeStyle='#000';ctx.strokeRect(tx-w/2+.5,ty-9.5,w-1,12);ctx.fillText('AAAAAA!',tx+rnd(-.6,.6),ty);ctx.restore();}
+    if(!air&&Math.abs(g.P.x-e.x)<220)e.bub=50;if(e.bub>0){e.bub--;/* dymek „AAAAAA!”: zostaje chwilę po wylądowaniu, bez migania i drgań */ctx.save();ctx.font='8px "Wujas Pixel",monospace';ctx.textAlign='center';ctx.textBaseline='alphabetic';const tx=Math.round(x),ty=Math.round(y-(air?62:84));const w=Math.ceil(ctx.measureText('AAAAAA!').width)+8;ctx.fillStyle='#000';ctx.fillRect(tx-(w>>1)-1,ty-11,w+2,15);ctx.fillStyle='#fff3dc';ctx.fillRect(tx-(w>>1),ty-10,w,13);ctx.fillRect(tx-2,ty+3,4,3);ctx.fillStyle='#000';ctx.fillRect(tx-1,ty+6,2,1);ctx.fillText('AAAAAA!',tx,ty);ctx.restore();}
     return true;}
   if(e.k==='nurse'){/* pani z HR (SpriteCook): chichot / rzut kubkiem */const im=SP.hr,thr=e.thr&&e.cd<=32,row=thr?1:0,fr=thr?Math.min(7,(32-e.cd)>>2):((e.t/6)|0)%6;if(!im.complete)return true;
     ctx.save();ctx.translate(x,y);ctx.scale(e.face||1,1);if(fl)ctx.filter='brightness(3)';ctx.drawImage(im,fr*96,row*96,96,96,-48,-95,96,96);ctx.restore();return true;}
@@ -839,6 +842,7 @@ function drawNew(e,cx,cy){const x=Math.round(e.x-cx),y=Math.round(e.y-cy),fl=e.f
 function draw(){ctx.save();ctx.fillStyle='#050608';ctx.fillRect(0,0,W,H);
   const sk=g.shake>.5?[rnd(-g.shake,g.shake),rnd(-g.shake,g.shake)]:[0,0];ctx.translate(Math.round(sk[0]),Math.round(sk[1]));
   const r0x=Math.floor(g.cam.x/W),r0y=Math.floor(g.cam.y/RH);for(let ry=r0y;ry<=r0y+1;ry++)for(let rx=r0x;rx<=r0x+1;rx++)drawRoom(rx,ry);
+  for(let ry=r0y;ry<=r0y+1;ry++)for(let rx=r0x;rx<=r0x+1;rx++)floorExt(rx,ry);
   const cx=g.cam.x,cy=g.cam.y;
   /* dekoracje i obiekty */
   for(const o of g.objs){const x=o.x-cx,y=o.y-cy;
