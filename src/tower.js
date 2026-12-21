@@ -261,7 +261,7 @@ function tileAt(px,py){const rx=Math.floor(px/W),ry=Math.floor(py/RH),R=roomAt(r
 const solid=c=>c==='#'||c==='^'||c==='v';
 /* ---------- stan ---------- */
 let g;
-function reset(h){g={tower:true,hero:h,t:0,lives:3,coins:0,wl:1,over:0,ult:0,ultT:0,cut:null,dmgFlash:0,streak:0,st:{time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1,enTotal:ENTOTAL},items:[],killed:{},hfx:[],flash:0,rx:START.rx,ry:START.ry,cam:{x:START.rx*W,y:START.ry*RH},ride:null,taken:{},check:null,trans:null,bul:[],eb:[],parts:[],wr:[],fx:[],en:[],objs:[],fade:30,deaths:0,msg:'',msgT:0,shake:0,done:false,
+function reset(h){g={tower:true,hero:h,t:0,lives:3,coins:0,wl:1,over:0,ult:0,ultT:0,cut:null,dmgFlash:0,streak:0,st:{time:0,kills:0,deaths:0,dmg:0,shots:0,hits:0,bossT0:-1,bossEnd:-1,enTotal:ENTOTAL},items:[],killed:{},visited:{},first:true,hfx:[],flash:0,rx:START.rx,ry:START.ry,cam:{x:START.rx*W,y:START.ry*RH},ride:null,taken:{},check:null,trans:null,bul:[],eb:[],parts:[],wr:[],fx:[],en:[],objs:[],fade:30,deaths:0,msg:'',msgT:0,shake:0,done:false,
   P:{x:START.rx*W+START.x,y:START.ry*RH+10*T,vx:0,vy:0,face:1,ground:false,climb:false,cd:0,hp:100,inv:0,hitT:0,kb:0,anim:'idle',fr:0,at:0,dead:0,clT:0,buf:0,coy:0,drop:0}};
   g.check={rx:g.rx,ry:g.ry,x:g.P.x,y:g.P.y};enterRoom(true);msg('FUNDACJA „NAWALON” — CEL: DACH|drabina: GÓRA / DÓŁ, zeskok: SKOK · z kratki w dół: DÓŁ + SKOK',220);}
 function msg(s,t){g.msg=s;g.msgT=t||90;}
@@ -283,7 +283,7 @@ function enterRoom(first){const R=roomAt(g.rx,g.ry),ox=g.rx*W,oy=g.ry*RH;g.en=[]
     else if(o.ty==='gurney'){b.x0=ox+o.x0*T;b.x1=ox+o.x1*T;b.px=b.x0;b.dir=1;b.w=104;g.objs.push(b);}
     else if(o.ty==='crumb'){b.st=0;b.w=64;g.objs.push(b);}
     else{if(o.ty==='deco'&&DECO_TOP[o0.k]){const d=DECO_TOP[o0.k];b.w=d[0];b.top=d[1];}g.objs.push(b);}
-    if(g.en.length>ne&&ENKINDS.includes(o.ty))g.en[ne].uid=g.rx+','+g.ry+':'+oi;});
+    if(g.en.length>ne&&ENKINDS.includes(o.ty)){const u=g.rx+','+g.ry+':'+oi;if(g.killed[u])g.en.length=ne;else g.en[ne].uid=u;}});/* zabici wrogowie nie wracają po powrocie do pokoju */
   g.spawn={x:g.P.x,y:g.P.y,climb:g.P.climb};
   /* zabezpieczenie: po wejściu nie utknij w ścianie */
   for(let i=0;i<12&&hitSolidRect(g.P.x-PW,g.P.y-PH+2,g.P.x+PW,g.P.y-2);i++)g.P.y-=8;}
@@ -353,13 +353,15 @@ function onScreen(x,y){return x>g.cam.x-10&&x<g.cam.x+W+10&&y>g.cam.y-20&&y<g.ca
 function hitMark(x,y){(g.hfx=g.hfx||[]).push({x,y,t:0});}
 /* zabicie wroga: unikalne (raz na wroga w całym budynku) liczą się do statystyk i sypią złotówki */
 function onKill(e){if(e.counted||e.k==='boss'||e.k==='vent')return;e.counted=1;addUlt(ULTV[e.k]||6);g.streak++;if(g.streak%STREAK_N===0&&!g.quip&&!g.P.dead&&SQUIPS[g.hero])g.quip={txt:pickQ(SQUIPS[g.hero],'s'),t0:g.t-50};
-  if(e.uid&&!g.killed[e.uid]){g.killed[e.uid]=1;g.st.kills++;const n=COINS[e.k]||1,yy=e.k==='drone'?e.y:e.y-20;for(let i=0;i<n;i++)drop('zlotowka',e.x+rnd(-8,8),yy,rnd(-1.6,1.6),-rnd(2.5,4.5));if(e.k==='heavy')drop('kebab',e.x,yy-10,0,-4);}}
+  if(e.uid&&!g.killed[e.uid]){g.killed[e.uid]=1;g.st.kills++;const n=COINS[e.k]||1,yy=e.k==='drone'?e.y:e.y-20;for(let i=0;i<n;i++)drop('zlotowka',e.x+rnd(-8,8),yy,rnd(-1.2,1.2),-rnd(1.5,3));if(e.k==='heavy')drop('kebab',e.x,yy-10,0,-4);}}
 function drop(k,x,y,vx,vy){(g.items=g.items||[]).push({k,x,y,vx:vx||0,vy:vy||0,t:0,gr:false});}
 function crateOpen(o){const c=CRATE[o.id.split(':')[0]+':'+(o.x-g.rx*W)]||'kebab';drop(c,o.x+12,o.y-24,0,-5);for(let i=0;i<3;i++)drop('zlotowka',o.x+12+rnd(-6,6),o.y-20,rnd(-2,2),-rnd(3,5));o.got=true;g.taken[o.id]=1;}
-function items(P){for(const it of g.items){it.t++;if(!it.gr){it.vy=Math.min(7,it.vy+.32);const yp=it.y;it.x+=it.vx;it.vx*=.97;it.y+=it.vy;
-    if(it.vy>=0){if(solid(tileAt(it.x,it.y))){it.y=Math.floor(it.y/T)*T;it.gr=true;}else{const top=oneWayTop(it.x,yp,it.y);if(top!==null){it.y=top;it.gr=true;}}}
+function items(P){for(const it of g.items){it.t++;
+    const dx=P.x-it.x,dy=(P.y-28)-(it.y-6),dd=Math.hypot(dx,dy);if(it.t>20&&!P.dead&&dd<80){/* magnes: złotówki i znajdźki same lecą do bohatera */const v=Math.min(dd,2+(80-dd)*.09);it.x+=dx/dd*v;it.y+=dy/dd*v;it.gr=false;it.vx=0;it.vy=0;it.mag=1;}
+    else if(!it.gr){it.vy=Math.min(7,it.vy+.32);const yp=it.y;it.x+=it.vx;it.vx*=.97;it.y+=it.vy;
+    if(it.vy>=0){if(solid(tileAt(it.x,it.y))){it.y=Math.floor(it.y/T)*T;it.gr=true;}else{const top=oneWayTop(it.x,yp,it.y);if(top!==null&&top-g.cam.y>64){it.y=top;it.gr=true;}}}/* nie zostaje na kratkach pod paskiem HUD — spada niżej */
     if(solid(tileAt(it.x,it.y-6)))it.vx=-it.vx*.5;}
-    if(it.t>14&&!P.dead&&Math.abs(P.x-it.x)<16&&it.y>P.y-PH-6&&it.y<P.y+8){it.got=true;pick(it.k);}}
+    if(it.t>14&&!P.dead&&Math.abs(P.x-it.x)<22&&it.y>P.y-PH-14&&it.y<P.y+12){it.got=true;pick(it.k);}}
   g.items=g.items.filter(it=>!it.got&&it.t<900&&it.y<g.cam.y+RH+80);}
 function pick(k){const P=g.P;
   if(k==='zlotowka'){g.coins++;beep(1300,1900,.06,.04,'square');return;}
@@ -471,6 +473,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   if(P.x>ox+W-4)dx=1;else if(P.x<ox+4)dx=-1;else if(P.y-PH/2<oy&&(P.climb||P.vy<0||P.onRide))dy=-1;else if(P.y>oy+RH+2)dy=1;
   if(dx||dy){if(roomAt(g.rx+dx,g.ry+dy)){g.trans={t:0,fx:g.cam.x,fy:g.cam.y,tx:(g.rx+dx)*W,ty:(g.ry+dy)*RH,px:dx*26,py:dy<0?-30:dy>0?20:0};g.rx+=dx;g.ry+=dy;g.bul=[];g.eb=[];if(dy<0)P.climb=onLad(tileAt(P.x,P.y-40))||P.climb;}
     else if(dy>0){hurt(30,true);}else P.x=clamp(P.x,ox+6,ox+W-6);}
+  {/* automatyczny checkpoint: pierwsze pewne stanięcie w każdym nowym pokoju (twarda podłoga lub kratka, nie winda/kruszejąca) */const key=g.rx+','+g.ry;if(!g.visited[key]&&P.ground&&!P.dead&&!P.onRide&&!g.trans){const u=tileAt(P.x,P.y+2);if(P.y%T===0&&(u==='#'||u==='='||u==='H')){g.visited[key]=1;const C=g.check;if(!(C.rx===g.rx&&C.ry===g.ry)){g.check={rx:g.rx,ry:g.ry,x:P.x,y:P.y};if(!g.first){msg('CHECKPOINT',50);beep(600,900,.12,.03,'triangle');}}g.first=false;}}}
   enemies(P);bullets();parts();items(P);if(g.mz&&g.mz.t>0)g.mz.t--;
   /* animacja */
   const an=P.climb?'climb':P.hitT>0?'hit':!P.ground?'jump':mx?(K.u?'up':K.d?'down':'run'):K.u?'up':P.shotT>0?'shoot':'idle';

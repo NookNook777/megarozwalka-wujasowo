@@ -8,6 +8,14 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.5] — 2026-12-21
+### Zmienione — Nawalon po testach z Discorda
+- **Częstsze checkpointy:** każde nowe piętro zapisuje się samo przy pierwszym stanięciu na pewnej podłodze (krótki napis CHECKPOINT).
+  Stare checkpointy dalej odnawiają HP.
+- **Monetki i znajdźki przyciągają się do bohatera** z bliska (magnes), a zasięg zbierania jest większy.
+  Złotówki nie zostają już na kratkach pod paskiem HUD-u i nie rozlatują się tak daleko.
+- **Zabici wrogowie nie wracają**, kiedy cofniesz się do poprzedniego pokoju.
+
 ## [0.51.4] — 2026-12-21
 ### Zmienione — balans
 - **Nawalon łagodniejszy:** wrogowie, ich pociski i pułapki (kable, strzykawki, kaloryfery, kawa) zadają **65% obrażeń**.
@@ -893,7 +901,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.4...HEAD
+[Unreleased]: ../../compare/v0.51.5...HEAD
+[0.51.5]: ../../releases/tag/v0.51.5
 [0.51.4]: ../../releases/tag/v0.51.4
 [0.51.3]: ../../releases/tag/v0.51.3
 [0.51.2]: ../../releases/tag/v0.51.2
