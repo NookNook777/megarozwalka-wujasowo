@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.51.1] — 2026-12-21
+### Poprawione
+- **Nawalon: gra zawieszała się przy wejściu do drugiego pomieszczenia.** Agent w garniturze w pierwszej klatce po wejściu
+  do pokoju nie miał jeszcze stanu i gra próbowała go narysować starym sprite'em z prototypu, którego już nie ma.
+  Teraz każdy wróg rysuje się tylko własną grafiką. Sprawdzone wszystkie 19 pomieszczeń z każdym bohaterem.
+
 ## [0.51.0] — 2026-12-21
 ### Zmienione
 - **Fundacja „Nawalon” od nowa: pionowy wieżowiec** w stylu Mega Mana zamiast poziomej mapy. Wspinasz się non stop w górę
@@ -863,7 +869,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.51.0...HEAD
+[Unreleased]: ../../compare/v0.51.1...HEAD
+[0.51.1]: ../../releases/tag/v0.51.1
 [0.51.0]: ../../releases/tag/v0.51.0
 [0.50.0]: ../../releases/tag/v0.50.0
 [0.49.7]: ../../releases/tag/v0.49.7
