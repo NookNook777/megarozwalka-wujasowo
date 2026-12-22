@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.52.11] — 2026-12-22
+### Poprawione
+- **Szyb · Piętro 2 — hipis z dolnej kratki wyskakiwał kilka razy.** Wpadał w dziurę z drabiną w podłodze, spadał piętro niżej i wracał do kratki, przez co wyskakiwał w kółko.
+  - Teraz przebiega po tej dziurze jak po podłodze.
+  - Jeśli mimo to wypadnie z pokoju, przepada na dobre. Liczy się do statystyk, ale bez monet i ulta.
+
 ## [0.52.10] — 2026-12-22
 ### Poprawione
 - **Winda towarowa wraca po spadnięciu.** Kto spadł z windy, kiedy dojechała na samą górę, zostawał na dole bez windy, bo stała na górze na zawsze. Teraz po chwili zjeżdża po gracza.
@@ -982,7 +988,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.52.10...HEAD
+[Unreleased]: ../../compare/v0.52.11...HEAD
+[0.52.11]: ../../releases/tag/v0.52.11
 [0.52.10]: ../../releases/tag/v0.52.10
 [0.52.9]: ../../releases/tag/v0.52.9
 [0.52.8]: ../../releases/tag/v0.52.8
