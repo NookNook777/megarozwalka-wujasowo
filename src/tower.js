@@ -492,7 +492,8 @@ function objUpdate(){const P=g.P;
   const R=g.ride;if(R){R.t++;const on=P.onRide;
     if(R.st==='wait'&&on){R.st='up';msg('JAZDA W GÓRĘ!|drony i kable — ruszaj się po platformie',140);beep(120,240,.6,.05,'sawtooth');}
     if(R.st==='up'){if(on)R.off=0;else if(++R.off>150){R.st='down';}const py=R.py;R.py=Math.max(R.yTop,R.py-.72);if(on&&!g.trans)P.y=R.py;if(R.py<=R.yTop)R.st='top';}
-    else if(R.st==='down'){R.py=Math.min(R.y0,R.py+2.5);if(R.py>=R.y0)R.st='wait';}
+    else if(R.st==='down'){R.py=Math.min(R.y0,R.py+2.5);if(R.py>=R.y0){R.st='wait';R.off=0;}}
+    else if(R.st==='top'){if(on){R.off=0;P.y=R.py;}else if(P.y>R.py+40&&++R.off>90)R.st='down';}/* spadłeś z windy na samej górze — zjeżdża po ciebie na dół (wcześniej zostawała na górze na zawsze) */
     else if(on)P.y=R.py;}
   for(const o of g.objs){
     if(o.ty==='cp'&&!o.done&&Math.abs(P.x-o.x)<30&&Math.abs(P.y-o.y)<40&&!P.dead){const C=g.check;if(!(C.rx===g.rx&&C.ry===g.ry)){g.check={rx:g.rx,ry:g.ry,x:o.x,y:o.y};P.hp=100;msg('CHECKPOINT! HP ODNOWIONE',90);beep(600,1200,.25,.05,'triangle');}o.done=true;}
