@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.52.7] — 2026-12-22
+### Poprawione
+- **Nawalon — znikający hipisi:**
+  - Hipis z wysoko zawieszonej kratki wyskakiwał w górę przez strop i lądował niewidoczny w pokoju wyżej, na przykład na Piętrze 9. Teraz odbija się od sufitu i spada do gracza.
+  - Hipis, który spadł szybem do innego pokoju, znikał bez śladu, a gra liczyła go jako zabitego (z monetami gdzieś poza ekranem). Teraz wraca do swojej kratki i po chwili znowu z niej wyskakuje.
+
 ## [0.52.6] — 2026-12-22
 ### Poprawione
 - **Nawalon — porządki w sprite'ach wrogów** (po ochroniarzu reszta ekipy):
@@ -960,7 +966,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.52.6...HEAD
+[Unreleased]: ../../compare/v0.52.7...HEAD
+[0.52.7]: ../../releases/tag/v0.52.7
 [0.52.6]: ../../releases/tag/v0.52.6
 [0.52.5]: ../../releases/tag/v0.52.5
 [0.52.4]: ../../releases/tag/v0.52.4

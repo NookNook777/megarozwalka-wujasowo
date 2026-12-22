@@ -271,7 +271,7 @@ function enterRoom(first){const R=roomAt(g.rx,g.ry),ox=g.rx*W,oy=g.ry*RH;g.en=[]
     if(o.ty==='walk')g.en.push({k:'walk',x:b.x,y:b.y,vx:-.7,face:-1,hp:6,flash:0,t:0});
     else if(o.ty==='shoot')g.en.push({k:'shoot',x:b.x,y:b.y,face:-1,hp:8,flash:0,t:rnd(0,60),cd:90});
     else if(o.ty==='drone')g.en.push(mkDrone(b.x,b.y));
-    else if(o.ty==='vent')g.en.push({k:'vent',x:b.x,y:b.y,hp:5,flash:0,t:0,st:'hid'});
+    else if(o.ty==='vent')g.en.push({k:'vent',x:b.x,y:b.y,hx:b.x,hy:b.y,hp:5,flash:0,t:0,st:'hid'});
     else if(o.ty==='nurse')g.en.push({k:'nurse',x:b.x,y:b.y,face:-1,hp:7,flash:0,t:0,cd:60+((Math.random()*40)|0)});
     else if(o.ty==='boss')g.en.push(mkBoss(b.x,b.y));
     else if(o.ty==='heavy')g.en.push({k:'heavy',x:b.x,y:b.y,face:-1,hp:14,flash:0,t:0,st:'walk',vx:-.45,cd:40,wt:0,slow:0});
@@ -531,15 +531,17 @@ function droneAI(e,P){e.t++;
   if(!P.dead&&Math.abs(P.x-e.x)<16&&e.y>P.y-PH-4&&e.y<P.y+4){hurt(14);if(e.st==='dive'){e.st='hover';e.vy=-3;}}}
 /* zombie z wentylacji: kratka w ścianie grzechocze i wyskakuje z niej zombie */
 function ventAI(e,P){e.t++;
-  if(e.k==='vent'){if(e.st==='hid'){if(Math.abs(P.x-e.x)<120&&Math.abs(P.y-30-e.y)<110&&!P.dead){e.st='rattle';e.wt=0;}}
+  if(e.k==='vent'){if(e.cool>0){e.cool--;return;}if(e.st==='hid'){if(Math.abs(P.x-e.x)<120&&Math.abs(P.y-30-e.y)<110&&!P.dead){e.st='rattle';e.wt=0;}}
     else if(e.st==='rattle'){if(++e.wt>=28){e.k='zomb';e.cover=true;e.vx=Math.sign(P.x-e.x||1)*2.2;e.vy=-4.5;e.face=Math.sign(e.vx);e.y+=14;puff(e.x,e.y-14,'#7a8a8a',10);beep(160,90,.2,.06,'square');}}return;}
   /* zombie po wyskoczeniu: grawitacja, ląduje i lezie do gracza */
   e.vy=Math.min(8,e.vy+GRAV);const yp=e.y;e.y+=e.vy;let gr=false;
+  if(e.vy<0&&(solid(tileAt(e.x,e.y-58))||e.y-58<g.ry*RH+T)){/* sufit: hipis z wysokiej kratki nie przelatuje przez strop do pokoju wyżej (wtedy znikał) */e.y=Math.max(yp,Math.floor((e.y-58)/T)*T+T+58);e.vy=0;}
   if(e.vy>=0){if(solid(tileAt(e.x,e.y))){e.y=Math.floor(e.y/T)*T;e.vy=0;gr=true;}else{const top=oneWayTop(e.x,yp,e.y);if(top!==null){e.y=top;e.vy=0;gr=true;}}}
   e.gr=gr;if(gr){/* hipis: nie staje na krawędzi — zbiega z platform i spada; przy ścianie albo gdy gracz jest wyżej, podskakuje */const dir=Math.abs(P.x-e.x)>6?Math.sign(P.x-e.x):e.face,sp=Math.abs(P.x-e.x)<200?1.9:1.2,nx=e.x+dir*sp,wall=tileAt(nx+dir*12,e.y-20)||'.',wall2=tileAt(nx+dir*12,e.y-50)||'.';
     if(!solid(wall)&&!solid(wall2)){e.x=nx;e.vx=dir*sp;e.stk=0;}else{e.vx=0;e.stk=(e.stk||0)+1;}e.face=dir;
     if(!P.dead&&(e.stk>24||(P.y<e.y-50&&Math.abs(P.x-e.x)<90&&e.t%45===0))){e.vy=-7.2;e.vx=dir*2.2;e.stk=0;e.y-=2;beep(500,900,.1,.04,'square');}}else{e.x+=e.vx;if(solid(tileAt(e.x,e.y-20)))e.x-=e.vx;}
-  if(e.y>g.ry*RH+RH+80||e.y<g.ry*RH-80){e.hp=0;e.flash=0;}/* wypadł z pokoju (np. szybem drabiny) */
+  if(e.y>g.ry*RH+RH+24||e.y<g.ry*RH-80||e.x<g.rx*W-40||e.x>g.rx*W+W+40){/* wypadł z pokoju (szybem w dół): nie znika bez śladu i nie liczy się jako zabity — wraca do swojej kratki i po chwili wyskakuje znowu */
+    if(e.hx!=null){e.k='vent';e.x=e.hx;e.y=e.hy;e.st='hid';e.vx=0;e.vy=0;e.cover=false;e.gr=false;e.stk=0;e.cool=150;}else{e.hp=0;e.flash=0;e.counted=1;}}
   if(!P.dead&&Math.abs(P.x-e.x)<20&&P.y>e.y-56&&P.y-PH<e.y)hurt(14);}
 /* pielęgniarka: strzykawki po łuku; wbite w podłogę zostają chwilę i kłują */
 /* pani z HR: zamach (poza rzutu) -> firmowy kubek po łuku -> rozbija się w kałużę kawy, która chwilę parzy */
