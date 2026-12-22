@@ -44,7 +44,7 @@ const ROOMS={
   '....................',
   '....................',
   '....................',
-  '######^^^^^#########'],obj:[{t:'deco',k:'boxes',x:1.6,y:10},{t:'walk',x:3,y:10},{t:'shoot',x:13,y:3},{t:'chair',x:16,y:10},{t:'deco',k:'cabinet',x:17.5,y:10}]},
+  '######^^^^^#########'],obj:[{t:'deco',k:'boxes',x:1.6,y:10},{t:'walk',x:12.5,y:10},{t:'shoot',x:13,y:3},{t:'chair',x:16,y:10},{t:'deco',k:'cabinet',x:17.5,y:10}]},
  '2,9':{bg:'szyb',name:'SZYB · PIĘTRO 1',map:[
   '##########H#########',
   '##........H.......##',
@@ -570,7 +570,7 @@ function camAI(e,P){const [mx,my]=camPt(e,-36,4),tx=P.x,ty=P.y-30,dx=tx-mx,dy=ty
     if(e.wt>=34){g.eb.push({x:mx,y:my,vx:e.ax*3.8,vy:e.ay*3.8,life:220});beep(520,180,.1,.05,'square');e.st='fire';e.wt=0;}}
   else if(e.st==='fire'){if(++e.wt>=12){e.st='scan';e.cd=70;}}}
 /* korpoludek: chodzi z laptopem; widzi cię na swojej wysokości przed sobą -> chwila zaskoczenia -> szarża aż do ściany/krawędzi -> otumanienie */
-function korpoBlocked(e,dir){const nx=e.x+dir*14,ahead=tileAt(nx,e.y+4),wall=tileAt(nx,e.y-20);return solid(wall)||!(solid(ahead)||ahead==='='||ahead==='H');}
+function korpoBlocked(e,dir){const nx=e.x+dir*14,ahead=tileAt(nx,e.y+4),wall=tileAt(nx,e.y-20);return solid(wall)||ahead==='^'||!(solid(ahead)||ahead==='='||ahead==='H');}/* nie wchodzi na strzykawki */
 function korpoAI(e,P){e.st=e.st||'walk';
   if(e.st==='walk'){if(korpoBlocked(e,Math.sign(e.vx)))e.vx*=-1;else e.x+=e.vx;e.face=Math.sign(e.vx);
     if(!P.dead&&Math.abs(P.y-e.y)<40&&Math.abs(P.x-e.x)<300&&Math.sign(P.x-e.x)===e.face&&camLOS(e.x,e.y-40,P.x,P.y-40)){e.st='spot';e.wt=0;beep(700,1100,.08,.04,'square');}}
