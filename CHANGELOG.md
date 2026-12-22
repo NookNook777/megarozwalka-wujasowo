@@ -8,6 +8,12 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - Repozytorium: podział kodu na moduły (`src/`), grafiki jako osobne pliki (`assets/`),
   skrypt budujący jeden plik HTML (`tools/build.py`), deploy na GitHub Pages.
 
+## [0.52.9] — 2026-12-22
+### Poprawione
+- **Nawalon — drony pod sufitem dają się zestrzelić.** Gdy gracz stał wysoko, na przykład zaraz po wejściu na nowe piętro, dron wisiał w martwej strefie nad jego głową. Strzał w bok szedł za nisko, a strzał w górę wbijał się w strop.
+  - Teraz w takiej sytuacji dron lata obok gracza, na wysokości broni.
+  - Ma też odrobinę większą strefę trafienia.
+
 ## [0.52.8] — 2026-12-22
 ### Zmienione
 - **Parter · Open Space:** informatyk z laptopem stał tuż przy wejściu i nowy gracz nie zdążał zareagować. Teraz zaczyna za strzykawkami, po prawej stronie pokoju.
@@ -971,7 +977,8 @@ Numer wersji widać w prawym dolnym rogu ekranu tytułowego (`tools/bump.py`).
 - HP 100 + 3 życia, kamizelka, mikroeksplozje pocisków, cienie kontaktowe, sterowanie dotykowe i pad.
 - Arena bossa z platformami, Agent B.R.S z animacjami (chód, strzał, gwizdek, śmierć) i mechanicznymi ramionami.
 
-[Unreleased]: ../../compare/v0.52.8...HEAD
+[Unreleased]: ../../compare/v0.52.9...HEAD
+[0.52.9]: ../../releases/tag/v0.52.9
 [0.52.8]: ../../releases/tag/v0.52.8
 [0.52.7]: ../../releases/tag/v0.52.7
 [0.52.6]: ../../releases/tag/v0.52.6
