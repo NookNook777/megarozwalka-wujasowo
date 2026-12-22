@@ -431,7 +431,10 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   /* ---- wspinaczka ---- */
   if(P.ladCD>0)P.ladCD--;if(P.ground)P.noGrab=false;const airGrab=!P.ground&&!P.noGrab&&!(P.ladCD>0)&&ladHere&&!K.d&&P.vy>-3&&Math.abs(P.x-lc)<12;/* skok z platformy na drabinę: łapie sam, w locie */
   if(!P.climb&&P.hitT<=0&&((K.u&&ladHere&&(!K.f||!P.ground)&&!(P.ladCD>0&&!P.ground))||(K.d&&ladBelow&&P.ground)||airGrab)&&Math.abs(P.x-lc)<16){P.climb=true;P.x=lc;P.vx=P.vy=0;if(K.d&&ladBelow&&P.ground)P.y+=6;}
-  if(P.climb){const dy=(K.d?1:0)-(K.u?1:0);const shoot=K.f;P.y+=shoot?0:dy*1.8;if(dy&&!shoot)P.clT+=1.8;
+  if(P.climb){const dy=(K.d?1:0)-(K.u?1:0);const shoot=K.f;
+    /* wejście na górę: gdy tułów wystaje już ponad drabinę, bohater staje prosto i szybciej wchodzi na podłogę (bez pozy wspinaczki nad posadzką) */
+    const nearTop=!onLad(tileAt(P.x,P.y-22))&&!solid(tileAt(P.x,P.y-22));P.ctop=nearTop&&!shoot&&(dy<0||(dy===0&&P.ctop));
+    if(!shoot){if(P.ctop&&dy<0){const topY=onLad(tileAt(P.x,P.y-1))?Math.floor((P.y-1)/T)*T:Math.floor(P.y/T)*T;P.y=Math.max(P.y-3.2,topY);}else P.y+=dy*1.8;}if(dy&&!shoot)P.clT+=1.8;
     const stillLad=onLad(tileAt(P.x,P.y-4))||onLad(tileAt(P.x,P.y-30))||onLad(tileAt(P.x,P.y+2));
     /* wyjście na szczyt drabiny */
     if(dy<0&&!onLad(tileAt(P.x,P.y-1))&&!solid(tileAt(P.x,P.y-1))&&onLad(tileAt(P.x,P.y+1))){P.y=Math.floor((P.y+1)/T)*T;P.climb=false;P.ground=true;}
@@ -439,7 +442,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
     /* skok z drabiny: z kierunkiem — odbicie w bok, bez kierunku — puszczenie się */
     if(P.buf>0){P.climb=false;P.buf=0;P.ladCD=24;P.vy=mx?-8.2:0;P.noGrab=true;if(mx){P.face=mx;P.ljT=14;}}/* zeskok: bez kierunku spada aż do podłogi (nie łapie drabiny w locie), z kierunkiem odbija się w bok; GÓRA łapie drabinę z powrotem */
     if(dy>0&&solid(tileAt(P.x,P.y+1))){P.climb=false;}
-    P.ground=false;
+    if(P.climb||!P.ground)P.ground=false;/* po wyjściu na szczyt stoi od razu (bez klatki skoku) */
   }else{
     P.vx=P.hitT>0?P.kb:mx*2.6;P.kb*=.85;
     if(P.ground)P.coy=6;else if(P.coy>0)P.coy--;
@@ -476,7 +479,7 @@ function update(){const P=g.P,h=HERO[g.hero];g.t++;if(g.dlg){dlgTick();for(const
   {/* automatyczny checkpoint: pierwsze pewne stanięcie w każdym nowym pokoju (twarda podłoga lub kratka, nie winda/kruszejąca) */const key=g.rx+','+g.ry;if(!g.visited[key]&&P.ground&&!P.dead&&!P.onRide&&!g.trans){const u=tileAt(P.x,P.y+2);if(P.y%T===0&&(u==='#'||u==='='||u==='H')){g.visited[key]=1;const C=g.check;if(!(C.rx===g.rx&&C.ry===g.ry)){g.check={rx:g.rx,ry:g.ry,x:P.x,y:P.y};if(!g.first){msg('CHECKPOINT',50);beep(600,900,.12,.03,'triangle');}}g.first=false;}}}
   enemies(P);bullets();parts();items(P);if(g.mz&&g.mz.t>0)g.mz.t--;
   /* animacja */
-  const an=P.climb?'climb':P.hitT>0?'hit':!P.ground?'jump':mx?(K.u?'up':K.d?'down':'run'):K.u?'up':P.shotT>0?'shoot':'idle';
+  const an=P.climb?(P.ctop?'idle':'climb'):P.hitT>0?'hit':!P.ground?'jump':mx?(K.u?'up':K.d?'down':'run'):K.u?'up':P.shotT>0?'shoot':'idle';
   if(an!==P.anim){P.anim=an;P.fr=0;P.at=0;}
   const M=A.heroes[g.hero].meta[an==='climb'?'up':an];if(an==='jump'){P.fr=clamp(Math.floor((P.vy+9.4)/18.8*7),0,7);}else if(an==='up'&&!mx){P.fr=0;}else if(an!=='climb'&&M){if(++P.at>=(an==='run'?4:6)){P.at=0;P.fr=(P.fr+1)%M.n;}}
   for(const k in KP)delete KP[k];}
